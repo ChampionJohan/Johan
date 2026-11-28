@@ -177,6 +177,28 @@ def fetch_hn(since_ts, queries):
     return items
 
 
+MONEY_RE = re.compile(r"\$\s?[\d,]|\b(?:mrr|arr)\b", re.I)
+MAKER_RE = re.compile(
+    r"\b(?:my (?:app|saas|product|side ?project|tool|site|service|startup|business)"
+    r"|i (?:built|made|launched|run|charge|sell|ship|bootstrapped))\b", re.I)
+NEAR = 140
+
+
+def comment_is_revenue_report(body):
+    """'내가 만든 것이 얼마를 번다'는 댓글만 통과시킨다.
+
+    돈 얘기와 만든 사람 얘기를 따로 찾으면 둘 다 들어 있기만 한 글이 통과한다.
+    실제로 은퇴한 창업자의 회고("I made computer products ... revenue")가 올라왔다.
+    그래서 둘이 서로 {NEAR}자 안에 붙어 있을 때만 인정한다. "my app makes $900/mo"
+    는 붙어 있고, 회고는 떨어져 있다.
+    """
+    for m in MONEY_RE.finditer(body):
+        lo, hi = max(0, m.start() - NEAR), min(len(body), m.end() + NEAR)
+        if MAKER_RE.search(body, lo, hi):
+            return True
+    return False
+
+
 def fetch_hn_comments(since_ts, queries):
     """댓글에서 매출 이야기를 찾는다.
 
@@ -206,11 +228,7 @@ def fetch_hn_comments(since_ts, queries):
             # 실제로 브라우저 경쟁 기사와 애리조나 생태도시 기사 댓글이 '$100 revenue'
             # 만으로 올라왔다. 찾는 건 돈 얘기가 아니라 '내가 만든 것이 돈을 번다'는
             # 1인칭 고백이므로, 만든 사람 신호가 같이 있을 때만 남긴다.
-            has_money = re.search(r"\$\s?[\d,]|\b(?:mrr|arr)\b", body, re.I)
-            has_maker = re.search(
-                r"\b(?:my (?:app|saas|product|side ?project|tool|site|service|startup|business)"
-                r"|i (?:built|made|launched|run|charge|sell|ship|bootstrapped))\b", body, re.I)
-            if not (has_money and has_maker):
+            if not comment_is_revenue_report(body):
                 continue
             items.append({
                 "source": f"HN댓글:{q}",
@@ -460,7 +478,27 @@ def self_test():
             print(f"       {p['name']} {p['score']:2d}/25  {ev}")
         print()
 
+    # 댓글 선별 — 실제로 노이즈로 올라왔던 글을 그대로 넣어 둔다
+    print()
+    comment_cases = [
+        ("My app makes $900/mo and I run it alone", True, "찾는 바로 그 댓글"),
+        ("I built a small tool that now does $2.4k MRR", True, "만든 사람 + 금액이 붙어 있음"),
+        ("I retired after four decades as a serial tech entrepreneur making computer "
+         "products. The shift from value creation to value extraction, where revenue "
+         "comes before users, is why I left. Back then $10 bought you something real.",
+         False, "실제 노이즈: 회고 — 둘 다 있지만 멀리 떨어져 있음"),
+        ("The EU fined them $280 million over browser competition and ad revenue",
+         False, "실제 노이즈: 기사 댓글 — 만든 사람 얘기가 없음"),
+        ("I built a side project last year, it was fun", False, "만들었지만 금액이 없음"),
+    ]
+    for body, want, why in comment_cases:
+        got = comment_is_revenue_report(body)
+        ok = got == want
+        fails += 0 if ok else 1
+        print(f"{'✅' if ok else '❌'} 댓글 {'통과' if got else '제외':<2}  (기대 {'통과' if want else '제외'}) — {why}")
+
     # 금액 추출
+    print()
     cases = [("made $1.2k MRR last month", 1200.0), ("grew from $500 to $12,000 ARR", 12000.0),
              ("no money mentioned", 0)]
     for text, want in cases:
