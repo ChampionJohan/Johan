@@ -202,9 +202,15 @@ def fetch_hn_comments(since_ts, queries):
             body = re.sub(r"\s+", " ", body).strip()
             if len(body) < 40:                       # 한 줄짜리 맞장구는 건진다
                 continue
-            # 검색어만 믿으면 엉뚱한 글이 딸려 온다. 실제로 첫 수집에서 브라우저 경쟁
-            # 기사 댓글이 올라왔다. 숫자가 적힌 댓글만 남겨 정밀도를 올린다.
-            if not re.search(r"\$\s?[\d,]|\b(?:mrr|arr)\b", body, re.I):
+            # 두 가지를 모두 요구한다. 돈 얘기만 거르면 HN 댓글의 절반이 통과한다.
+            # 실제로 브라우저 경쟁 기사와 애리조나 생태도시 기사 댓글이 '$100 revenue'
+            # 만으로 올라왔다. 찾는 건 돈 얘기가 아니라 '내가 만든 것이 돈을 번다'는
+            # 1인칭 고백이므로, 만든 사람 신호가 같이 있을 때만 남긴다.
+            has_money = re.search(r"\$\s?[\d,]|\b(?:mrr|arr)\b", body, re.I)
+            has_maker = re.search(
+                r"\b(?:my (?:app|saas|product|side ?project|tool|site|service|startup|business)"
+                r"|i (?:built|made|launched|run|charge|sell|ship|bootstrapped))\b", body, re.I)
+            if not (has_money and has_maker):
                 continue
             items.append({
                 "source": f"HN댓글:{q}",
