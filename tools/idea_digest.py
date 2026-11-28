@@ -165,15 +165,26 @@ def fetch_hn(since_ts, queries):
             "author": hit.get("author") or "",
         })
 
+    # 한 번에 받을 수 있는 건수에 상한이 있다. 일주일 치를 한 장으로 달라고 하면
+    # 조용히 잘린 채 돌아온다 — 주간으로 바꾼 첫 수집에서 일주일인데 54건만 와서
+    # 알았다. 그래서 페이지를 넘겨 가며 받는다.
     base = "https://hn.algolia.com/api/v1/search_by_date"
-    for hit in get_json(f"{base}?tags=show_hn&numericFilters=created_at_i>{since_ts}&hitsPerPage=50").get("hits", []):
-        add(hit, "Show HN")
+    for page in range(5):
+        res = get_json(f"{base}?tags=show_hn&numericFilters=created_at_i>{since_ts}"
+                       f"&hitsPerPage=100&page={page}")
+        hits = res.get("hits", [])
+        for hit in hits:
+            add(hit, "Show HN")
+        if page + 1 >= res.get("nbPages", 1) or not hits:
+            break
+        time.sleep(0.4)          # 공개 API 에 대한 최소한의 예의
+
     for q in queries:
-        url = (f"https://hn.algolia.com/api/v1/search?query={urllib.parse.quote(q)}"
-               f"&tags=story&numericFilters=created_at_i>{since_ts}&hitsPerPage=25")
+        url = (f"{base}?query={urllib.parse.quote(q)}"
+               f"&tags=story&numericFilters=created_at_i>{since_ts}&hitsPerPage=50")
         for hit in get_json(url).get("hits", []):
             add(hit, f"HN:{q}")
-        time.sleep(0.4)          # 공개 API 에 대한 최소한의 예의
+        time.sleep(0.4)
     return items
 
 
@@ -397,8 +408,12 @@ def render(items, notes, today, top_n, window_hours=168):
     L.append("")
 
     if cleared == 0:
-        L.append(f"오늘은 {PICK_CUTOFF}점을 넘긴 글이 없다. 네 조건을 다 만족하는 글은 매일 나오지")
-        L.append("않으니 그게 정상이다. 아래는 그래도 가장 가까웠던 순서다.")
+        L.append(f"이번 주에는 {PICK_CUTOFF}점을 넘긴 글이 없다. 네 조건을 다 만족하는 글이")
+        L.append("자주 나오지는 않으니 그 자체는 정상이다. 아래는 그래도 가장 가까웠던 순서다.")
+        L.append("")
+        L.append("특히 **수익 검증 점수가 낮은 건 당연하다.** 여기 들어오는 글은 대부분")
+        L.append("갓 출시한 것들이라, 아직 버는 돈이 없거나 적어 두지 않는다. 갓 나온 것에서는")
+        L.append("`관심도`(↑점수·댓글 수)가 더 쓸 만한 신호다.")
         L.append("")
 
     for i, s in enumerate(top, 1):
