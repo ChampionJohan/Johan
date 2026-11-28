@@ -207,6 +207,38 @@ SOURCES = [
 ]
 
 
+# GitHub Actions 는 데이터센터 IP 라, 사람 브라우저는 되는데 여기선 막히는 곳이 있다.
+# 어느 쪽이 살아 있는지 확인하려고 둔 진단용 목록. `--probe` 로 돌린다.
+PROBE_TARGETS = [
+    ("HN Algolia 스토리",   "https://hn.algolia.com/api/v1/search?tags=show_hn&hitsPerPage=1"),
+    ("HN Algolia 댓글",     "https://hn.algolia.com/api/v1/search?query=MRR&tags=comment&hitsPerPage=1"),
+    ("HN Firebase",         "https://hacker-news.firebaseio.com/v0/maxitem.json"),
+    ("Lobsters",            "https://lobste.rs/newest.json"),
+    ("Reddit json",         "https://www.reddit.com/r/SideProject/top.json?t=day&limit=1"),
+    ("Reddit rss",          "https://www.reddit.com/r/SideProject/.rss?limit=1"),
+    ("old.reddit json",     "https://old.reddit.com/r/SideProject/top.json?t=day&limit=1"),
+    ("Indie Hackers 홈",    "https://www.indiehackers.com/"),
+    ("Product Hunt rss",    "https://www.producthunt.com/feed"),
+]
+
+
+def probe():
+    """각 소스에 한 번씩 찔러 보고 살아 있는지 표로 보여준다."""
+    print("소스 생존 확인 (이 러너의 IP 기준)\n")
+    for name, url in PROBE_TARGETS:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                body = r.read(400)
+                print(f"  ✅ {name:<20} HTTP {r.status}  {len(body)}B+  {body[:60]!r}")
+        except urllib.error.HTTPError as e:
+            print(f"  ❌ {name:<20} HTTP {e.code}  {e.reason}")
+        except Exception as e:                                   # noqa: BLE001
+            print(f"  ❌ {name:<20} {type(e).__name__}: {e}")
+        time.sleep(0.5)
+    return 0
+
+
 def collect(since_ts):
     """소스 하나가 죽어도 나머지는 살린다. 매일 도는 작업이라 전부 아니면 전무는 곤란하다."""
     items, notes = [], []
@@ -353,12 +385,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 화면에만 출력")
     ap.add_argument("--self-test", action="store_true", help="네트워크 없이 채점 로직만 검사")
+    ap.add_argument("--probe", action="store_true", help="각 소스가 이 IP 에서 열리는지 확인")
     ap.add_argument("--hours", type=int, default=36, help="몇 시간 전까지의 글을 볼지")
     ap.add_argument("--top", type=int, default=8, help="자세히 보여줄 상위 건수")
     args = ap.parse_args()
 
     if args.self_test:
         return self_test()
+    if args.probe:
+        return probe()
 
     now = datetime.now(timezone.utc)
     since = int(now.timestamp()) - args.hours * 3600
