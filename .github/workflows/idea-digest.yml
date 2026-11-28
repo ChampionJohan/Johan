@@ -1,0 +1,61 @@
+name: idea-digest
+
+# 혼자 만들어 파는 사람들의 공개 글을 매일 한 번 모아 ideas/ 에 커밋한다.
+# X(트위터)는 읽지 않는다. 2026년 2월부터 읽기가 건당 과금이라 매일 돌리면 돈이 든다.
+# 사람이 직접 볼 X 계정 목록은 ideas/README.md 에 있다.
+
+on:
+  schedule:
+    # 매일 22:00 UTC = 한국 아침 07:00. GitHub 혼잡 시간대를 피해 정각을 비켜 둔다.
+    - cron: "5 22 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "몇 시간 전까지의 글을 볼지"
+        required: false
+        default: "36"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: idea-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/allowance-ledger-app-zqdewu
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 채점 로직 자체 시험
+        # 수집보다 먼저 돌린다. 규칙을 고치다 깨뜨렸으면 여기서 멈추는 편이 낫다.
+        run: python3 tools/idea_digest.py --self-test
+
+      - name: 다이제스트 수집
+        run: python3 tools/idea_digest.py --hours "${{ github.event.inputs.hours || '36' }}"
+
+      - name: 변경이 있으면 커밋
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ideas/
+          if git diff --cached --quiet; then
+            echo "오늘 치 변경 없음 — 커밋하지 않는다."
+            exit 0
+          fi
+          git commit -m "ideas: $(date -u +%Y-%m-%d) 다이제스트"
+          # 사람이 같은 브랜치에 먼저 푸시했을 수 있으니 리베이스 후 한 번 더 시도한다.
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase
+          done
+          echo "세 번 시도했는데 푸시하지 못했다." >&2
+          exit 1

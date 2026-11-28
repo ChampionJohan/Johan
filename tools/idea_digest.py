@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""혼자 만들어 파는 사람들의 공개 글을 모아, 조한의 네 가지 조건으로 걸러낸다.
+
+    python3 tools/idea_digest.py              # ideas/YYYY-MM-DD.md 생성
+    python3 tools/idea_digest.py --dry-run    # 파일로 쓰지 않고 화면에만
+    python3 tools/idea_digest.py --self-test  # 네트워크 없이 채점 로직만 검사
+
+왜 X(트위터)가 아닌가
+---------------------
+X API 는 2026년 2월 6일부터 무료 티어가 없어지고 읽기 1건당 과금으로 바뀌었다.
+하루 200건만 읽어도 월 30달러다. 그래서 이 수집기는 X 를 건드리지 않는다.
+대신 같은 사람들이 무료로 공개하는 곳(Show HN, 인디해커 서브레딧)을 읽는다.
+X 는 사람이 직접 보는 쪽이 낫고, 그 목록은 ideas/README.md 에 적어 두었다.
+
+채점 방식
+---------
+네 조건에 각각 25점씩, 합계 100점. 중요한 건 점수가 아니라 **왜 그 점수인지**라,
+어떤 단어가 걸렸는지를 항상 같이 적는다. 점수만 있고 근거가 없으면 믿을 수 없다.
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(ROOT, "ideas")
+UA = "JohanIdeaDigest/1.0 (personal daily reading list; +https://github.com/ChampionJohan/Johan)"
+TIMEOUT = 20
+
+# ---------------------------------------------------------------- 채점 규칙
+# 조건마다 (정규식, 가중치) 목록. 가중치를 더해 25점에서 깎거나 채운다.
+# 영어·한국어를 같이 보는 이유는 소스가 영어지만 한국 커뮤니티 글도 섞이기 때문.
+
+REVENUE_HIT = [
+    (r"\$\s?[\d,]+(?:\.\d+)?\s?[kK]?\s*(?:/\s*mo|per month|mrr|arr)", 25),
+    (r"\b(?:mrr|arr)\b", 18),
+    (r"\$\s?[\d,]+(?:\.\d+)?\s?[kK]?\b", 12),
+    (r"\b(?:profitable|revenue|paying (?:customer|user)s?|first (?:sale|customer|dollar)|paid subscribers?)\b", 14),
+    (r"\b(?:매출|수익|유료\s*(?:고객|사용자)|결제)\b", 14),
+]
+REVENUE_MISS = [
+    (r"\b(?:pre-?revenue|no revenue|not monetiz\w+|free forever|looking for feedback only)\b", -20),
+]
+
+SOLO_HIT = [
+    (r"\b(?:solo|single[- ]?founder|one[- ]person|by myself|built (?:it )?alone|indie hacker|bootstrapp?ed)\b", 20),
+    (r"\b(?:side ?project|nights and weekends|after work|weekend project)\b", 12),
+    (r"\b(?:혼자|1인|사이드\s*프로젝트)\b", 20),
+    (r"\bi (?:built|made|launched|shipped)\b", 10),
+]
+SOLO_MISS = [
+    (r"\b(?:we raised|seed round|series [a-c]\b|our team|we're hiring|we are hiring|vc[- ]backed|y combinator|ycombinator)\b", -25),
+    (r"\b(?:co-?founders?|employees|headcount)\b", -12),
+]
+
+ORGANIC_HIT = [
+    (r"\b(?:organic|seo|word of mouth|went viral|no (?:ads|marketing|paid)|zero marketing)\b", 20),
+    (r"\b(?:launched on|posted (?:it )?(?:on|to)) (?:hn|hacker news|reddit|product hunt)\b", 12),
+    (r"\b(?:입소문|자연\s*유입|광고\s*없이)\b", 20),
+]
+ORGANIC_MISS = [
+    (r"\b(?:ad spend|paid ads?|google ads|facebook ads|cac\b|paid acquisition|influencer (?:deal|campaign))\b", -22),
+]
+
+# 조건 1(내가 직접 써보는 것)은 문장으로 판정하기 가장 어렵다. 그래서 '보통 사람이
+# 일상에서 쓰는 물건인가'를 대리 지표로 삼고, 개발자·기업 전용이면 감점한다.
+DOGFOOD_HIT = [
+    (r"\b(?:tracker|planner|budget|expense|recipe|habit|journal|reminder|todo|note[- ]?taking|"
+     r"photo|travel|fitness|sleep|language learning|flashcard|timer|calendar|shopping list|"
+     r"receipt|invoice|subscription tracker|password|backup)\b", 20),
+    (r"\b(?:가계부|일정|습관|여행|사진|메모|알림|운동|식단)\b", 20),
+    (r"\b(?:ios|android|mobile app|chrome extension|menu ?bar app|pwa)\b", 10),
+]
+DOGFOOD_MISS = [
+    (r"\b(?:kubernetes|devops|ci/cd|sdk|api gateway|observability|data pipeline|etl|"
+     r"compliance|soc ?2|hipaa|enterprise|b2b sales|crm for teams|infrastructure)\b", -22),
+]
+
+CRITERIA = [
+    ("수익 검증", REVENUE_HIT, REVENUE_MISS),
+    ("혼자 운영", SOLO_HIT, SOLO_MISS),
+    ("무료 유입", ORGANIC_HIT, ORGANIC_MISS),
+    ("직접 쓸 것", DOGFOOD_HIT, DOGFOOD_MISS),
+]
+MAX_PER_CRITERION = 25
+PICK_CUTOFF = 40          # 이 점수 아래는 다이제스트 본문에 올리지 않는다
+
+
+def score_criterion(text, hits, misses):
+    """한 조건을 0~25점으로 채점하고, 걸린 표현을 함께 돌려준다."""
+    score, found = 0, []
+    for pattern, weight in hits:
+        m = re.search(pattern, text, re.I)
+        if m:
+            score += weight
+            found.append(m.group(0).strip())
+    for pattern, weight in misses:
+        m = re.search(pattern, text, re.I)
+        if m:
+            score += weight
+            found.append("!" + m.group(0).strip())
+    return max(0, min(MAX_PER_CRITERION, score)), found
+
+
+def score_item(item):
+    """항목 하나를 네 조건으로 채점한다. 네트워크를 쓰지 않으므로 그대로 시험 가능."""
+    text = " ".join(filter(None, [item.get("title", ""), item.get("text", "")]))
+    parts, total = [], 0
+    for name, hits, misses in CRITERIA:
+        s, found = score_criterion(text, hits, misses)
+        total += s
+        parts.append({"name": name, "score": s, "evidence": found})
+    return total, parts
+
+
+def extract_money(text):
+    """글에 적힌 가장 큰 금액을 뽑아 둔다. 수익 규모를 한눈에 보려는 용도."""
+    best, label = 0, None
+    for m in re.finditer(r"\$\s?([\d,]+(?:\.\d+)?)\s?([kKmM])?", text):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        unit = (m.group(2) or "").lower()
+        if unit == "k":
+            v *= 1_000
+        elif unit == "m":
+            v *= 1_000_000
+        if v > best:
+            best, label = v, m.group(0).strip()
+    return best, label
+
+
+# ------------------------------------------------------------------ 수집기
+def get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def fetch_hn(since_ts, queries):
+    """Show HN 과 수익 이야기가 오가는 검색어 몇 개를 가져온다."""
+    items, seen = [], set()
+
+    def add(hit, source):
+        oid = hit.get("objectID")
+        if not oid or oid in seen:
+            return
+        seen.add(oid)
+        items.append({
+            "source": source,
+            "title": (hit.get("title") or hit.get("story_title") or "").strip(),
+            "text": re.sub(r"<[^>]+>", " ", hit.get("story_text") or hit.get("comment_text") or "")[:2000],
+            "url": hit.get("url") or f"https://news.ycombinator.com/item?id={oid}",
+            "discuss": f"https://news.ycombinator.com/item?id={oid}",
+            "points": hit.get("points") or 0,
+            "comments": hit.get("num_comments") or 0,
+            "author": hit.get("author") or "",
+        })
+
+    base = "https://hn.algolia.com/api/v1/search_by_date"
+    for hit in get_json(f"{base}?tags=show_hn&numericFilters=created_at_i>{since_ts}&hitsPerPage=50").get("hits", []):
+        add(hit, "Show HN")
+    for q in queries:
+        url = (f"https://hn.algolia.com/api/v1/search?query={urllib.parse.quote(q)}"
+               f"&tags=story&numericFilters=created_at_i>{since_ts}&hitsPerPage=25")
+        for hit in get_json(url).get("hits", []):
+            add(hit, f"HN:{q}")
+        time.sleep(0.4)          # 공개 API 에 대한 최소한의 예의
+    return items
+
+
+def fetch_reddit(subs):
+    items = []
+    for sub in subs:
+        url = f"https://www.reddit.com/r/{sub}/top.json?t=day&limit=30"
+        for child in get_json(url).get("data", {}).get("children", []):
+            d = child.get("data", {})
+            if d.get("stickied") or d.get("over_18"):
+                continue
+            items.append({
+                "source": f"r/{sub}",
+                "title": (d.get("title") or "").strip(),
+                "text": (d.get("selftext") or "")[:2000],
+                "url": d.get("url_overridden_by_dest") or ("https://www.reddit.com" + d.get("permalink", "")),
+                "discuss": "https://www.reddit.com" + d.get("permalink", ""),
+                "points": d.get("score") or 0,
+                "comments": d.get("num_comments") or 0,
+                "author": d.get("author") or "",
+            })
+        time.sleep(1.0)          # 레딧은 과하게 두드리면 429 를 준다
+    return items
+
+
+SOURCES = [
+    ("Hacker News", lambda since: fetch_hn(
+        since, ["MRR", "bootstrapped", "side project revenue", "indie hacker"])),
+    ("Reddit", lambda since: fetch_reddit(
+        ["SideProject", "indiehackers", "microsaas", "SaaS", "EntrepreneurRideAlong"])),
+]
+
+
+def collect(since_ts):
+    """소스 하나가 죽어도 나머지는 살린다. 매일 도는 작업이라 전부 아니면 전무는 곤란하다."""
+    items, notes = [], []
+    for name, fn in SOURCES:
+        try:
+            got = fn(since_ts)
+            items.extend(got)
+            notes.append(f"{name}: {len(got)}건")
+        except Exception as e:                                   # noqa: BLE001
+            notes.append(f"{name}: 실패 ({type(e).__name__}: {e})")
+    return items, notes
+
+
+def dedupe(items):
+    out, seen = [], set()
+    for it in items:
+        key = re.sub(r"\W+", "", (it.get("title") or "").lower())[:80]
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(it)
+    return out
+
+
+# -------------------------------------------------------------------- 출력
+def render(items, notes, today, top_n):
+    scored = []
+    for it in items:
+        total, parts = score_item(it)
+        money, money_label = extract_money(" ".join([it.get("title", ""), it.get("text", "")]))
+        scored.append({**it, "total": total, "parts": parts, "money": money, "money_label": money_label})
+    scored.sort(key=lambda x: (-x["total"], -x["points"]))
+    picks = [s for s in scored if s["total"] >= PICK_CUTOFF][:top_n]
+
+    L = []
+    L.append(f"# 아이디어 다이제스트 — {today}")
+    L.append("")
+    L.append("혼자 만들어 파는 사람들의 어제 글 가운데, 네 가지 조건에 가까운 순서로 추렸다.")
+    L.append("점수는 참고용이고, 판단은 **근거로 걸린 표현**을 보고 하는 게 맞다.")
+    L.append("")
+    L.append(f"- 수집 {len(items)}건 → 중복 제거 후 {len(scored)}건 → {PICK_CUTOFF}점 이상 {len(picks)}건")
+    L.append(f"- 소스: {' · '.join(notes)}")
+    L.append("")
+    L.append("| 조건 | 배점 |")
+    L.append("|---|---|")
+    L.append("| 이미 재정 창출되는 것 | 25 |")
+    L.append("| 혼자 관리 가능한 것 | 25 |")
+    L.append("| 마케팅 비용이 들지 않는 것 | 25 |")
+    L.append("| 내가 직접 써볼 것 | 25 |")
+    L.append("")
+
+    if not picks:
+        L.append("---")
+        L.append("")
+        L.append("오늘은 컷오프를 넘긴 글이 없다. 조건이 까다로운 쪽이 정상이고,")
+        L.append("아래 '점수가 낮아도 눈에 띈 글'만 훑어도 충분하다.")
+        L.append("")
+
+    for i, s in enumerate(picks, 1):
+        L.append("---")
+        L.append("")
+        L.append(f"## {i}. {s['title']}")
+        L.append("")
+        bits = [f"**{s['total']}점**", s["source"]]
+        if s["money_label"]:
+            bits.append(f"금액 언급 {s['money_label']}")
+        bits.append(f"↑{s['points']} · 댓글 {s['comments']}")
+        L.append(" · ".join(bits))
+        L.append("")
+        for p in s["parts"]:
+            ev = ", ".join(f"`{e}`" for e in p["evidence"][:4]) if p["evidence"] else "—"
+            L.append(f"- {p['name']} **{p['score']}/25** · {ev}")
+        L.append("")
+        L.append(f"[원문]({s['url']}) · [토론]({s['discuss']})")
+        L.append("")
+
+    rest = [s for s in scored if s not in picks][:12]
+    if rest:
+        L.append("---")
+        L.append("")
+        L.append("### 점수가 낮아도 눈에 띈 글")
+        L.append("")
+        for s in rest:
+            L.append(f"- {s['total']}점 · {s['source']} · [{s['title']}]({s['discuss']})")
+        L.append("")
+
+    L.append("---")
+    L.append("")
+    L.append("`!` 가 붙은 표현은 감점 사유다 (예: `!we raised` → 혼자 운영 조건에서 멀어짐).")
+    L.append("")
+    L.append("규칙을 고치려면 `tools/idea_digest.py` 의 `CRITERIA` 위쪽 표현 목록만 손대면 된다.")
+    return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- 자체 시험
+FIXTURES = [
+    # (제목, 본문, 기대, 설명)
+    ("Show HN: I built a receipt tracker, $1.2k MRR as a solo founder, all organic from Reddit",
+     "", "high", "네 조건을 모두 건드리는 글"),
+    ("How I got to $8k/mo with a solo iOS expense app using SEO only",
+     "no ads, word of mouth", "high", "수익·혼자·무료유입·일상앱"),
+    ("Indie dev here: my budget planner app crossed $600 MRR, grew purely by word of mouth",
+     "", "mid", "조건은 맞지만 규모가 작아 중간대"),
+    ("We raised a $4M seed round to build our Kubernetes observability platform",
+     "our team is hiring", "low", "투자·팀·인프라 — 네 조건과 정반대"),
+    ("Show HN: My weekend project, a habit tracker. No revenue yet, looking for feedback only",
+     "", "low", "혼자·일상앱이지만 수익이 없어 탈락 — 수익이 가장 센 조건"),
+    ("Our enterprise SOC 2 compliance platform hit $50k MRR with paid ads",
+     "we are hiring, cofounders", "low", "수익은 크지만 나머지 셋이 전부 반대"),
+]
+
+
+def self_test():
+    print("채점 로직 자체 시험 (네트워크 없음)\n")
+    # 점수대는 실제 판정선과 같게 둔다. 임의의 구간을 시험하면 의미가 없다.
+    bands = {"high": (70, 100), "mid": (PICK_CUTOFF, 69), "low": (0, PICK_CUTOFF - 1)}
+    fails = 0
+    for title, text, want, why in FIXTURES:
+        total, parts = score_item({"title": title, "text": text})
+        lo, hi = bands[want]
+        ok = lo <= total <= hi
+        fails += 0 if ok else 1
+        print(f"{'✅' if ok else '❌'} {total:3d}점  기대 {want}({lo}~{hi})  — {why}")
+        print(f"     {title[:78]}")
+        for p in parts:
+            ev = ", ".join(p["evidence"][:3]) if p["evidence"] else "—"
+            print(f"       {p['name']} {p['score']:2d}/25  {ev}")
+        print()
+
+    # 금액 추출
+    cases = [("made $1.2k MRR last month", 1200.0), ("grew from $500 to $12,000 ARR", 12000.0),
+             ("no money mentioned", 0)]
+    for text, want in cases:
+        got, _ = extract_money(text)
+        ok = abs(got - want) < 0.01
+        fails += 0 if ok else 1
+        print(f"{'✅' if ok else '❌'} 금액 추출 {got:>10,.0f} (기대 {want:,.0f}) — {text}")
+
+    print(f"\n{'=' * 44}\n  {'실패 ' + str(fails) + '건' if fails else '전부 통과'}\n{'=' * 44}")
+    return 1 if fails else 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 화면에만 출력")
+    ap.add_argument("--self-test", action="store_true", help="네트워크 없이 채점 로직만 검사")
+    ap.add_argument("--hours", type=int, default=36, help="몇 시간 전까지의 글을 볼지")
+    ap.add_argument("--top", type=int, default=8, help="자세히 보여줄 상위 건수")
+    args = ap.parse_args()
+
+    if args.self_test:
+        return self_test()
+
+    now = datetime.now(timezone.utc)
+    since = int(now.timestamp()) - args.hours * 3600
+    items, notes = collect(since)
+    items = dedupe(items)
+    today = now.strftime("%Y-%m-%d")
+    out = render(items, notes, today, args.top)
+
+    if args.dry_run:
+        print(out)
+        return 0
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+    path = os.path.join(OUT_DIR, f"{today}.md")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(out)
+    print(f"{os.path.relpath(path, ROOT)} 에 {len(items)}건을 정리해 적었다.")
+    print(" · ".join(notes))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
