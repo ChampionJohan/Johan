@@ -197,6 +197,10 @@ def fetch_hn_comments(since_ts, queries):
             body = re.sub(r"\s+", " ", body).strip()
             if len(body) < 40:                       # 한 줄짜리 맞장구는 건진다
                 continue
+            # 검색어만 믿으면 엉뚱한 글이 딸려 온다. 실제로 첫 수집에서 브라우저 경쟁
+            # 기사 댓글이 올라왔다. 숫자가 적힌 댓글만 남겨 정밀도를 올린다.
+            if not re.search(r"\$\s?[\d,]|\b(?:mrr|arr)\b", body, re.I):
+                continue
             items.append({
                 "source": f"HN댓글:{q}",
                 # 제목은 글 제목을, 채점은 댓글 본문을 보게 둔다.
@@ -315,9 +319,16 @@ def collect(since_ts):
 
 
 def dedupe(items):
+    """토론 주소를 기준으로 묶는다.
+
+    처음에는 제목으로 묶었는데, 한 글에 달린 서로 다른 댓글이 전부 같은 글 제목을
+    들고 오는 탓에 한 건만 남고 나머지가 사라졌다. 주소는 항목마다 다르니 그걸 쓴다.
+    """
     out, seen = [], set()
     for it in items:
-        key = re.sub(r"\W+", "", (it.get("title") or "").lower())[:80]
+        key = (it.get("discuss") or "").strip().lower()
+        if not key:
+            key = re.sub(r"\W+", "", (it.get("title") or "").lower())[:80]
         if not key or key in seen:
             continue
         seen.add(key)
@@ -333,7 +344,11 @@ def render(items, notes, today, top_n):
         money, money_label = extract_money(" ".join([it.get("title", ""), it.get("text", "")]))
         scored.append({**it, "total": total, "parts": parts, "money": money, "money_label": money_label})
     scored.sort(key=lambda x: (-x["total"], -x["points"]))
-    picks = [s for s in scored if s["total"] >= PICK_CUTOFF][:top_n]
+    # 컷오프는 관문이 아니라 표시다. 처음에는 40점 미만을 전부 접어 버렸는데, 조건이
+    # 까다로워 통과가 0건인 날에는 근거를 한 줄도 못 보게 됐다. 지금은 늘 상위 몇 건의
+    # 채점 근거를 펴 두고, 컷오프는 "조건 통과" 표시로만 쓴다.
+    top = scored[:top_n]
+    cleared = sum(1 for s in scored if s["total"] >= PICK_CUTOFF)
 
     L = []
     L.append(f"# 아이디어 다이제스트 — {today}")
@@ -341,7 +356,7 @@ def render(items, notes, today, top_n):
     L.append("혼자 만들어 파는 사람들의 어제 글 가운데, 네 가지 조건에 가까운 순서로 추렸다.")
     L.append("점수는 참고용이고, 판단은 **근거로 걸린 표현**을 보고 하는 게 맞다.")
     L.append("")
-    L.append(f"- 수집 {len(items)}건 → 중복 제거 후 {len(scored)}건 → {PICK_CUTOFF}점 이상 {len(picks)}건")
+    L.append(f"- 수집 {len(items)}건 → 중복 제거 후 {len(scored)}건 → {PICK_CUTOFF}점 이상 {cleared}건")
     L.append(f"- 소스: {' · '.join(notes)}")
     L.append("")
     L.append("| 조건 | 배점 |")
@@ -352,36 +367,40 @@ def render(items, notes, today, top_n):
     L.append("| 내가 직접 써볼 것 | 25 |")
     L.append("")
 
-    if not picks:
-        L.append("---")
-        L.append("")
-        L.append("오늘은 컷오프를 넘긴 글이 없다. 조건이 까다로운 쪽이 정상이고,")
-        L.append("아래 '점수가 낮아도 눈에 띈 글'만 훑어도 충분하다.")
+    if cleared == 0:
+        L.append(f"오늘은 {PICK_CUTOFF}점을 넘긴 글이 없다. 네 조건을 다 만족하는 글은 매일 나오지")
+        L.append("않으니 그게 정상이다. 아래는 그래도 가장 가까웠던 순서다.")
         L.append("")
 
-    for i, s in enumerate(picks, 1):
+    for i, s in enumerate(top, 1):
         L.append("---")
         L.append("")
-        L.append(f"## {i}. {s['title']}")
+        mark = "✅" if s["total"] >= PICK_CUTOFF else "—"
+        L.append(f"## {mark} {i}. {s['title']}")
         L.append("")
         bits = [f"**{s['total']}점**", s["source"]]
         if s["money_label"]:
             bits.append(f"금액 언급 {s['money_label']}")
-        bits.append(f"↑{s['points']} · 댓글 {s['comments']}")
+        if s["points"]:
+            bits.append(f"↑{s['points']} · 댓글 {s['comments']}")
         L.append(" · ".join(bits))
         L.append("")
         for p in s["parts"]:
             ev = ", ".join(f"`{e}`" for e in p["evidence"][:4]) if p["evidence"] else "—"
             L.append(f"- {p['name']} **{p['score']}/25** · {ev}")
         L.append("")
+        # 댓글은 본문이 곧 내용이라 한 토막 보여 준다. 제목만으론 판단이 안 된다.
+        if s["source"].startswith("HN댓글") and s.get("text"):
+            L.append(f"> {s['text'][:280]}…")
+            L.append("")
         L.append(f"[원문]({s['url']}) · [토론]({s['discuss']})")
         L.append("")
 
-    rest = [s for s in scored if s not in picks][:12]
+    rest = scored[top_n:top_n + 12]
     if rest:
         L.append("---")
         L.append("")
-        L.append("### 점수가 낮아도 눈에 띈 글")
+        L.append("### 그 아래")
         L.append("")
         for s in rest:
             L.append(f"- {s['total']}점 · {s['source']} · [{s['title']}]({s['discuss']})")
