@@ -1,22 +1,23 @@
 name: idea-digest
 
-# 혼자 만들어 파는 사람들의 공개 글을 매일 한 번 모아 ideas/ 에 커밋한다.
-# X(트위터)는 읽지 않는다. 2026년 2월부터 읽기가 건당 과금이라 매일 돌리면 돈이 든다.
+# 혼자 만들어 파는 사람들의 일주일 치 공개 글을 금요일마다 모아 ideas/ 에 커밋한다.
+# X(트위터)는 읽지 않는다. 2026년 2월부터 읽기가 건당 과금이다.
 # 사람이 직접 볼 X 계정 목록은 ideas/README.md 에 있다.
 
 on:
   schedule:
-    # 매일 22:00 UTC = 한국 아침 07:00. GitHub 혼잡 시간대를 피해 정각을 비켜 둔다.
+    # 매주 금요일 아침. 목요일 22:05 UTC = 금요일 07:05 KST (KST = UTC+9).
+    # 요일 숫자가 목요일(4)인 건 UTC 기준이라 그렇다. 정각은 혼잡해서 비켜 둔다.
     #
     # 주의: 예약 실행은 저장소의 **기본 브랜치**에서만 돈다. 이 파일이 기본 브랜치에
     # 올라가 있지 않으면 아래 cron 은 영원히 돌지 않는다. (push 는 어느 브랜치에서나 돈다.)
-    - cron: "5 22 * * *"
+    - cron: "5 22 * * 4"
   workflow_dispatch:
     inputs:
       hours:
-        description: "몇 시간 전까지의 글을 볼지"
+        description: "몇 시간 전까지의 글을 볼지 (기본 168 = 일주일)"
         required: false
-        default: "36"
+        default: "168"
   push:
     # 수집기나 이 워크플로를 고쳤을 때만. 커밋은 하지 않고 돌아가는지만 확인한다.
     paths:
@@ -51,11 +52,11 @@ jobs:
         # 소스가 아직 열려 있는지, 응답 모양이 그대로인지 확인하는 용도.
         run: |
           python3 tools/idea_digest.py --probe
-          python3 tools/idea_digest.py --dry-run --hours 36 --top 3
+          python3 tools/idea_digest.py --dry-run --hours 168 --top 3
 
       - name: 다이제스트 수집
         if: github.event_name != 'push'
-        run: python3 tools/idea_digest.py --hours "${{ github.event.inputs.hours || '36' }}"
+        run: python3 tools/idea_digest.py --hours "${{ github.event.inputs.hours || '168' }}" --top 12
 
       - name: 변경이 있으면 커밋
         if: github.event_name != 'push'
@@ -68,7 +69,7 @@ jobs:
             echo "오늘 치 변경 없음 — 커밋하지 않는다."
             exit 0
           fi
-          git commit -m "ideas: $(date -u +%Y-%m-%d) 다이제스트"
+          git commit -m "ideas: $(date -u +%Y-%m-%d) 주간 다이제스트"
           # 사람이 같은 브랜치에 먼저 푸시했을 수 있으니 리베이스 후 한 번 더 시도한다.
           for i in 1 2 3; do
             if git push; then exit 0; fi

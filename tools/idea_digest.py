@@ -206,9 +206,8 @@ def fetch_hn_comments(since_ts, queries):
     '무엇을 만들었다'까지만 쓰고 숫자는 안 쓴다. 사람들이 '지금 월 얼마 나온다'를
     실제로 적는 자리는 **댓글**이다. 그래서 댓글을 따로 뒤진다.
     """
-    # 글 쪽과 달리 창을 일주일로 잡는다. '월 얼마 번다'는 고백은 매일 나오지 않아서,
-    # 하루치로 끊으면 거의 늘 0건이 된다. 같은 댓글이 며칠 겹쳐 보이는 편이 낫다.
-    since_ts = min(since_ts, int(time.time()) - 7 * 86400)
+    # 예전에는 글 쪽이 하루 창이라 댓글만 일주일로 따로 넓혔다. 다이제스트 자체가
+    # 주간이 되면서 그럴 이유가 없어졌고, 호출하는 쪽 기간을 그대로 쓴다.
     items, seen = [], set()
     for q in queries:
         # search 가 아니라 search_by_date 를 쓴다. 관련도 검색은 질의어가 본문에 없는
@@ -366,7 +365,7 @@ def dedupe(items):
 
 
 # -------------------------------------------------------------------- 출력
-def render(items, notes, today, top_n):
+def render(items, notes, today, top_n, window_hours=168):
     scored = []
     for it in items:
         total, parts = score_item(it)
@@ -380,12 +379,13 @@ def render(items, notes, today, top_n):
     cleared = sum(1 for s in scored if s["total"] >= PICK_CUTOFF)
 
     L = []
-    L.append(f"# 아이디어 다이제스트 — {today}")
+    L.append(f"# 이번 주 아이디어 다이제스트 — {today}")
     L.append("")
-    L.append("혼자 만들어 파는 사람들의 어제 글 가운데, 네 가지 조건에 가까운 순서로 추렸다.")
+    L.append("혼자 만들어 파는 사람들의 **최근 일주일** 글 가운데, 네 가지 조건에 가까운 순서로 추렸다.")
     L.append("점수는 참고용이고, 판단은 **근거로 걸린 표현**을 보고 하는 게 맞다.")
     L.append("")
     L.append(f"- 수집 {len(items)}건 → 중복 제거 후 {len(scored)}건 → {PICK_CUTOFF}점 이상 {cleared}건")
+    L.append(f"- 기간: 최근 {window_hours}시간")
     L.append(f"- 소스: {' · '.join(notes)}")
     L.append("")
     L.append("| 조건 | 배점 |")
@@ -516,8 +516,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 화면에만 출력")
     ap.add_argument("--self-test", action="store_true", help="네트워크 없이 채점 로직만 검사")
     ap.add_argument("--probe", action="store_true", help="각 소스가 이 IP 에서 열리는지 확인")
-    ap.add_argument("--hours", type=int, default=36, help="몇 시간 전까지의 글을 볼지")
-    ap.add_argument("--top", type=int, default=8, help="자세히 보여줄 상위 건수")
+    ap.add_argument("--hours", type=int, default=168, help="몇 시간 전까지의 글을 볼지 (기본 168 = 일주일)")
+    ap.add_argument("--top", type=int, default=12, help="자세히 보여줄 상위 건수")
     args = ap.parse_args()
 
     if args.self_test:
@@ -530,7 +530,7 @@ def main():
     items, notes = collect(since)
     items = dedupe(items)
     today = now.strftime("%Y-%m-%d")
-    out = render(items, notes, today, args.top)
+    out = render(items, notes, today, args.top, args.hours)
 
     if args.dry_run:
         print(out)
