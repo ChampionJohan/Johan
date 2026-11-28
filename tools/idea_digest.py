@@ -184,9 +184,14 @@ def fetch_hn_comments(since_ts, queries):
     '무엇을 만들었다'까지만 쓰고 숫자는 안 쓴다. 사람들이 '지금 월 얼마 나온다'를
     실제로 적는 자리는 **댓글**이다. 그래서 댓글을 따로 뒤진다.
     """
+    # 글 쪽과 달리 창을 일주일로 잡는다. '월 얼마 번다'는 고백은 매일 나오지 않아서,
+    # 하루치로 끊으면 거의 늘 0건이 된다. 같은 댓글이 며칠 겹쳐 보이는 편이 낫다.
+    since_ts = min(since_ts, int(time.time()) - 7 * 86400)
     items, seen = [], set()
     for q in queries:
-        url = (f"https://hn.algolia.com/api/v1/search?query={urllib.parse.quote(q)}"
+        # search 가 아니라 search_by_date 를 쓴다. 관련도 검색은 질의어가 본문에 없는
+        # 글까지 끌어와서, 아래 숫자 필터에 전부 걸러지고 0건이 되는 일이 있었다.
+        url = (f"https://hn.algolia.com/api/v1/search_by_date?query={urllib.parse.quote(q)}"
                f"&tags=comment&numericFilters=created_at_i>{since_ts}&hitsPerPage=40")
         for hit in get_json(url).get("hits", []):
             oid = hit.get("objectID")
