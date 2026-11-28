@@ -177,33 +177,95 @@ def fetch_hn(since_ts, queries):
     return items
 
 
-def fetch_reddit(subs):
-    items = []
-    for sub in subs:
-        url = f"https://www.reddit.com/r/{sub}/top.json?t=day&limit=30"
-        for child in get_json(url).get("data", {}).get("children", []):
-            d = child.get("data", {})
-            if d.get("stickied") or d.get("over_18"):
+def fetch_hn_comments(since_ts, queries):
+    """댓글에서 매출 이야기를 찾는다.
+
+    첫 실전 수집에서 40점을 넘긴 글이 한 건도 없었다. 이유는 분명했다. Show HN 제목은
+    '무엇을 만들었다'까지만 쓰고 숫자는 안 쓴다. 사람들이 '지금 월 얼마 나온다'를
+    실제로 적는 자리는 **댓글**이다. 그래서 댓글을 따로 뒤진다.
+    """
+    items, seen = [], set()
+    for q in queries:
+        url = (f"https://hn.algolia.com/api/v1/search?query={urllib.parse.quote(q)}"
+               f"&tags=comment&numericFilters=created_at_i>{since_ts}&hitsPerPage=40")
+        for hit in get_json(url).get("hits", []):
+            oid = hit.get("objectID")
+            if not oid or oid in seen:
+                continue
+            seen.add(oid)
+            body = re.sub(r"<[^>]+>", " ", hit.get("comment_text") or "")
+            body = re.sub(r"\s+", " ", body).strip()
+            if len(body) < 40:                       # 한 줄짜리 맞장구는 건진다
                 continue
             items.append({
-                "source": f"r/{sub}",
-                "title": (d.get("title") or "").strip(),
-                "text": (d.get("selftext") or "")[:2000],
-                "url": d.get("url_overridden_by_dest") or ("https://www.reddit.com" + d.get("permalink", "")),
-                "discuss": "https://www.reddit.com" + d.get("permalink", ""),
-                "points": d.get("score") or 0,
-                "comments": d.get("num_comments") or 0,
-                "author": d.get("author") or "",
+                "source": f"HN댓글:{q}",
+                # 제목은 글 제목을, 채점은 댓글 본문을 보게 둔다.
+                "title": (hit.get("story_title") or "(제목 없음)").strip(),
+                "text": body[:2000],
+                "url": f"https://news.ycombinator.com/item?id={oid}",
+                "discuss": f"https://news.ycombinator.com/item?id={oid}",
+                "points": 0,
+                "comments": 0,
+                "author": hit.get("author") or "",
             })
-        time.sleep(1.0)          # 레딧은 과하게 두드리면 429 를 준다
+        time.sleep(0.4)
     return items
 
 
+def fetch_lobsters():
+    """Lobsters 신규 글. HN 보다 작지만 만드는 사람 비율이 높다."""
+    items = []
+    for row in get_json("https://lobste.rs/newest.json")[:40]:
+        if not isinstance(row, dict):
+            continue
+        items.append({
+            "source": "Lobsters",
+            "title": (row.get("title") or "").strip(),
+            "text": re.sub(r"<[^>]+>", " ", row.get("description") or "")[:2000],
+            "url": row.get("url") or row.get("comments_url") or "",
+            "discuss": row.get("comments_url") or row.get("url") or "",
+            "points": row.get("score") or 0,
+            "comments": row.get("comment_count") or 0,
+            "author": (row.get("submitter_user") or {}).get("username")
+                      if isinstance(row.get("submitter_user"), dict) else (row.get("submitter_user") or ""),
+        })
+    return items
+
+
+def fetch_producthunt():
+    """Product Hunt 피드. 그날 나온 것들이라 '수익'보다 '무엇이 먹히는가' 쪽 신호다."""
+    import xml.etree.ElementTree as ET
+    req = urllib.request.Request("https://www.producthunt.com/feed",
+                                 headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        root = ET.fromstring(r.read())
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    items = []
+    for e in root.findall("a:entry", ns)[:40]:
+        title = (e.findtext("a:title", "", ns) or "").strip()
+        summary = re.sub(r"<[^>]+>", " ", e.findtext("a:content", "", ns) or "")
+        link_el = e.find("a:link", ns)
+        link = link_el.get("href") if link_el is not None else ""
+        items.append({
+            "source": "Product Hunt",
+            "title": title,
+            "text": re.sub(r"\s+", " ", summary)[:2000],
+            "url": link, "discuss": link,
+            "points": 0, "comments": 0, "author": "",
+        })
+    return items
+
+
+# 레딧은 뺐다. GitHub Actions 러너의 IP 에서 r/*.json 과 .rss 가 모두 403/404 로 막힌다
+# (`--probe` 로 확인). 사람 브라우저로는 열리니, 레딧은 직접 보는 쪽으로 두고
+# 그 목록은 ideas/README.md 에 적어 두었다.
 SOURCES = [
-    ("Hacker News", lambda since: fetch_hn(
-        since, ["MRR", "bootstrapped", "side project revenue", "indie hacker"])),
-    ("Reddit", lambda since: fetch_reddit(
-        ["SideProject", "indiehackers", "microsaas", "SaaS", "EntrepreneurRideAlong"])),
+    ("Show HN", lambda since: fetch_hn(
+        since, ["bootstrapped", "side project revenue", "indie hacker"])),
+    ("HN 댓글", lambda since: fetch_hn_comments(
+        since, ["MRR", "my side project makes", "revenue from my app", "bootstrapped solo"])),
+    ("Lobsters", lambda since: fetch_lobsters()),
+    ("Product Hunt", lambda since: fetch_producthunt()),
 ]
 
 
