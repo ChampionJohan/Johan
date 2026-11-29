@@ -1,0 +1,29 @@
+오늘의 투자 공부 | 공모주 청약 절차
+#공모주청약
+
+청약은 "이 가격에 이만큼 살게요"라고 신청하고, 사겠다는 사람이 많으면 배정받는 방식입니다. 일반 매수와 달리 주식 수보다 신청이 많아 나눠 받습니다.
+
+① 공모 희망가: 증권사가 기관 수요를 조사(수요예측)해 정합니다. 기관 수요가 몰려 희망가 상단으로 확정되면 인기가 있다는 신호입니다.
+② 청약: 증권사 앱의 '청약' 메뉴에서 종목을 고르고 수량을 입력합니다. 기간은 보통 이틀입니다. 시장 구분이 '유가증권시장'이면 코스피, '코스닥'이면 코스닥 상장입니다.
+③ 증거금: 일반 청약은 보통 청약금액의 50%만 계좌에 있으면 됩니다. 예) 공모가 13만 6천 원, 10주 청약 → 68만 원.
+④ 주관사·인수회사: 여러 증권사가 나눠 받으므로 증권사마다 배정 수량이 다르고, 중복 청약은 안 됩니다.
+⑤ 환불일: 배정받지 못한 돈은 돌려받습니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | How IPO Subscription Works
+#IPOSubscription
+
+A subscription means "I'll buy this many shares at this price." When more people want shares than are available, shares are allocated.
+
+
+① Offer price range: the lead underwriter surveys institutions (book-building) to set it. If demand pushes the final price to the top of the range, that signals popularity.
+
+② Subscribe: choose the IPO under "Subscription" in your brokerage app and enter a quantity. It usually runs two days. "Securities market" means KOSPI; "KOSDAQ" means KOSDAQ.
+
+③ Margin: general subscribers typically deposit 50% of the order amount. Example: offer price KRW 136,000 x 10 shares = KRW 680,000, so KRW 340,000 is required.
+
+④ Underwriters: several brokers share the deal, allocations differ by broker, and duplicate subscriptions are not allowed.
+
+⑤ Refund date: money for unallocated shares is returned.
