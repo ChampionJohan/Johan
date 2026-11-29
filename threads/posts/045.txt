@@ -1,0 +1,24 @@
+오늘의 투자 공부 | 경쟁률·배정·환불
+#청약경쟁률
+
+① 경쟁률: 청약 신청 수량 ÷ 모집 수량. 청약 마감 때까지 실시간으로 오르며, 막판에 몰리는 경우가 많습니다. 증권사별로 다르고 최종 통합 경쟁률은 나중에 공개됩니다.
+
+② 배정: 현재는 균등배정(청약자 수로 똑같이 나눔)과 비례배정(청약 수량에 비례)을 함께 씁니다. 비례배정은 내 청약 수량 ÷ 경쟁률로 계산합니다. 예) 100주를 54대 1 경쟁률로 청약하면 약 2주. 균등배정 덕분에 소액으로도 1~2주는 받을 수 있게 되었습니다. 정확한 비율은 증권신고서와 증권사 공지로 확인하세요.
+
+③ 환불: 증거금 중 쓰지 않은 돈이 환불일에 돌아옵니다. 환불금이 CMA·RP로 자동 운용되지 않는 계좌라면 직접 옮겨야 하루 이틀의 이자 손실을 막을 수 있습니다.
+
+④ 과거에는 목돈을 가진 사람이 유리하다는 비판이 있었고, 그 뒤 균등배정이 도입되었습니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Competition Ratio, Allocation and Refunds
+#IPOCompetition
+
+① Competition ratio: shares applied for divided by shares offered. It rises in real time until the close, often spiking at the last minute. It differs by broker; the final combined ratio is published later.
+
+② Allocation: today both equal allocation (split evenly by number of applicants) and proportional allocation (by order size) are used. Proportional shares = your order divided by the ratio. Example: 100 shares at 54-to-1 gives about 2 shares. Equal allocation lets even small investors get 1 or 2 shares. Check the exact split in the filing and your broker's notice.
+
+③ Refund: unused margin comes back on the refund date. If the refund isn't automatically invested in a CMA or RP, move it yourself to avoid losing a day or two of interest.
+
+④ In the past, large investors had an edge, which drew criticism; equal allocation was introduced afterward.
