@@ -1,0 +1,32 @@
+오늘의 투자 공부 | 차트의 보조 신호들
+#차트기초
+
+① 정배열·역배열: 5·20·60·120일 이동평균선이 위에서부터 짧은 순으로 쌓이면 정배열(장기 상승 흐름), 반대면 역배열(하락 흐름)입니다. 중요한 것은 왜 그런 흐름인지 기업을 살펴보는 습관입니다.
+
+② 골든크로스·데드크로스: 단기선이 장기선을 위로 뚫으면 골든크로스, 아래로 뚫으면 데드크로스입니다. 후행 지표라 속임수도 많습니다.
+
+③ 지지선·저항선: 떨어질 때마다 받쳐 주는 가격대가 지지선, 오를 때마다 막히는 가격대가 저항선입니다.
+
+④ 매물대: 과거에 거래가 많이 일어난 가격대입니다. 그때 산 사람들이 본전에 팔려는 물량이 나오면 저항이 되기도 합니다.
+
+⑤ 거래량: 주가 상승과 함께 거래량이 늘면 관심이 커졌다는 뜻입니다. 갑자기 거래량이 터진 날은 뉴스부터 확인하세요.
+
+차트는 과거 기록입니다. 판단은 기업 분석과 함께 하세요.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Other Chart Signals
+#ChartBasics
+
+① Bullish and bearish alignment: when the 5-, 20-, 60- and 120-day moving averages stack from short on top to long on the bottom, it is bullish alignment (a long uptrend); the reverse is bearish. The key habit is asking why, by studying the company.
+
+② Golden cross and death cross: a short-term average crossing above a long-term one is a golden cross; crossing below is a death cross. They lag the price and often give false signals.
+
+③ Support and resistance: a price level that repeatedly holds a falling stock is support; one that repeatedly caps a rally is resistance.
+
+④ Volume profile: price zones with heavy past trading. Holders who bought there may sell at breakeven, creating resistance.
+
+⑤ Trading volume: rising volume with a rising price means growing interest. If volume suddenly spikes, check the news first.
+
+A chart is a record of the past. Decide together with company analysis.

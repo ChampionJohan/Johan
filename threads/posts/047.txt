@@ -1,0 +1,41 @@
+오늘의 투자 공부 | 캔들(봉) 읽는 법
+#캔들차트
+
+캔들 하나는 한 기간의 시가·고가·저가·종가 네 가지 가격을 한눈에 보여 줍니다.
+
+• 양봉(한국은 빨강): 종가가 시가보다 높게 끝난 날
+• 음봉(한국은 파랑): 종가가 시가보다 낮게 끝난 날
+• 몸통은 시가~종가, 위·아래 꼬리는 고가·저가까지의 범위입니다. (해외는 색이 반대인 곳이 많음)
+
+기간별: 분봉·일봉·주봉·월봉. 캔들 하나가 1분, 하루, 한 주, 한 달을 나타냅니다. 단기는 분·일봉, 장기는 주·월봉을 봅니다.
+
+모양 읽기
+• 꼬리 없는 긴 양봉: 장중 밀림 없이 매수세가 강했던 날. 상한가로 시작해 끝나면 '점상'입니다.
+• 긴 아래꼬리 양봉: 떨어지다가 마지막에 되돌려 올린 모양으로 매수세 회복을 뜻합니다.
+• 긴 위꼬리 양봉: 올랐다가 밀려난 모양으로 상승이 약했음을 뜻합니다.
+
+모양은 참고일 뿐 다음 날을 보장하지 않습니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | How to Read Candlesticks
+#Candlestick
+
+One candle shows four prices for a period: open, high, low and close.
+
+• Bullish candle (red in Korea): the close is above the open
+• Bearish candle (blue in Korea): the close is below the open
+• The body spans open to close; the upper and lower wicks reach the high and low. (Many overseas markets use the opposite colors.)
+
+By period: minute, daily, weekly and monthly candles each represent 1 minute, 1 day, 1 week or 1 month. Short-term traders watch minute and daily charts; long-term investors watch weekly and monthly.
+
+Reading shapes
+
+• Long bullish candle with no wicks: buyers dominated all day without a pullback. Opening and closing at the upper limit is called "jeomsang."
+
+• Long lower wick, bullish: fell, then recovered, a sign of returning buying power.
+
+• Long upper wick, bullish: rose, then got pushed back, meaning the rally was weak.
+
+A shape is only a clue and does not guarantee the next day.
