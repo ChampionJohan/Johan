@@ -1,0 +1,30 @@
+오늘의 투자 공부 | 개인·외국인·기관과 단타의 비용
+#투자주체
+
+주식 시장에는 세 주체가 있습니다.
+• 개인: 일반 투자자
+• 기관: 은행, 보험사, 증권사, 투자신탁, 연기금 등 법인 형태의 투자자
+• 외국인: 외국 국적의 자금
+
+시장 전체에서 개인의 보유 비중은 크지 않은 편이지만 거래 비중은 높은 것으로 알려져 있습니다. 개인이 자주 사고판다는 뜻입니다. 거래할 때마다 수수료와 세금이 나가고, 손익을 합치면 남는 순이익이 생각보다 작을 수 있습니다. 증권사는 수수료로 수익을 내기 때문에 장기 보유보다 잦은 거래가 늘 때 이익이 커집니다. 빠르게 수익을 내는 경쟁 이벤트에 자극받아 단타 습관이 생기기도 합니다.
+
+프로그램 매매는 컴퓨터가 여러 종목을 묶어 한꺼번에 사고파는 방식으로 주로 기관과 외국인이 씁니다.
+
+기간산업(전력, 통신 등)에는 외국인 지분 한도가 있어 경영권을 외국인이 가져가지 못하게 합니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Investor Types and the Cost of Day Trading
+#InvestorTypes
+
+The market has three kinds of players.
+• Individuals: ordinary investors
+• Institutions: corporate investors such as banks, insurers, brokers, trusts and pension funds
+• Foreigners: money from abroad
+
+Individuals are said to hold a small share of the market but account for a large share of trading, meaning they trade often. Each trade costs fees and taxes, so net profit after all gains and losses can be smaller than expected. Brokers earn from fees, so frequent trading helps them more than long-term holding, and contests that reward quick gains can nudge people toward day trading.
+
+Program trading is when computers buy and sell baskets of stocks at once, mostly used by institutions and foreigners.
+
+Key industries such as power and telecom have foreign ownership caps so that foreigners cannot take control.
