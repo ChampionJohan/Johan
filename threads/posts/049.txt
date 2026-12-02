@@ -1,0 +1,24 @@
+오늘의 투자 공부 | 주식·채권·펀드·ETF 한눈에
+#투자상품
+
+① 주식: 회사를 피자 한 판, 주식을 한 조각이라고 하면 주주는 그 회사의 주인입니다. 이익을 배당으로 받을 권리와 주주총회에서 투표하는 의결권이 있습니다.
+
+② 채권: 국가나 기업이 돈을 빌리며 발행하는 증서입니다. 원금과 이자를 돌려받습니다. 회사는 빚을 지면 이자 부담이, 주식을 팔면 지분 희석(경영권 약화)이 생기기 때문에 둘 사이에서 고민합니다.
+
+③ 펀드: 여러 종목을 바구니에 담아 운용합니다. 소액으로 분산투자가 가능하지만 운용 보수가 매년 빠져나가므로 직접 투자보다 더 나은 성과를 내야 합니다.
+
+④ ETF: 지수를 따라가도록 만든 펀드를 주식처럼 사고파는 상품입니다. 보수가 펀드보다 낮은 편이지만 종목마다 다르고, 구성 종목에 좋은 기업과 그렇지 않은 기업이 함께 담깁니다. 투자 전에 보수와 구성 종목을 확인하세요.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Stocks, Bonds, Funds and ETFs at a Glance
+#InvestmentProducts
+
+① Stocks: if a company is a whole pizza, a share is one slice, and shareholders are owners. You have a right to dividends and a vote at shareholder meetings.
+
+② Bonds: certificates a government or company issues when borrowing. You get your principal back plus interest. A firm weighs debt (interest burden) against selling shares (diluting control).
+
+③ Funds: many holdings in one basket, managed for you. Small amounts can be diversified, but annual management fees come out, so a fund has to beat doing it yourself.
+
+④ ETFs: index-tracking funds traded like stocks. Fees are usually lower than funds but vary, and the basket can hold both good and weak companies. Check fees and holdings before buying.

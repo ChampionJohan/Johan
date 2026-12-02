@@ -1,0 +1,28 @@
+오늘의 투자 공부 | 시가총액·예수금·배당수익률
+#시가총액
+
+• 시가총액 = 주가 × 주식 수. 피자 한 판(회사)의 값입니다. 주가가 높다고 큰 회사가 아닙니다. 피자를 더 잘게 쪼개면 주가는 내려가도 시가총액은 그대로입니다. 초보자는 주가보다 시가총액으로 회사 규모를 보는 습관을 들이세요.
+
+• 자본금은 사업의 밑천으로 보통 액면가 × 주식 수입니다. 정상적인 회사는 시가총액이 자본금보다 훨씬 큽니다.
+
+• 예수금: 증권 계좌에 넣은 돈을 임시 보관하는 곳입니다. 이자가 거의 없으니 CMA에 두었다가 매수할 때만 옮기면 이자를 챙길 수 있습니다.
+
+• 결제: 주식을 사고팔면 돈과 주식은 보통 2거래일 뒤(T+2)에 오갑니다. 현재 T+2이고 2028년 T+1 전환이 목표입니다. 급한 돈은 미리 팔아 두세요.
+
+• 배당수익률 = 배당금 ÷ 내가 산 가격. 싸게 산 사람의 수익률이 더 높습니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Market Cap, Cash Balance and Dividend Yield
+#MarketCap
+
+• Market cap = share price x shares outstanding, the price of the whole pizza. A high share price does not mean a big company. Cut the pizza into more slices and the price drops while market cap stays the same. Beginners should judge size by market cap.
+
+• Capital is the business's starting funds, usually par value x shares. A healthy company's market cap is far above its capital.
+
+• Cash balance: where deposited money waits in a brokerage account. It earns almost nothing, so keep money in a CMA and move it only when buying.
+
+• Settlement: cash and shares usually change hands two business days after a trade (T+2). T+1 is targeted for 2028. Sell early if you need cash.
+
+• Dividend yield = dividend / your purchase price, so a cheaper entry gives a higher yield.
