@@ -375,6 +375,37 @@ def dedupe(items):
     return out
 
 
+def hn_discussion(object_id, want=3):
+    """HN 글의 최신 점수·댓글 수와 윗댓글 몇 개를 가져온다.
+
+    다이제스트를 읽는 쪽(사람이든 Claude 든)이 링크를 열 수 없는 환경일 수 있다.
+    실제로 그래서 한 주는 상위 항목을 확인하지 못한 채 넘어갈 뻔했다. 판단에 필요한
+    건 대부분 댓글 첫머리에 있으니, 수집할 때 같이 담아 둔다. 수집은 러너에서 돌고
+    러너는 HN 을 막지 않는다.
+
+    검색 색인의 점수·댓글 수는 글이 올라온 직후 값이라 거의 늘 0 에 가깝다.
+    여기서 받는 값이 진짜 현재 수치다.
+    """
+    try:
+        d = get_json(f"https://hn.algolia.com/api/v1/items/{object_id}")
+    except Exception:                                            # noqa: BLE001
+        return None
+    out, kids = [], d.get("children") or []
+    for c in kids:
+        if not isinstance(c, dict) or c.get("type") != "comment":
+            continue
+        txt = re.sub(r"<[^>]+>", " ", c.get("text") or "")
+        txt = re.sub(r"\s+", " ", txt).strip()
+        if len(txt) < 40:
+            continue
+        out.append({"author": c.get("author") or "", "text": txt})
+        if len(out) >= want:
+            break
+    return {"points": d.get("points") or 0,
+            "n_comments": sum(1 for c in kids if isinstance(c, dict) and c.get("type") == "comment"),
+            "comments": out}
+
+
 # -------------------------------------------------------------------- 출력
 def render(items, notes, today, top_n, window_hours=168):
     scored = []
@@ -388,6 +419,14 @@ def render(items, notes, today, top_n, window_hours=168):
     # 채점 근거를 펴 두고, 컷오프는 "조건 통과" 표시로만 쓴다.
     top = scored[:top_n]
     cleared = sum(1 for s in scored if s["total"] >= PICK_CUTOFF)
+
+    # 상위 몇 건만 토론을 받아 온다. 전부 받으면 호출이 과하고, 아래쪽은 어차피
+    # 제목만 훑고 넘어가는 자리다.
+    for s_ in top:
+        m = re.search(r"item\?id=(\d+)", s_.get("discuss") or "")
+        s_["hn"] = hn_discussion(m.group(1)) if m else None
+        if m:
+            time.sleep(0.3)
 
     L = []
     L.append(f"# 이번 주 아이디어 다이제스트 — {today}")
@@ -425,7 +464,11 @@ def render(items, notes, today, top_n, window_hours=168):
         bits = [f"**{s['total']}점**", s["source"]]
         if s["money_label"]:
             bits.append(f"금액 언급 {s['money_label']}")
-        if s["points"]:
+        hn = s.get("hn")
+        if hn:
+            # 색인 당시 값이 아니라 지금 값. 반응이 있었는지 없었는지가 여기서 갈린다.
+            bits.append(f"↑{hn['points']} · 댓글 {hn['n_comments']}")
+        elif s["points"]:
             bits.append(f"↑{s['points']} · 댓글 {s['comments']}")
         L.append(" · ".join(bits))
         L.append("")
@@ -436,6 +479,15 @@ def render(items, notes, today, top_n, window_hours=168):
         # 댓글은 본문이 곧 내용이라 한 토막 보여 준다. 제목만으론 판단이 안 된다.
         if s["source"].startswith("HN댓글") and s.get("text"):
             L.append(f"> {s['text'][:280]}…")
+            L.append("")
+        # 링크를 못 여는 환경에서도 판단할 수 있도록 토론 첫머리를 함께 싣는다.
+        if hn and hn["comments"]:
+            L.append("<details><summary>토론 첫머리</summary>")
+            L.append("")
+            for c in hn["comments"]:
+                L.append(f"- **{c['author']}**: {c['text'][:400]}" + ("…" if len(c["text"]) > 400 else ""))
+            L.append("")
+            L.append("</details>")
             L.append("")
         L.append(f"[원문]({s['url']}) · [토론]({s['discuss']})")
         L.append("")
