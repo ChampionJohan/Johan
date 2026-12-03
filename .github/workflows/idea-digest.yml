@@ -19,10 +19,14 @@ on:
         required: false
         default: "168"
   push:
-    # 수집기나 이 워크플로를 고쳤을 때만. 커밋은 하지 않고 돌아가는지만 확인한다.
     paths:
+      # 수집기나 이 워크플로를 고쳤을 때 (고친 김에 최신 다이제스트도 하나 남긴다)
       - "tools/idea_digest.py"
       - ".github/workflows/idea-digest.yml"
+      # "지금 한 번 돌려 달라"는 신호. ideas/.run 에 날짜만 적어 커밋하면 된다.
+      # 예약 실행이 기본 브랜치에서만 도는 탓에, 이 브랜치에서 수집을 부르는 유일한
+      # 방법이다. 소스 파일에 날짜 주석을 넣어 CI 를 깨우는 것보다 이 편이 정직하다.
+      - "ideas/.run"
 
 permissions:
   contents: write
