@@ -19,6 +19,7 @@ X 는 사람이 직접 보는 쪽이 낫고, 그 목록은 ideas/README.md 에 �
 """
 
 import argparse
+import html
 import json
 import os
 import re
@@ -397,7 +398,8 @@ def hn_discussion(object_id, want=3):
     for c in kids:
         if not isinstance(c, dict) or c.get("type") != "comment":
             continue
-        txt = re.sub(r"<[^>]+>", " ", c.get("text") or "")
+        # 태그를 걷어낸 뒤 &quot; &#x27; 같은 실체 참조까지 풀어야 읽을 수 있다.
+        txt = html.unescape(re.sub(r"<[^>]+>", " ", c.get("text") or ""))
         txt = re.sub(r"\s+", " ", txt).strip()
         if len(txt) < 40:
             continue
