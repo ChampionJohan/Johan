@@ -388,7 +388,10 @@ def hn_discussion(object_id, want=3):
     """
     try:
         d = get_json(f"https://hn.algolia.com/api/v1/items/{object_id}")
-    except Exception:                                            # noqa: BLE001
+    except Exception as e:                                       # noqa: BLE001
+        # 조용히 None 을 돌려주다가, 토론이 통째로 비어 있는데 이유를 알 수 없는
+        # 일이 있었다. 다이제스트를 막을 일은 아니지만 로그에는 남겨야 한다.
+        print(f"  토론 가져오기 실패 ({object_id}): {type(e).__name__}: {e}", file=sys.stderr)
         return None
     out, kids = [], d.get("children") or []
     for c in kids:
