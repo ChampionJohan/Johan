@@ -1,0 +1,24 @@
+오늘의 투자 공부 | PER이란 무엇인가
+#PER
+
+PER(주가수익비율) = 시가총액 ÷ 당기순이익(또는 주가 ÷ 주당순이익)입니다. 회사를 통째로 샀을 때 지금 이익 수준으로 원금을 회수하는 데 몇 년 걸리는지를 보여 줍니다. PER 5배면 5년, 100배면 100년입니다.
+
+그래서 흔히 "PER이 낮으면 좋고 높으면 나쁘다"고 말하지만 이 표현은 불완전합니다.
+
+적정 PER은 정해져 있지 않습니다. 기대수익률의 역수(100 ÷ 기대수익률)로 생각해 볼 수 있습니다. 예를 들어 연 6%를 기대하면 약 16.7배, 연 3%면 약 33배, 연 10%면 10배입니다.
+
+금리가 낮아 예금 수익률이 낮을 때는 주식에 요구하는 수익률도 낮아져 적정 PER이 높아집니다. 금리가 오르면 반대로 낮아집니다. 같은 기업이라도 시기에 따라 적정 PER이 달라집니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | What Is PER?
+#PERratio
+
+PER (price-to-earnings ratio) = market cap / net income (or share price / earnings per share). It tells you how many years it would take to earn back your money at today's profit level if you bought the whole company. A PER of 5 means 5 years; 100 means 100 years.
+
+So people often say "low PER is good, high PER is bad," but that is incomplete.
+
+There is no fixed fair PER. One way to think about it is the inverse of your required return (100 / required return). Expect 6% a year and you get about 16.7x; 3% gives about 33x; 10% gives 10x.
+
+When interest rates are low and deposits pay little, investors accept lower stock returns, so a fair PER is higher. When rates rise, it falls. The same company can deserve a different PER at different times.
