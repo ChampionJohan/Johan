@@ -1,0 +1,24 @@
+오늘의 투자 공부 | 높은 PER의 비밀
+#고PER
+
+PER이 높다고 무조건 비싼 주식은 아닙니다. 이유는 시점의 불일치입니다. 분자인 시가총액(주가)은 미래의 기대를 담고, 분모인 순이익은 과거 실적입니다. 미래를 과거로 나누니 숫자가 들쭉날쭉합니다.
+
+예) 시가총액 14조 원, 현재 순이익 1천억 원이면 PER 140배. 그런데 이익이 2년 뒤 1조 원으로 늘면 PER 14배, 이후 2조 원이면 7배가 됩니다. 이익이 빠르게 커질수록 PER은 빠르게 내려옵니다.
+
+핵심은 몇 년 뒤에 PER이 적정 수준으로 내려오느냐입니다. 이익이 기대만큼 늘지 않으면 주가가 내려와 PER을 맞춥니다.
+
+반대로 PER이 낮은 것도 이유가 있습니다. 성장 기대가 없는 업종은 이익이 커도 주가가 눌립니다. 이익 변동이 큰 경기민감주는 이익이 줄어든 해에 PER이 일시적으로 높게 나오기도 합니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | The Secret of High PER
+#HighPER
+
+A high PER does not automatically mean an expensive stock. The cause is a timing mismatch. The numerator, market cap, reflects future expectations; the denominator, net income, is past results. Dividing the future by the past gives erratic numbers.
+
+Example: market cap KRW 14 trillion with current profit of KRW 100 billion gives a PER of 140. If profit reaches KRW 1 trillion in two years, PER drops to 14; at KRW 2 trillion, to 7. The faster profit grows, the faster PER comes down.
+
+The real question: will PER fall to a fair level in a few years? If profit doesn't grow as hoped, the share price drops to fix it. That is why high-PER stocks are risky: growth may not materialize.
+
+Low PER has reasons too. Sectors with no growth story stay cheap despite profits. Cyclical firms can show a temporarily high PER in a year when profit shrinks.

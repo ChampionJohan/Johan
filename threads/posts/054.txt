@@ -1,0 +1,24 @@
+오늘의 투자 공부 | PER 활용법과 분산
+#PER활용
+
+① 업종별 PER: 투자자들이 어느 업종을 유망하게 보는지 보여 줍니다. 은행·건설처럼 낮은 업종은 성장 기대가 낮고, 제약·헬스케어처럼 높은 업종은 돈이 쏠립니다. 낮은 업종을 사서 시절이 바뀌길 기다리는 것이 소외주(턴어라운드) 투자이고, 높은 업종을 따라가는 것이 모멘텀 투자입니다.
+
+② 시장 전체 PER: 증시 과열·침체의 힌트입니다. 2026년 보도에서는 코스피의 12개월 선행 PER이 역사적 저점권이라고 하지만 출처마다 수치가 달라 직접 확인하세요.
+
+③ 같은 시점으로 맞추기: 미래 시가총액을 미래 순이익으로 나눈 'PER'을 상상해 보세요. 몇 년 뒤에 적정 PER에 닿을 기업인지 추정하면 투자 우선순위를 정할 수 있습니다.
+
+④ 가장 좋은 주식 하나가 아니라 나쁜 기업을 먼저 제거하고 남은 좋은 기업에 분산하세요.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Using PER and Diversifying
+#UsingPER
+
+① Sector PER: shows which sectors investors favor. Low in banks and construction (low growth hopes); high in pharma and healthcare (money flows in). Buying a neglected sector and waiting for it to turn is contrarian turnaround investing; chasing a hot sector is momentum investing.
+
+② Market-wide PER: a hint whether the market is overheated or depressed. It fell sharply in the financial crisis and the 2020 crash. 2026 reports say KOSPI's 12-month forward PER is near historic lows, but figures differ by source, so check yourself.
+
+③ Match the timing: imagine a PER of future market cap over future profit. Estimating how many years until a company reaches a fair PER helps you rank your picks.
+
+④ Instead of hunting for the single best stock, eliminate weak companies first and diversify across the good ones that remain.
