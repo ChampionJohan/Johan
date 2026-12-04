@@ -2,3 +2,8 @@ writing/export/
 __pycache__/
 *.pyc
 .DS_Store
+naver_blog/.profile/
+naver_blog/config.json
+naver_blog/posted.json
+naver_blog/shots/
+naver_blog/run.log
