@@ -60,7 +60,7 @@ def front(art, title, subtitle, out):
     d.text((W // 2, by0 + 95), subtitle, font=fs, fill="white", anchor="mm")
     # 하단 띠
     fb = font(FONT_R, 78)
-    line = "A Storybook Coloring Book  ·  Ages 8-14"
+    line = "A Storybook Coloring Book  ·  Ages 6-14"
     y = H - SAFE - 70
     tw = d.textlength(line, font=fb)
     d.rounded_rectangle([W / 2 - tw / 2 - 60, y - 70, W / 2 + tw / 2 + 60, y + 70], 70, fill="white", outline="#1E2A5A", width=8)

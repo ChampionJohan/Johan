@@ -7,7 +7,7 @@ Kapi's Korea Trip: Welcome to Korea!
 
 ## Subtitle
 ```
-Coloring Book for Kids and Teens Ages 8-14 Featuring Cute Korean Food Characters with Bold and Easy Designs | 50 Coloring Pages
+Coloring Book for Kids and Teens Ages 6-14 Featuring Cute Korean Food Characters with Bold and Easy Designs | 50 Coloring Pages
 ```
 
 ## Series
