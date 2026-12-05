@@ -90,3 +90,9 @@ soft cheerful palette, white background, sticker style, high detail, no text
 - 페피 v3 `MAHc2bZY9gI`: 태극무늬 제거, 붉은 몸, 머리 위 **스팀**(불꽃 금지), 신발 왼쪽 빨강·오른쪽 파랑
 - 라미 v3 `MAHc2fhqPUw`(추천) / `MAHc2SOgJD0`: 라면 레게머리, 냄비뚜껑 베레모, 빨간 샌들+흰 양말
 - 패니 v3 `MAHc2X82V7I`: 팬케이크 3단 치어리더, 생크림 머리+딸기, 별 폼폼 (미국편 미식축구 응원과 연결)
+
+## 확정 (2026-12, 3차)
+
+- 카피 여동생 이름: **코코 (Coco)** — 2글자, 카피와 운율
+- 라미: **B안** `MAHc2fhqPUw` 확정
+- 바나: **v4** `MAHc2Rr2K3k` 계란형 얼굴로 확정
