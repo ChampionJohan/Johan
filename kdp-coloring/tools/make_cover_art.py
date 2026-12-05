@@ -46,9 +46,11 @@ def fit_text(d, text, path, max_w, start):
     return font(path, s)
 
 
-def front(art, title, subtitle, out):
+def front(art, title, subtitle, out, lettered=False):
     img = ImageOps.fit(Image.open(art).convert("RGB"), (W, H), Image.LANCZOS)
     d = ImageDraw.Draw(img)
+    if lettered:  # 제목이 그림에 이미 그려진 경우: 하단 띠만 추가
+        return band(img, d, out)
     inner = W - 2 * SAFE
     ft = fit_text(d, title, FONT_B, inner, 260)
     outlined(d, (W // 2, SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
@@ -58,6 +60,10 @@ def front(art, title, subtitle, out):
     bx0, by0 = W // 2 - tw / 2 - 70, SAFE + 360
     d.rounded_rectangle([bx0, by0, W - bx0, by0 + 190], 95, fill="#E63946", outline="white", width=12)
     d.text((W // 2, by0 + 95), subtitle, font=fs, fill="white", anchor="mm")
+    band(img, d, out)
+
+
+def band(img, d, out):
     # 하단 띠
     fb = font(FONT_R, 78)
     line = "A Storybook Coloring Book  ·  Ages 6-14"
@@ -93,11 +99,12 @@ def main():
     ap.add_argument("--art", required=True)
     ap.add_argument("--title", default="Kapi's World Trip")
     ap.add_argument("--subtitle", default="USA")
+    ap.add_argument("--lettered", action="store_true", help="제목이 그림 안에 그려진 표지")
     ap.add_argument("--thumbs", nargs="*", default=["05", "09", "25", "46"])
     a = ap.parse_args()
     cdir = os.path.join(a.book, "cover")
     os.makedirs(cdir, exist_ok=True)
-    front(os.path.join(a.book, a.art), a.title, a.subtitle, os.path.join(cdir, "front.png"))
+    front(os.path.join(a.book, a.art), a.title, a.subtitle, os.path.join(cdir, "front.png"), a.lettered)
     back(a.book, a.thumbs, os.path.join(cdir, "back.png"))
     print("완료: cover/front.png, cover/back.png → 이제 build_cover.py 실행")
 
