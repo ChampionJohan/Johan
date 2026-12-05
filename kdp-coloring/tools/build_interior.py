@@ -117,33 +117,70 @@ def clean_lineart(path):
     return img.point(lambda p: 255 if p > 225 else (0 if p < 90 else p))
 
 
+def _ink(gray, x, y, w, h):
+    """그림(회색조, ART 크기에 대응) 안 영역 (pt 좌표, 아래 기준)의 검은 선 비율."""
+    W, H = gray.size
+    k = W / ART
+    box = (int(x * k), int((ART - y - h) * k), int((x + w) * k), int((ART - y) * k))
+    reg = gray.crop(box)
+    hist = reg.histogram()
+    return sum(hist[:128]) / max(1, reg.size[0] * reg.size[1])
+
+
+def _label_lines(text, font, size, width):
+    return wrap(text, font, size, width - 0.3 * inch)
+
+
 def draw_combined(c, img, story, q, a):
-    """한 페이지 모드: 위 이야기 → 가운데 색칠 그림 → 아래 Kapi Asks (종이 절약, 양면 인쇄)."""
-    w = ART - 0.2 * inch
-    size = 17
-    lines = wrap(story, "Helvetica-Bold", size, w)
-    while len(lines) > 3 and size > 12:
-        size -= 0.5
-        lines = wrap(story, "Helvetica-Bold", size, w)
-    lead = size * 1.3
-    top_h = 0.95 * inch
-    y = TRIM - MARGIN - size + (3 - len(lines)) * lead / 2
-    c.setFont("Helvetica-Bold", size)
-    for ln in lines:
-        c.drawCentredString(TRIM / 2, y, ln); y -= lead
-    box_h = 0.85 * inch
-    art = ART - top_h - box_h - 0.15 * inch
+    """한 페이지 모드: 그림은 전체 크기(7.5"), 이야기·Kapi Asks 는 그림 안 빈 곳에 흰 글상자로 얹음."""
     iw, ih = img.size
-    sc = min(art / iw, art / ih)
+    sc = min(ART / iw, ART / ih)
     dw, dh = iw * sc, ih * sc
-    c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + box_h + 0.1 * inch, dw, dh)
-    c.setLineWidth(1.5)
-    c.roundRect(MARGIN, MARGIN, ART, box_h, 12)
-    l1 = f"Kapi Asks: {q}"
-    c.setFont("Helvetica-Bold", fit(l1, "Helvetica-Bold", 13, ART - 0.4 * inch))
-    c.drawCentredString(TRIM / 2, MARGIN + box_h * 0.58, l1)
-    c.setFont("Helvetica", fit(a, "Helvetica", 12, ART - 0.4 * inch))
-    c.drawCentredString(TRIM / 2, MARGIN + box_h * 0.22, a)
+    ox, oy = (TRIM - dw) / 2, (TRIM - dh) / 2
+    c.drawImage(ImageReader(img), ox, oy, dw, dh)
+    gray = img.convert("L").resize((300, 300))
+    inset = 0.28 * inch
+
+    def layout(text_parts, width):
+        """[(text, font, size)] → 줄 목록과 상자 높이."""
+        lines = []
+        for t, f, sz in text_parts:
+            for ln in _label_lines(t, f, sz, width):
+                lines.append((ln, f, sz))
+        h = sum(sz * 1.25 for _, _, sz in lines) + 0.22 * inch
+        return lines, h
+
+    boxes = [
+        [(story, "Helvetica-Bold", 14)],
+        [("Kapi Asks: " + q, "Helvetica-Bold", 10.5), (a, "Helvetica", 10)],
+    ]
+    taken = []
+    for parts in boxes:
+        best = None
+        for frac in (0.92, 0.66, 0.5):
+            width = dw * frac
+            lines, h = layout(parts, width)
+            for yy in (dh - inset - h, inset):            # 위 / 아래
+                for xx in (inset, (dw - width) / 2, dw - inset - width):  # 왼 / 가운데 / 오른
+                    if any(not (xx + width < tx or tx + tw < xx or yy + h < ty or ty + th < yy)
+                           for tx, ty, tw, th in taken):
+                        continue
+                    score = _ink(gray.resize((round(300 * dw / ART), round(300 * dh / ART))), xx, yy, width, h) + h / dh * 0.05
+                    if best is None or score < best[0]:
+                        best = (score, xx, yy, width, h, lines)
+        _, xx, yy, width, h, lines = best
+        taken.append((xx, yy, width, h))
+        c.setFillColorRGB(1, 1, 1)
+        c.setStrokeColorRGB(0, 0, 0)
+        c.setLineWidth(1.2)
+        c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=1)
+        c.setFillColorRGB(0, 0, 0)
+        ty = oy + yy + h - 0.11 * inch
+        for ln, f, sz in lines:
+            ty -= sz
+            c.setFont(f, sz)
+            c.drawCentredString(ox + xx + width / 2, ty, ln)
+            ty -= sz * 0.25
 
 
 def centered(c, text, y, size, font="Helvetica"):
