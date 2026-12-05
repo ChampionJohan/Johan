@@ -17,6 +17,8 @@ SAFE = BLEED + 75     # 재단선 안쪽 0.25"
 FONT_B = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 FONT_R = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 BLURB = [
+    "A Storybook Coloring Book",
+    "",
     "Kapi the capybara and his twin sister Coco welcome",
     "five snack friends from Korea to America!",
     "",
@@ -49,8 +51,8 @@ def fit_text(d, text, path, max_w, start):
 def front(art, title, subtitle, out, lettered=False):
     img = ImageOps.fit(Image.open(art).convert("RGB"), (W, H), Image.LANCZOS)
     d = ImageDraw.Draw(img)
-    if lettered:  # 제목이 그림에 이미 그려진 경우: 하단 띠만 추가
-        return band(img, d, out)
+    if lettered:  # 제목이 그림에 이미 그려진 경우: 그림 그대로 (연령·부제는 뒤표지에)
+        return img.save(out, dpi=(300, 300))
     inner = W - 2 * SAFE
     ft = fit_text(d, title, FONT_B, inner, 260)
     outlined(d, (W // 2, SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
@@ -79,6 +81,8 @@ def back(book, thumbs, out, color="#BDE0FE"):
     d = ImageDraw.Draw(img)
     x0 = SAFE + 40
     d.text((x0, SAFE + 40), "Color, read and travel!", font=font(FONT_B, 120), fill="#1E2A5A")
+    d.rounded_rectangle([W - SAFE - 620, SAFE + 30, W - SAFE - 40, SAFE + 170], 70, fill="#E63946")
+    d.text((W - SAFE - 330, SAFE + 100), "Ages 6-14", font=font(FONT_B, 80), fill="white", anchor="mm")
     fb, y = font(FONT_R, 62), SAFE + 230
     for ln in BLURB:
         d.text((x0, y), ln, font=fb, fill="#1E2A5A")
