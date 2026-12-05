@@ -10,10 +10,12 @@
 import argparse
 import glob
 import os
+import re
 import sys
 
 from PIL import Image, ImageOps
 from reportlab.lib.units import inch
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
@@ -22,6 +24,39 @@ MARGIN = 0.5 * inch        # KDP 최소 여백(0.375~0.5")보다 넉넉하게
 ART = TRIM - 2 * MARGIN    # 그림 영역 7.5"
 MIN_PX = 2250              # 7.5" x 300 DPI
 EXTS = ("*.png", "*.jpg", "*.jpeg", "*.webp")
+CAP_H = 0.85 * inch        # "Kapi Asks!" 문구 영역 높이
+
+
+def load_captions(book):
+    """scenes.md 에 질문·답 열이 있으면 {번호: (질문, 답)} 반환 (세계 시리즈용)."""
+    path = os.path.join(book, "scenes.md")
+    caps = {}
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 6 and re.fullmatch(r"\d\d", cells[0]):
+                caps[cells[0]] = (cells[4], cells[5])
+    return caps
+
+
+def fit(text, font, size, width):
+    while size > 8 and stringWidth(text, font, size) > width:
+        size -= 0.5
+    return size
+
+
+def draw_caption(c, q, a):
+    """그림 아래에 'Kapi Asks: 질문 / 답' 2줄과 색칠용 둥근 테두리."""
+    c.setLineWidth(1.5)
+    c.roundRect(MARGIN, MARGIN, ART, CAP_H - 0.1 * inch, 10)
+    w = ART - 0.4 * inch
+    l1 = f"Kapi Asks: {q}"
+    s1 = fit(l1, "Helvetica-Bold", 13, w)
+    c.setFont("Helvetica-Bold", s1)
+    c.drawCentredString(TRIM / 2, MARGIN + CAP_H * 0.55, l1)
+    s2 = fit(a, "Helvetica", 12, w)
+    c.setFont("Helvetica", s2)
+    c.drawCentredString(TRIM / 2, MARGIN + CAP_H * 0.2, a)
 
 
 def clean_lineart(path):
@@ -90,15 +125,22 @@ def main():
     blank()
     blank()  # 4. 공백 → 첫 그림이 오른쪽(홀수) 페이지에 오도록
 
+    caps = load_captions(a.book)
     warn = []
     for f in files:
         img = clean_lineart(f)
         if min(img.size) < MIN_PX:
             warn.append(f"{os.path.basename(f)} {img.size[0]}x{img.size[1]}px")
         w, h = img.size
-        s = min(ART / w, ART / h)
+        cap = caps.get(os.path.splitext(os.path.basename(f))[0])
+        box = ART - CAP_H if cap else ART
+        s = min(box / w, box / h)
         dw, dh = w * s, h * s
-        c.drawImage(ImageReader(img), (TRIM - dw) / 2, (TRIM - dh) / 2, dw, dh)
+        if cap:
+            c.drawImage(ImageReader(img), (TRIM - dw) / 2, TRIM - MARGIN - dh, dw, dh)
+            draw_caption(c, *cap)
+        else:
+            c.drawImage(ImageReader(img), (TRIM - dw) / 2, (TRIM - dh) / 2, dw, dh)
         blank()
         blank()  # 뒷면 공백 (마커 번짐 방지)
 

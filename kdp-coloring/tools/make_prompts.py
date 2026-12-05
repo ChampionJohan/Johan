@@ -19,6 +19,7 @@ DNA = {
     "떡이·볶이": "Tteoki and Bokki: two small cylindrical rice cake twins with sauce-red cheeks and playful grins",
     "도기": "Doggy: a corn dog character with crispy potato cube coating, a sugar sprinkle and a sporty headband",
     "붕순이": "Bungi: a fish-shaped pastry with golden waffle texture and a heart-shaped belly",
+    "패니": "Panny: a cute stack of three fluffy pancakes with a small butter pat on top like a hat, maple syrup dripping like bangs, rosy cheeks, a cheerful open smile, small arms and legs",
     "호떡 할아버지": "Grandpa Hotteok: a flat round pancake grandpa with a honey drip mustache, small round glasses and a vest",
 }
 ALL = ["카피", "김미", "바나", "매피", "라미"]
@@ -36,7 +37,9 @@ def main():
            "캐릭터 시트(컬러 기준 이미지)가 있으면 **함께 첨부**하면 외형이 유지됩니다.",
            "저장 파일명: 블록 제목의 번호 그대로 `01.png` ~ `50.png`\n"]
     for no, title, cast, scene in rows:
-        names = ALL if "전원" in cast else [n for n in DNA if n in cast]
+        names = [n for n in DNA if n in cast]
+        if "전원" in cast:
+            names = ALL + [n for n in names if n not in ALL]
         chars = " ".join(DNA[n] + "." for n in names)
         out.append(f"## {no}. {title}\n\n```\n{STYLE}\nCharacters: {chars}\nScene: {scene}.\n```\n")
     path = f"{book}/prompts_full.md"

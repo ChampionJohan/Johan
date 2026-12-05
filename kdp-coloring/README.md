@@ -18,6 +18,7 @@ kdp-coloring/
     pages/              완성 선화 이미지를 01.png ~ 40.png 로 저장
     cover/              front.png / back.png 저장
   book2/scenes.md       2권 Convenience Store Days 50장
+  world/usa/            세계 시리즈 1권 미국 (50장 + Kapi Asks! 문구) ← 첫 출간
   book3/scenes.md       3권 Street Food Night Market 50장
   tools/
     build_interior.py   pages/ → KDP 속지 PDF (8.5x8.5, 단면 인쇄)
