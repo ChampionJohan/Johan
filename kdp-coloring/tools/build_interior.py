@@ -117,9 +117,90 @@ def clean_lineart(path):
     return img.point(lambda p: 255 if p > 225 else (0 if p < 90 else p))
 
 
+def draw_combined(c, img, story, q, a):
+    """한 페이지 모드: 위 이야기 → 가운데 색칠 그림 → 아래 Kapi Asks (종이 절약, 양면 인쇄)."""
+    w = ART - 0.2 * inch
+    size = 17
+    lines = wrap(story, "Helvetica-Bold", size, w)
+    while len(lines) > 3 and size > 12:
+        size -= 0.5
+        lines = wrap(story, "Helvetica-Bold", size, w)
+    lead = size * 1.3
+    top_h = 0.95 * inch
+    y = TRIM - MARGIN - size + (3 - len(lines)) * lead / 2
+    c.setFont("Helvetica-Bold", size)
+    for ln in lines:
+        c.drawCentredString(TRIM / 2, y, ln); y -= lead
+    box_h = 0.85 * inch
+    art = ART - top_h - box_h - 0.15 * inch
+    iw, ih = img.size
+    sc = min(art / iw, art / ih)
+    dw, dh = iw * sc, ih * sc
+    c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + box_h + 0.1 * inch, dw, dh)
+    c.setLineWidth(1.5)
+    c.roundRect(MARGIN, MARGIN, ART, box_h, 12)
+    l1 = f"Kapi Asks: {q}"
+    c.setFont("Helvetica-Bold", fit(l1, "Helvetica-Bold", 13, ART - 0.4 * inch))
+    c.drawCentredString(TRIM / 2, MARGIN + box_h * 0.58, l1)
+    c.setFont("Helvetica", fit(a, "Helvetica", 12, ART - 0.4 * inch))
+    c.drawCentredString(TRIM / 2, MARGIN + box_h * 0.22, a)
+
+
 def centered(c, text, y, size, font="Helvetica"):
     c.setFont(font, size)
     c.drawCentredString(TRIM / 2, y, text)
+
+
+CHARS = [  # (파일명, 이름, 한 줄 소개) — 모든 책 공통 캐릭터 소개 페이지
+    ("kapi", "Kapi", "Curious capybara from the USA"),
+    ("coco", "Coco", "Kapi's twin sister, loves maps"),
+    ("kimmy", "Kimmy", "Shy but brave rice ball"),
+    ("bana", "Bana", "Kind banana-milk big sister"),
+    ("peppy", "Peppy", "Sporty chick, tries everything"),
+    ("rami", "Rami", "Funny noodle boy"),
+    ("panny", "Panny", "Pancake cheerleader"),
+]
+CHAR_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "characters")
+
+
+def intro_page(c):
+    """'Meet the Friends!' 캐릭터 소개 (윗줄 4명, 아랫줄 3명). characters/ 에 그림이 없으면 False."""
+    sheet = os.path.join(CHAR_DIR, "intro.png")  # 이름까지 그려진 한 장짜리 소개 그림이 있으면 우선 사용
+    if os.path.exists(sheet):
+        img = clean_lineart(sheet)
+        c.drawImage(ImageReader(img), MARGIN, MARGIN, ART, ART)
+        return True
+    paths = [os.path.join(CHAR_DIR, f + ".png") for f, _, _ in CHARS]
+    if not all(os.path.exists(p) for p in paths):
+        return False
+    centered(c, "Meet the Friends!", TRIM - MARGIN - 0.35 * inch, 30, "Helvetica-Bold")
+    cell = ART / 4
+    img_s = cell - 0.15 * inch
+    rows = [(CHARS[:4], paths[:4]), (CHARS[4:], paths[4:])]
+    top = TRIM - MARGIN - 0.75 * inch
+    for r, (chars, ps) in enumerate(rows):
+        x0 = MARGIN + (ART - cell * len(chars)) / 2
+        y_img = top - img_s - r * (img_s + 0.95 * inch)
+        for k, ((_, name, line), pth) in enumerate(zip(chars, ps)):
+            cx = x0 + cell * k + cell / 2
+            img = clean_lineart(pth)
+            c.drawImage(ImageReader(img), cx - img_s / 2, y_img, img_s, img_s)
+            c.setFont("Helvetica-Bold", 17)
+            c.drawCentredString(cx, y_img - 0.3 * inch, name)
+            c.setFont("Helvetica", fit(line, "Helvetica", 10, cell - 0.08 * inch))
+            c.drawCentredString(cx, y_img - 0.55 * inch, line)
+    return True
+
+
+def color_test(c):
+    centered(c, "Color Test Page", TRIM - MARGIN - 30, 22, "Helvetica-Bold")
+    c.setLineWidth(1.5)
+    box, gap = 0.9 * inch, 0.25 * inch
+    for r in range(5):
+        for col in range(6):
+            x = MARGIN + 0.3 * inch + col * (box + gap)
+            y = MARGIN + 0.3 * inch + r * (box + gap)
+            c.roundRect(x, y, box, box, 8)
 
 
 def main():
@@ -130,6 +211,7 @@ def main():
     ap.add_argument("--author", default="Your Pen Name")
     ap.add_argument("--year", default="2026")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--combined", action="store_true", help="이야기+그림 한 페이지, 양면 인쇄(종이 절약)")
     a = ap.parse_args()
 
     files = sorted(f for e in EXTS for f in glob.glob(os.path.join(a.book, "pages", e)))
@@ -165,9 +247,28 @@ def main():
     c.setLineWidth(1.5)
     c.line(TRIM * 0.2, TRIM * 0.45, TRIM * 0.8, TRIM * 0.45)
     blank()
+    if intro_page(c):  # 모든 책 공통: 캐릭터 소개
+        blank()
     caps = load_captions(a.book)
     names = [os.path.splitext(os.path.basename(f))[0] for f in files]
     storybook = all(caps.get(n, ("", "", ""))[2] for n in names)
+
+    if a.combined:
+        for n, f in zip(names, files):
+            q, ans, st = caps.get(n, ("", "", ""))
+            draw_combined(c, clean_lineart(f), st, q, ans)
+            blank()
+        centered(c, "The End", TRIM * 0.55, 30, "Helvetica-Bold")
+        centered(c, "See you in England!", TRIM * 0.45, 18)
+        blank()
+        color_test(c)
+        blank()
+        if pages % 2:
+            blank()
+        c.save()
+        print(f"완료: {out}")
+        print(f"그림 {len(files)}장 / 총 {pages}페이지 (KDP 페이지 수 입력값, 양면)")
+        return
 
     def story_or_blank(n):
         if storybook:
@@ -201,15 +302,7 @@ def main():
                 centered(c, "The End", TRIM / 2, 30, "Helvetica-Bold")
             blank()
 
-    # 색 테스트 페이지
-    centered(c, "Color Test Page", TRIM - MARGIN - 30, 22, "Helvetica-Bold")
-    c.setLineWidth(1.5)
-    box, gap = 0.9 * inch, 0.25 * inch
-    for r in range(5):
-        for col in range(6):
-            x = MARGIN + 0.3 * inch + col * (box + gap)
-            y = MARGIN + 0.3 * inch + r * (box + gap)
-            c.roundRect(x, y, box, box, 8)
+    color_test(c)
     blank()
     blank()
     if pages % 2:
