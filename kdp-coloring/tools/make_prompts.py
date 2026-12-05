@@ -7,6 +7,7 @@ import sys
 
 STYLE = ("Black and white coloring book page for kids and teens, cute kawaii chibi characters, "
          "thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, "
+         "large open areas that are easy to color, simple background with at most 5 big objects, no patterns on seats, fabric or walls, no tiny repeated textures, "
          "no shading, no gray tones, no color fill, pure white background, square 1:1 composition, "
          "rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.")
 
