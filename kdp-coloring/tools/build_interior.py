@@ -152,10 +152,10 @@ def draw_combined(c, img, story, q, a):
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [("Kapi Asks: " + q, "Helvetica-Bold", 10.5), (a, "Helvetica", 10)],
+        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), (a, "Helvetica", 11)],
     ]
     taken = []
-    for parts in boxes:
+    for bi, parts in enumerate(boxes):
         best = None
         for frac in (0.92, 0.66, 0.5):
             width = dw * frac
@@ -166,6 +166,8 @@ def draw_combined(c, img, story, q, a):
                            for tx, ty, tw, th in taken):
                         continue
                     score = _ink(gray.resize((round(300 * dw / ART), round(300 * dh / ART))), xx, yy, width, h) + h / dh * 0.05
+                    if bi == 0 and yy < dh / 2:  # 이야기는 되도록 위쪽(읽는 순서)
+                        score += 0.06
                     if best is None or score < best[0]:
                         best = (score, xx, yy, width, h, lines)
         _, xx, yy, width, h, lines = best
