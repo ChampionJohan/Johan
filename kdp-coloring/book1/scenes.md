@@ -18,7 +18,7 @@
 
 | # | 장면 | 등장 | 프롬프트 (장면 부분, 영문) |
 |---|---|---|---|
-| 01 | 비행기 창밖으로 한국 하늘을 내려다보는 카피 | 카피 | `inside an airplane, Kapi looking out of a round window at clouds and mountains below, snacks on the tray table` |
+| 01 | 비행기 창밖으로 한국 하늘을 내려다보는 카피 | 카피 | `inside an airplane, Kapi looking out of a round window at fluffy clouds and rounded green Korean mountain ridges below (not a single snowy cone mountain), snacks on the tray table` |
 | 02 | 인천공항 도착, 환영 피켓을 든 김미의 마중 | 카피, 김미 | `busy airport arrival hall, Kimmy holding a welcome sign with a heart, Kapi waving with a suitcase` |
 | 03 | 수하물 컨베이어에서 짐 찾기 | 카피 | `baggage claim carousel with many cute suitcases and stickers, Kapi reaching for a suitcase` |
 | 04 | 유심·환전 카운터 | 카피, 김미 | `airport service counter with phones, SIM cards and coins, Kimmy helping Kapi` |
