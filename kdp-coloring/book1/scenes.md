@@ -1,0 +1,57 @@
+# 1권 "Welcome to Korea!" — 40장 장면 목록
+
+**줄거리**: 카피바라 여행자 카피가 인천공항에 도착해 김미(삼각김밥)의 안내로 서울 동네에 정착하고, 한국의 일상을 하나씩 배워 가는 첫 일주일 이야기입니다. 마지막 장은 2권(편의점)으로 이어집니다.
+
+**사용법**: 각 행의 "프롬프트"는 `characters.md`의 **선화용 공통 스타일 프롬프트** 뒤에 붙여 씁니다. 등장 캐릭터의 캐릭터 문장도 함께 넣으십시오.
+저장 파일명은 `pages/01.png` ~ `pages/40.png` 입니다.
+
+| # | 장면 | 등장 | 프롬프트 (장면 부분, 영문) |
+|---|---|---|---|
+| 01 | 비행기 창밖으로 한국 하늘을 내려다보는 카피 | 카피 | `inside an airplane, Kapi looking out of a round window at clouds and mountains below, snacks on the tray table` |
+| 02 | 인천공항 도착, 환영 피켓을 든 김미의 마중 | 카피, 김미 | `busy airport arrival hall, Kimmy holding a welcome sign with a heart, Kapi waving with a suitcase` |
+| 03 | 수하물 컨베이어에서 짐 찾기 | 카피 | `baggage claim carousel with many cute suitcases and stickers, Kapi reaching for a suitcase` |
+| 04 | 유심·환전 카운터 | 카피, 김미 | `airport service counter with phones, SIM cards and coins, Kimmy helping Kapi` |
+| 05 | 교통카드 충전 기계 | 카피, 김미 | `subway ticket machine, Kapi tapping a transit card, Kimmy pointing at the screen` |
+| 06 | 공항철도를 타고 서울로 | 카피, 김미 | `inside a train with big windows, river and city view, Kapi sitting with a backpack, Kimmy holding a hand strap` |
+| 07 | 지하철 노선도 앞에서 길 찾기 | 카피, 김미 | `subway station with a huge colorful route map, Kapi looking confused, Kimmy explaining` |
+| 08 | 게스트하우스 체크인 | 카피, 바나 | `cozy guesthouse lobby with plants and a reception desk, Bana handing a key to Kapi` |
+| 09 | 방에 짐 풀기 | 카피 | `small cozy room, open suitcase with clothes and souvenirs, Kapi unpacking` |
+| 10 | 현관에서 신발 벗기 | 카피, 김미 | `Korean home entrance with a shoe rack and slippers, Kimmy showing Kapi to take off shoes` |
+| 11 | 온돌방에 이불 깔기 | 카피, 바나 | `warm floor room with folded blankets and floor cushions, Bana spreading a thick blanket, Kapi helping` |
+| 12 | 첫 한국 식당 — 찌개와 반찬 | 카피, 김미 | `small Korean restaurant table with a bubbling stew pot and many tiny side dishes, Kapi amazed` |
+| 13 | 젓가락 사용 연습 | 카피, 매피 | `Kapi practicing metal chopsticks picking up beans, Maepi cheering, bowls on the table` |
+| 14 | 동네 골목길 산책 | 카피, 김미 | `narrow neighborhood alley with small houses, flower pots, a cat, Kapi and Kimmy walking` |
+| 15 | 카페에서 거품 커피 마시기 | 카피, 바나 | `cute cafe interior with cakes in a display case, whipped coffee drinks, Kapi and Bana at a table` |
+| 16 | 한글 간판 배우기 | 카피, 김미 | `street with many shop signs of simple shapes, Kimmy pointing, Kapi writing in a notebook` |
+| 17 | 버스 정류장에서 버스 기다리기 | 카피, 매피 | `bus stop with a digital arrival board and a bench, Kapi and Maepi waiting, a cute bus arriving` |
+| 18 | 빵집에서 빵 고르기 | 카피, 바나 | `bakery with shelves of buns, croissants and a tray with tongs, Kapi choosing bread` |
+| 19 | 동네 마트 장보기 | 카피, 김미 | `small grocery store aisle with fruits, vegetables and a shopping basket, Kapi shopping` |
+| 20 | 공원 야외 운동기구 | 카피, 매피 | `neighborhood park with outdoor exercise machines, trees, Maepi on a twist machine, Kapi stretching` |
+| 21 | 셀프 빨래방 | 카피 | `self laundromat with round washing machines, laundry baskets and socks, Kapi folding clothes` |
+| 22 | 옥상에서 빨래 널기 | 카피, 바나 | `rooftop with laundry lines, clothes, potted chili plants, city rooftops in the background` |
+| 23 | 공유 부엌에서 라면 끓이기 | 카피, 라미 | `shared kitchen with a small pot of noodles on a stove, Rami supervising, Kapi with chopsticks` |
+| 24 | 설거지 | 카피, 라미 | `kitchen sink with bubbles, plates and cups, Kapi washing dishes, Rami drying` |
+| 25 | 방 청소 | 카피, 매피 | `room cleaning, broom, vacuum, dust cloud, Maepi chasing dust bunnies, Kapi tidying shelves` |
+| 26 | 동네 미용실 | 카피, 바나 | `cute hair salon with mirrors, chairs and hair tools, Bana styling Kapi's fur` |
+| 27 | 생활용품 가게 쇼핑 | 카피, 매피 | `variety goods store with stationery, cups, toys and baskets on shelves, Kapi with a full basket` |
+| 28 | 문구점에서 엽서 쓰기 | 카피 | `stationery shop counter, postcards, stickers and pens, Kapi writing a postcard` |
+| 29 | 우체국에서 엽서 보내기 | 카피, 김미 | `post office with a red mailbox, parcels and stamps, Kapi dropping a postcard` |
+| 30 | 비 오는 날 우산 쓰고 걷기 | 카피, 김미 | `rainy street with puddles and raindrops, Kapi and Kimmy under transparent umbrellas, boots` |
+| 31 | 강변 공원 자전거 타기 | 카피, 매피 | `riverside park with a bike path, bridges in the distance, Kapi riding a bicycle, Maepi in the basket` |
+| 32 | 치킨 배달 받기 | 카피, 매피 | `doorway with a delivery box of fried chicken, Maepi excited, Kapi holding the box` |
+| 33 | 동네 놀이터 | 카피, 김미, 매피 | `playground with a slide, swings and sand, characters playing` |
+| 34 | 꽃집 | 카피, 바나 | `flower shop full of buckets of flowers and plants, Bana wrapping a bouquet for Kapi` |
+| 35 | 한국어 수업 | 카피, 김미 | `small classroom with a whiteboard of simple shapes, Kimmy teaching, Kapi raising a hand` |
+| 36 | 김밥 말기 체험 | 카피, 김미 | `kitchen counter with a bamboo mat, rice, vegetables and seaweed, Kapi rolling a kimbap` |
+| 37 | 반찬가게 구경 | 카피, 바나 | `side dish shop with many containers of pickled vegetables, Kapi tasting, Bana smiling` |
+| 38 | 옥상 야경 파티 | 전원 | `rooftop night party with string lights, a small table of snacks, city skyline and stars` |
+| 39 | 여행 일기 쓰기 | 카피 | `cozy desk with a travel diary, photos, stickers and a desk lamp, Kapi writing` |
+| 40 | 잠자리 — "내일은 편의점에 가자!" | 카피, 라미 | `Kapi sleeping in bed under a blanket, a dream bubble showing a convenience store, Rami peeking from the window` |
+
+## 검수 체크리스트 (장마다)
+
+- [ ] 회색·음영 없음 (순수 흑백 선)
+- [ ] 선이 끊기지 않아 색칠 영역이 닫혀 있음
+- [ ] 캐릭터 외형이 캐릭터 시트와 같음
+- [ ] 실제 브랜드 로고·상품명·읽히는 글자 없음
+- [ ] 가로·세로 2250px 이상 (7.5인치 × 300DPI)
