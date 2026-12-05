@@ -8,7 +8,7 @@
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap.
 Scene: inside an airplane, Kapi looking out of a round window at fluffy clouds and rounded green Korean mountain ridges below (not a single snowy cone mountain), snacks on the tray table.
 ```
 
@@ -16,7 +16,7 @@ Scene: inside an airplane, Kapi looking out of a round window at fluffy clouds a
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: busy airport arrival hall, Kimmy holding a welcome sign with a heart, Kapi waving with a suitcase.
 ```
 
@@ -24,7 +24,7 @@ Scene: busy airport arrival hall, Kimmy holding a welcome sign with a heart, Kap
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap.
 Scene: baggage claim carousel with many cute suitcases and stickers, Kapi reaching for a suitcase.
 ```
 
@@ -32,7 +32,7 @@ Scene: baggage claim carousel with many cute suitcases and stickers, Kapi reachi
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: airport service counter with phones, SIM cards and coins, Kimmy helping Kapi.
 ```
 
@@ -40,7 +40,7 @@ Scene: airport service counter with phones, SIM cards and coins, Kimmy helping K
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: subway ticket machine, Kapi tapping a transit card, Kimmy pointing at the screen.
 ```
 
@@ -48,7 +48,7 @@ Scene: subway ticket machine, Kapi tapping a transit card, Kimmy pointing at the
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: inside a train with big windows, river and city view, Kapi sitting with a backpack, Kimmy holding a hand strap.
 ```
 
@@ -56,7 +56,7 @@ Scene: inside a train with big windows, river and city view, Kapi sitting with a
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: subway station with a huge colorful route map, Kapi looking confused, Kimmy explaining.
 ```
 
@@ -64,7 +64,7 @@ Scene: subway station with a huge colorful route map, Kapi looking confused, Kim
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: cozy guesthouse lobby with plants and a reception desk, Bana handing a key to Kapi.
 ```
 
@@ -72,7 +72,7 @@ Scene: cozy guesthouse lobby with plants and a reception desk, Bana handing a ke
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap.
 Scene: small cozy room, open suitcase with clothes and souvenirs, Kapi unpacking.
 ```
 
@@ -80,7 +80,7 @@ Scene: small cozy room, open suitcase with clothes and souvenirs, Kapi unpacking
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: Korean home entrance with a shoe rack and slippers, Kimmy showing Kapi to take off shoes.
 ```
 
@@ -88,7 +88,7 @@ Scene: Korean home entrance with a shoe rack and slippers, Kimmy showing Kapi to
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: warm floor room with folded blankets and floor cushions, Bana spreading a thick blanket, Kapi helping.
 ```
 
@@ -96,7 +96,7 @@ Scene: warm floor room with folded blankets and floor cushions, Bana spreading a
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: small Korean restaurant table with a bubbling stew pot and many tiny side dishes, Kapi amazed.
 ```
 
@@ -104,7 +104,7 @@ Scene: small Korean restaurant table with a bubbling stew pot and many tiny side
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: Kapi practicing metal chopsticks picking up beans, Peppy cheering, bowls on the table.
 ```
 
@@ -112,7 +112,7 @@ Scene: Kapi practicing metal chopsticks picking up beans, Peppy cheering, bowls 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: narrow neighborhood alley with small houses, flower pots, a cat, Kapi and Kimmy walking.
 ```
 
@@ -120,7 +120,7 @@ Scene: narrow neighborhood alley with small houses, flower pots, a cat, Kapi and
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: cute cafe interior with cakes in a display case, whipped coffee drinks, Kapi and Bana at a table.
 ```
 
@@ -128,7 +128,7 @@ Scene: cute cafe interior with cakes in a display case, whipped coffee drinks, K
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: street with many shop signs of simple shapes, Kimmy pointing, Kapi writing in a notebook.
 ```
 
@@ -136,7 +136,7 @@ Scene: street with many shop signs of simple shapes, Kimmy pointing, Kapi writin
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: bus stop with a digital arrival board and a bench, Kapi and Peppy waiting, a cute bus arriving.
 ```
 
@@ -144,7 +144,7 @@ Scene: bus stop with a digital arrival board and a bench, Kapi and Peppy waiting
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: bakery with shelves of buns, croissants and a tray with tongs, Kapi choosing bread.
 ```
 
@@ -152,7 +152,7 @@ Scene: bakery with shelves of buns, croissants and a tray with tongs, Kapi choos
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: small grocery store aisle with fruits, vegetables and a shopping basket, Kapi shopping.
 ```
 
@@ -160,7 +160,7 @@ Scene: small grocery store aisle with fruits, vegetables and a shopping basket, 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: neighborhood park with outdoor exercise machines, trees, Peppy on a twist machine, Kapi stretching.
 ```
 
@@ -168,7 +168,7 @@ Scene: neighborhood park with outdoor exercise machines, trees, Peppy on a twist
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap.
 Scene: self laundromat with round washing machines, laundry baskets and socks, Kapi folding clothes.
 ```
 
@@ -176,7 +176,7 @@ Scene: self laundromat with round washing machines, laundry baskets and socks, K
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: rooftop with laundry lines, clothes, potted chili plants, city rooftops in the background.
 ```
 
@@ -184,7 +184,7 @@ Scene: rooftop with laundry lines, clothes, potted chili plants, city rooftops i
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
 Scene: shared kitchen with a small pot of noodles on a stove, Rami supervising, Kapi with chopsticks.
 ```
 
@@ -192,7 +192,7 @@ Scene: shared kitchen with a small pot of noodles on a stove, Rami supervising, 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
 Scene: kitchen sink with bubbles, plates and cups, Kapi washing dishes, Rami drying.
 ```
 
@@ -200,7 +200,7 @@ Scene: kitchen sink with bubbles, plates and cups, Kapi washing dishes, Rami dry
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: room cleaning, broom, vacuum, dust cloud, Peppy chasing dust bunnies, Kapi tidying shelves.
 ```
 
@@ -208,7 +208,7 @@ Scene: room cleaning, broom, vacuum, dust cloud, Peppy chasing dust bunnies, Kap
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: cute hair salon with mirrors, chairs and hair tools, Bana styling Kapi's fur.
 ```
 
@@ -216,7 +216,7 @@ Scene: cute hair salon with mirrors, chairs and hair tools, Bana styling Kapi's 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: variety goods store with stationery, cups, toys and baskets on shelves, Kapi with a full basket.
 ```
 
@@ -224,7 +224,7 @@ Scene: variety goods store with stationery, cups, toys and baskets on shelves, K
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap.
 Scene: stationery shop counter, postcards, stickers and pens, Kapi writing a postcard.
 ```
 
@@ -232,7 +232,7 @@ Scene: stationery shop counter, postcards, stickers and pens, Kapi writing a pos
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: post office with a red mailbox, parcels and stamps, Kapi dropping a postcard.
 ```
 
@@ -240,7 +240,7 @@ Scene: post office with a red mailbox, parcels and stamps, Kapi dropping a postc
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: rainy street with puddles and raindrops, Kapi and Kimmy under transparent umbrellas, boots.
 ```
 
@@ -248,7 +248,7 @@ Scene: rainy street with puddles and raindrops, Kapi and Kimmy under transparent
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: riverside park with a bike path, bridges in the distance, Kapi riding a bicycle, Peppy in the basket.
 ```
 
@@ -256,7 +256,7 @@ Scene: riverside park with a bike path, bridges in the distance, Kapi riding a b
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: doorway with a delivery box of fried chicken, Peppy excited, Kapi holding the box.
 ```
 
@@ -264,7 +264,7 @@ Scene: doorway with a delivery box of fried chicken, Peppy excited, Kapi holding
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: playground with a slide, swings and sand, characters playing.
 ```
 
@@ -272,7 +272,7 @@ Scene: playground with a slide, swings and sand, characters playing.
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: flower shop full of buckets of flowers and plants, Bana wrapping a bouquet for Kapi.
 ```
 
@@ -280,7 +280,7 @@ Scene: flower shop full of buckets of flowers and plants, Bana wrapping a bouque
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: small classroom with a whiteboard of simple shapes, Kimmy teaching, Kapi raising a hand.
 ```
 
@@ -288,7 +288,7 @@ Scene: small classroom with a whiteboard of simple shapes, Kimmy teaching, Kapi 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: kitchen counter with a bamboo mat, rice, vegetables and seaweed, Kapi rolling a kimbap.
 ```
 
@@ -296,7 +296,7 @@ Scene: kitchen counter with a bamboo mat, rice, vegetables and seaweed, Kapi rol
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: side dish shop with many containers of pickled vegetables, Kapi tasting, Bana smiling.
 ```
 
@@ -304,7 +304,7 @@ Scene: side dish shop with many containers of pickled vegetables, Kapi tasting, 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: cozy library with tall bookshelves, bean bag chairs and picture books, Bana reading to Kapi.
 ```
 
@@ -312,7 +312,7 @@ Scene: cozy library with tall bookshelves, bean bag chairs and picture books, Ba
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: Korean school yard with a soccer goal, a flag pole and a school building, Kimmy showing Kapi around.
 ```
 
@@ -320,7 +320,7 @@ Scene: Korean school yard with a soccer goal, a flag pole and a school building,
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: taekwondo studio with mats and kick pads, Kapi in a white uniform kicking, Peppy cheering.
 ```
 
@@ -328,7 +328,7 @@ Scene: taekwondo studio with mats and kick pads, Kapi in a white uniform kicking
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: alley playing traditional games, a feather shuttlecock kick toy and folded paper tiles on the ground.
 ```
 
@@ -336,7 +336,7 @@ Scene: alley playing traditional games, a feather shuttlecock kick toy and folde
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: park path with trees and benches, Kapi and Bana walking a fluffy puppy on a leash, butterflies.
 ```
 
@@ -344,7 +344,7 @@ Scene: park path with trees and benches, Kapi and Bana walking a fluffy puppy on
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: kitchen table with a big bowl of rice and colorful vegetables in sections, Kapi mixing with a spoon.
 ```
 
@@ -352,7 +352,7 @@ Scene: kitchen table with a big bowl of rice and colorful vegetables in sections
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag.
 Scene: kids' table with big wooden letter blocks of simple shapes, Kapi stacking blocks, Kimmy helping.
 ```
 
@@ -360,7 +360,7 @@ Scene: kids' table with big wooden letter blocks of simple shapes, Kapi stacking
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
 Scene: board game cafe with shelves of game boxes, dice and cards on a table, characters laughing.
 ```
 
@@ -368,7 +368,7 @@ Scene: board game cafe with shelves of game boxes, dice and cards on a table, ch
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs.
 Scene: room with an opened gift box full of plushies, snacks and a letter with a heart, confetti.
 ```
 
@@ -376,7 +376,7 @@ Scene: room with an opened gift box full of plushies, snacks and a letter with a
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
 Scene: park with a camera on a tripod, all friends posing together with peace signs, flowers around.
 ```
 
@@ -384,7 +384,7 @@ Scene: park with a camera on a tripod, all friends posing together with peace si
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
 Scene: rooftop night party with string lights, a small table of snacks, city skyline and stars.
 ```
 
@@ -392,7 +392,7 @@ Scene: rooftop night party with string lights, a small table of snacks, city sky
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap.
 Scene: cozy desk with a travel diary, photos, stickers and a desk lamp, Kapi writing.
 ```
 
@@ -400,6 +400,6 @@ Scene: cozy desk with a travel diary, photos, stickers and a desk lamp, Kapi wri
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
+Characters: Kapi: a chubby round capybara kid with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
 Scene: Kapi sleeping in bed under a blanket, a dream bubble showing a convenience store, Rami peeking from the window.
 ```

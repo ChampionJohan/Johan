@@ -1,6 +1,6 @@
 # 파트 4-01 "Kapi's World Trip: USA" — 50장 장면 목록
 
-**줄거리**: 카피와 한국 간식 친구 4명(김미, 바나, 페피, 라미)이 세계 일주를 시작합니다. 첫 나라 미국에서 팬케이크 친구 **패니(Panny)**를 만나 뉴욕, 미식축구 경기장, 서부 국립공원, 미국의 명절과 문화를 차례로 경험합니다. 마지막 장은 다음 나라 영국을 예고합니다.
+**줄거리**: 한국 간식 친구 4명(김미, 바나, 페피, 라미)이 미국에 사는 카피를 찾아오며 세계 일주가 시작됩니다. 카피는 동네 친구 팬케이크 **패니(Panny)**와 함께 친구들을 맞이하고, 고향 미국의 뉴욕, 미식축구 경기장, 서부 국립공원, 미국의 명절과 문화를 차례로 경험합니다. 마지막 장은 다음 나라 영국을 예고합니다.
 
 **새 친구**: 패니 (Panny) · 팬케이크 3단 몸통, 버터 조각 모자, 흘러내리는 메이플 시럽 앞머리, 명랑한 성격
 **대상**: 어린이·청소년 (8~14세). 선은 굵게, 색칠 칸은 크게.
@@ -18,8 +18,8 @@
 
 | # | 장면 | 등장 | 프롬프트 (장면 부분, 영문) | Kapi Asks (질문) | 답 |
 |---|---|---|---|---|---|
-| 01 | 세계 일주 출발 비행기 | 카피, 김미, 바나, 페피, 라미 | `inside an airplane cabin, Kapi and four food friends sitting in a row with a world map and travel snacks, clouds outside the window` | How long is a flight from Seoul to New York? | About 14 hours! That's a lot of snack time. |
-| 02 | 뉴욕 공항에서 패니의 마중 | 카피, 패니, 김미 | `airport arrival hall, Panny the pancake friend waving a welcome sign with a star, Kapi with a suitcase` | What goes on top of a classic pancake stack? | A pat of butter and sweet maple syrup! |
+| 01 | 한국 친구들이 미국으로 출발 | 김미, 바나, 페피, 라미 | `inside an airplane cabin, four food friends sitting in a row with a world map, travel snacks and a photo of a capybara friend, clouds outside the window` | How long is a flight from Seoul to New York? | About 14 hours! That's a lot of snack time. |
+| 02 | 뉴욕 공항에서 카피와 패니의 마중 | 카피, 패니, 김미 | `airport arrival hall, Kapi and Panny the pancake friend holding a big welcome sign with a star, Kimmy running to hug Kapi` | What goes on top of a classic pancake stack? | A pat of butter and sweet maple syrup! |
 | 03 | 자유의 여신상 | 카피, 패니 | `ferry boat on the water, Kapi and Panny looking up at a giant statue holding a torch, seagulls` | What color was the Statue of Liberty at first? | Shiny copper brown! It slowly turned green over many years. |
 | 04 | 노란 택시 타기 | 카피, 바나, 페피 | `busy city street with tall buildings, friends climbing into a cute yellow taxi` | Why are many New York taxis yellow? | Yellow is easy to see from far away! |
 | 05 | 센트럴파크 소풍 | 전원, 패니 | `big city park with a lake, rowboats, trees and skyscrapers behind, friends having a picnic` | How big is Central Park? | Bigger than the whole country of Monaco! |
@@ -65,6 +65,6 @@
 | 45 | 기념품 가게 | 카피, 페피 | `souvenir shop with postcards, snow globes and toy buses, Peppy trying on sunglasses` | How many states does the USA have? | 50 states! |
 | 46 | 한국으로 보내는 엽서 | 카피, 김미 | `cafe table with postcards and stamps, Kapi writing with a pen` | How many time zones does the mainland USA have? | Four! |
 | 47 | 서부 해변 노을 | 전원, 패니 | `sunset over the ocean, palm trees, friends sitting together on the sand` | Which ocean is on the west coast of the USA? | The Pacific Ocean! |
-| 48 | 공항에서 패니와 작별 | 전원, 패니 | `airport gate, friends hugging Panny goodbye, a big window with a plane` | What is the biggest state in the USA? | Alaska! |
+| 48 | 공항에서 패니와 작별 | 전원, 패니 | `airport gate, Kapi with a packed backpack joining the trip, friends hugging Panny goodbye, a big window with a plane` | What is the biggest state in the USA? | Alaska! |
 | 49 | 다음 나라로 출발 | 전원 | `inside an airplane, friends looking at a world map with a dotted line to an island country` | Which ocean will Kapi fly over to get to England? | The Atlantic Ocean! |
 | 50 | 꿈 — 런던의 근위병 | 카피 | `Kapi sleeping on the plane, a dream bubble showing a royal guard with a tall fluffy hat and a red double-decker bus` | What tall fluffy hats do London's royal guards wear? | Bearskin hats! See you in England! |

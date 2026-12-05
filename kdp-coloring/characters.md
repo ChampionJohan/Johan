@@ -4,7 +4,7 @@
 
 | 캐릭터 | 이름 | 처음 등장 |
 |---|---|---|
-| 카피바라 여행자 (주인공) | **카피 (Kapi)** | 세계 1권 |
+| 미국에서 온 카피바라 아이 (주인공) | **카피 (Kapi)** | 세계 1권 |
 | 삼각김밥 | **김미 (Kimmy)** | 세계 1권 |
 | 한옥 지붕 바나나우유 | **바나 (Bana)** | 세계 1권 |
 | 매운 병아리 | **페피 (Peppy)** (구 매피) | 세계 1권 |
@@ -33,7 +33,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 
 | # | 이름 | 모티브 | 성격 | 캐릭터 프롬프트 (영문) |
 |---|---|---|---|---|
-| 1 | **Kapi (카피)** | 카피바라 여행자 | 호기심 많고 느긋함 | `a chubby round capybara tourist with a small yellow backpack, a camera on a strap, a tiny bucket hat, calm sleepy smile` |
+| 1 | **Kapi (카피)** | 미국에서 온 카피바라 아이 | 호기심 많고 느긋함 | `a chubby round capybara kid from America, red baseball cap, blue denim jacket, white t-shirt with a small star, red high-top sneakers, yellow backpack, camera` |
 | 2 | **Kimmy (김미)** | 삼각김밥 | 수줍은 리더·가이드 | `a cute triangle rice ball character, white rice body with a dark seaweed band worn like a cape, small rosy cheeks, holding a little guide flag` |
 | 3 | **Bana (바나)** | 한옥 지붕을 쓴 바나나우유 팩 | 다정한 언니 | `a banana-yellow box-shaped milk carton with a small Korean hanok tiled roof as its top, a straw like a chimney, a norigae tassel, gentle smile` |
 | 4 | **Peppy (페피)** | 매운 병아리 | 열정·사고뭉치 | `a small round red chick with a tiny flame-shaped tuft on its head, big excited eyes, sweating from spicy food` |
