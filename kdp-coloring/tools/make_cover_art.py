@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""앞/뒤표지 이미지 합성기 → cover/front.png, cover/back.png 생성 후 build_cover.py 로 PDF.
+
+사용: python3 tools/make_cover_art.py world/usa --art cover/art.png \
+        --title "Kapi's World Trip" --subtitle "USA" --thumbs 05 09 25 46
+- art: 정사각 컬러 일러스트(위쪽 1/3 하늘 비움). 글자는 AI가 아니라 여기서 넣는다.
+- 크기: 2588 x 2625 px (8.625" x 8.75", 블리드 포함 @300DPI)
+"""
+import argparse
+import os
+
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+W, H = 2588, 2625
+BLEED = 38            # 0.125"
+SAFE = BLEED + 75     # 재단선 안쪽 0.25"
+FONT_B = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+FONT_R = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+BLURB = [
+    "Kapi the capybara and his twin sister Coco welcome",
+    "five snack friends from Korea to America!",
+    "",
+    "Read a short story, answer a \"Kapi Asks!\" question,",
+    "then color the picture. Visit New York, cheer at a",
+    "football game, camp at the Grand Canyon and more.",
+    "",
+    "- 50 big, easy-to-color pages",
+    "- A storybook you read while you color",
+    "- Fun facts about the USA on every page",
+    "- Big pictures with simple lines for young artists",
+]
+
+
+def font(path, size):
+    return ImageFont.truetype(path, size)
+
+
+def outlined(d, xy, text, f, fill, stroke, sw, anchor="mm"):
+    d.text(xy, text, font=f, fill=fill, stroke_width=sw, stroke_fill=stroke, anchor=anchor)
+
+
+def fit_text(d, text, path, max_w, start):
+    s = start
+    while d.textlength(text, font=font(path, s)) > max_w and s > 20:
+        s -= 4
+    return font(path, s)
+
+
+def front(art, title, subtitle, out):
+    img = ImageOps.fit(Image.open(art).convert("RGB"), (W, H), Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    inner = W - 2 * SAFE
+    ft = fit_text(d, title, FONT_B, inner, 260)
+    outlined(d, (W // 2, SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
+    # 국가 배지
+    fs = font(FONT_B, 130)
+    tw = d.textlength(subtitle, font=fs)
+    bx0, by0 = W // 2 - tw / 2 - 70, SAFE + 360
+    d.rounded_rectangle([bx0, by0, W - bx0, by0 + 190], 95, fill="#E63946", outline="white", width=12)
+    d.text((W // 2, by0 + 95), subtitle, font=fs, fill="white", anchor="mm")
+    # 하단 띠
+    fb = font(FONT_R, 78)
+    line = "A Storybook Coloring Book  ·  Ages 8-14"
+    y = H - SAFE - 70
+    tw = d.textlength(line, font=fb)
+    d.rounded_rectangle([W / 2 - tw / 2 - 60, y - 70, W / 2 + tw / 2 + 60, y + 70], 70, fill="white", outline="#1E2A5A", width=8)
+    d.text((W // 2, y), line, font=fb, fill="#1E2A5A", anchor="mm")
+    img.save(out, dpi=(300, 300))
+
+
+def back(book, thumbs, out, color="#BDE0FE"):
+    img = Image.new("RGB", (W, H), color)
+    d = ImageDraw.Draw(img)
+    x0 = SAFE + 40
+    d.text((x0, SAFE + 40), "Color, read and travel!", font=font(FONT_B, 120), fill="#1E2A5A")
+    fb, y = font(FONT_R, 62), SAFE + 230
+    for ln in BLURB:
+        d.text((x0, y), ln, font=fb, fill="#1E2A5A")
+        y += 84
+    # 속지 미리보기 4장 한 줄 (아래쪽 바코드 자리와 겹치지 않음)
+    t = 540
+    for i, n in enumerate(thumbs[:4]):
+        p = Image.open(os.path.join(book, "pages", f"{n}.png")).convert("RGB").resize((t, t), Image.LANCZOS)
+        px_, py_ = x0 + i * (t + 34), y + 60
+        d.rounded_rectangle([px_ - 10, py_ - 10, px_ + t + 10, py_ + t + 10], 30, fill="white")
+        img.paste(p, (px_, py_))
+    img.save(out, dpi=(300, 300))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("book")
+    ap.add_argument("--art", required=True)
+    ap.add_argument("--title", default="Kapi's World Trip")
+    ap.add_argument("--subtitle", default="USA")
+    ap.add_argument("--thumbs", nargs="*", default=["05", "09", "25", "46"])
+    a = ap.parse_args()
+    cdir = os.path.join(a.book, "cover")
+    os.makedirs(cdir, exist_ok=True)
+    front(os.path.join(a.book, a.art), a.title, a.subtitle, os.path.join(cdir, "front.png"))
+    back(a.book, a.thumbs, os.path.join(cdir, "back.png"))
+    print("완료: cover/front.png, cover/back.png → 이제 build_cover.py 실행")
+
+
+if __name__ == "__main__":
+    main()

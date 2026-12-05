@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .DS_Store
 kdp-coloring/**/interior.pdf
+kdp-coloring/**/cover.pdf
