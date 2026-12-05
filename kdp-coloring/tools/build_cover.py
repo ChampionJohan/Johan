@@ -4,7 +4,7 @@
 표지 전체 = 뒤표지 + 책등 + 앞표지 + 바깥쪽 블리드 0.125".
 책등 폭 = 페이지 수 x 0.002252" (흰 종이 흑백).
 
-1) 가이드만 만들기:   python3 tools/build_cover.py book1 --pages 86
+1) 가이드만 만들기:   python3 tools/build_cover.py book1 --pages 106
    → cover/guide.png : 디자인할 때 밑에 깔 안내선 이미지 (300 DPI)
 2) 최종 표지 만들기:  cover/front.png, cover/back.png 를 넣고 같은 명령 실행
    → cover.pdf

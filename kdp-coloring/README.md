@@ -1,6 +1,6 @@
 # Kapi's Korea Trip — KDP 컬러링북 시리즈 (전 10권)
 
-외국인 여행자 **카피(카피바라)**가 한국 간식 캐릭터 친구들과 한국을 여행하는 성인·청소년용 컬러링북 시리즈입니다.
+외국인 여행자 **카피(카피바라)**가 한국 간식 캐릭터 친구들과 한국을 여행하는 어린이·청소년용(8~14세) 컬러링북 시리즈입니다.
 
 ## 폴더 구성
 
@@ -9,7 +9,7 @@ kdp-coloring/
   characters.md         캐릭터 12명 설정 + 이미지 프롬프트 (전 권 공통)
   book1/
     TODAY.md            ★ 1권 오늘 작업 순서 (여기부터 보세요)
-    scenes.md           40장 장면 목록 + 장면별 프롬프트
+    scenes.md           50장 장면 목록 + 장면별 프롬프트
     listing.md          아마존 등록 문구 (제목·설명·키워드·카테고리)
     pages/              완성 선화 이미지를 01.png ~ 40.png 로 저장
     cover/              front.png / back.png 저장
@@ -22,7 +22,7 @@ kdp-coloring/
 
 ```bash
 python3 tools/build_interior.py book1
-python3 tools/build_cover.py book1 --pages 86
+python3 tools/build_cover.py book1 --pages 106
 ```
 
 의존성: Python 3, Pillow, reportlab (`pip install pillow reportlab`)

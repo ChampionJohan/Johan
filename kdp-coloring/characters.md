@@ -6,8 +6,8 @@
 
 **선화(속지)용**
 ```
-Black and white coloring book page for adults, cute kawaii chibi characters,
-bold clean black outlines of uniform thickness, no shading, no gray tones, no color fill,
+Black and white coloring book page for kids and teens, cute kawaii chibi characters,
+thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill,
 pure white background, large simple areas easy to color, cozy detailed scene,
 square 1:1 composition, rounded rectangle border frame, no text, no watermark
 ```

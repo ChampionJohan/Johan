@@ -1,9 +1,11 @@
-# 1권 "Welcome to Korea!" — 40장 장면 목록
+# 1권 "Welcome to Korea!" — 50장 장면 목록
 
 **줄거리**: 카피바라 여행자 카피가 인천공항에 도착해 김미(삼각김밥)의 안내로 서울 동네에 정착하고, 한국의 일상을 하나씩 배워 가는 첫 일주일 이야기입니다. 마지막 장은 2권(편의점)으로 이어집니다.
 
+**대상**: 어린이·청소년 (8~14세). 선은 굵게, 색칠 칸은 크게, 아주 작은 디테일은 피합니다.
+
 **사용법**: 각 행의 "프롬프트"는 `characters.md`의 **선화용 공통 스타일 프롬프트** 뒤에 붙여 씁니다. 등장 캐릭터의 캐릭터 문장도 함께 넣으십시오.
-저장 파일명은 `pages/01.png` ~ `pages/40.png` 입니다.
+저장 파일명은 `pages/01.png` ~ `pages/50.png` 입니다.
 
 | # | 장면 | 등장 | 프롬프트 (장면 부분, 영문) |
 |---|---|---|---|
@@ -44,12 +46,23 @@
 | 35 | 한국어 수업 | 카피, 김미 | `small classroom with a whiteboard of simple shapes, Kimmy teaching, Kapi raising a hand` |
 | 36 | 김밥 말기 체험 | 카피, 김미 | `kitchen counter with a bamboo mat, rice, vegetables and seaweed, Kapi rolling a kimbap` |
 | 37 | 반찬가게 구경 | 카피, 바나 | `side dish shop with many containers of pickled vegetables, Kapi tasting, Bana smiling` |
-| 38 | 옥상 야경 파티 | 전원 | `rooftop night party with string lights, a small table of snacks, city skyline and stars` |
-| 39 | 여행 일기 쓰기 | 카피 | `cozy desk with a travel diary, photos, stickers and a desk lamp, Kapi writing` |
-| 40 | 잠자리 — "내일은 편의점에 가자!" | 카피, 라미 | `Kapi sleeping in bed under a blanket, a dream bubble showing a convenience store, Rami peeking from the window` |
+| 38 | 도서관에서 그림책 읽기 | 카피, 바나 | `cozy library with tall bookshelves, bean bag chairs and picture books, Bana reading to Kapi` |
+| 39 | 한국 학교 운동장 구경 | 카피, 김미 | `Korean school yard with a soccer goal, a flag pole and a school building, Kimmy showing Kapi around` |
+| 40 | 태권도장 체험 | 카피, 매피 | `taekwondo studio with mats and kick pads, Kapi in a white uniform kicking, Maepi cheering` |
+| 41 | 골목 전통 놀이 (제기차기·딱지치기) | 카피, 매피, 김미 | `alley playing traditional games, a feather shuttlecock kick toy and folded paper tiles on the ground` |
+| 42 | 공원에서 강아지 산책 | 카피, 바나 | `park path with trees and benches, Kapi and Bana walking a fluffy puppy on a leash, butterflies` |
+| 43 | 비빔밥 만들기 체험 | 카피, 김미 | `kitchen table with a big bowl of rice and colorful vegetables in sections, Kapi mixing with a spoon` |
+| 44 | 글자 블록으로 이름 만들기 | 카피, 김미 | `kids' table with big wooden letter blocks of simple shapes, Kapi stacking blocks, Kimmy helping` |
+| 45 | 보드게임 카페 | 카피, 매피, 라미 | `board game cafe with shelves of game boxes, dice and cards on a table, characters laughing` |
+| 46 | 친구들이 보낸 선물 상자 열기 | 카피, 바나 | `room with an opened gift box full of plushies, snacks and a letter with a heart, confetti` |
+| 47 | 친구들과 단체 사진 | 전원 | `park with a camera on a tripod, all friends posing together with peace signs, flowers around` |
+| 48 | 옥상 야경 파티 | 전원 | `rooftop night party with string lights, a small table of snacks, city skyline and stars` |
+| 49 | 여행 일기 쓰기 | 카피 | `cozy desk with a travel diary, photos, stickers and a desk lamp, Kapi writing` |
+| 50 | 잠자리 — "내일은 편의점에 가자!" | 카피, 라미 | `Kapi sleeping in bed under a blanket, a dream bubble showing a convenience store, Rami peeking from the window` |
 
 ## 검수 체크리스트 (장마다)
 
+- [ ] 선이 굵고 칸이 커서 어린이도 색연필로 칠할 수 있음
 - [ ] 회색·음영 없음 (순수 흑백 선)
 - [ ] 선이 끊기지 않아 색칠 영역이 닫혀 있음
 - [ ] 캐릭터 외형이 캐릭터 시트와 같음
