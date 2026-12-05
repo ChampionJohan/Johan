@@ -33,7 +33,11 @@ def clean_lineart(path):
         img = Image.alpha_composite(bg, img)
     img = ImageOps.grayscale(img)
     img = ImageOps.autocontrast(img)
-    return img.point(lambda p: 255 if p > 225 else p)
+    # AI 생성 이미지(약 1264px)는 300DPI에 부족 → 선화는 확대해도 선이 깨지지 않으므로 2배 확대
+    if min(img.size) < MIN_PX:
+        k = -(-MIN_PX // min(img.size))  # 올림
+        img = img.resize((img.size[0] * k, img.size[1] * k), Image.LANCZOS)
+    return img.point(lambda p: 255 if p > 225 else (0 if p < 90 else p))
 
 
 def centered(c, text, y, size, font="Helvetica"):
