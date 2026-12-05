@@ -51,7 +51,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 | 1 | **Kapi (카피)** | 미국에서 온 카피바라 아이 | 호기심 많고 느긋함 | `a chubby round capybara kid from America, red baseball cap, blue denim jacket, white t-shirt with a small star, red high-top sneakers, yellow backpack, camera` |
 | 2 | **Kimmy (김미)** | 삼각김밥 | 수줍은 리더·가이드 | `a cute triangle rice ball character, white rice body with a dark seaweed band worn like a cape, small rosy cheeks, holding a little guide flag` |
 | 3 | **Bana (바나)** | 한옥 지붕을 쓴 바나나우유 팩 | 다정한 언니 | `a banana-yellow box-shaped milk carton with a small Korean hanok tiled roof as its top, a straw like a chimney, a norigae tassel, gentle smile` |
-| 4 | **Peppy (페피)** | 매운 병아리 | 열정·사고뭉치 | `a small round red chick with a tiny flame-shaped tuft on its head, big excited eyes, sweating from spicy food` |
+| 4 | **Peppy (페피)** | 매운 병아리 | 열정·사고뭉치 | `a round chubby blue chick with a red chili-pepper tuft, a red-and-blue taegeuk swirl on the belly, bold red high-top sneakers` (v2, 불꽃·빨간 몸 사용 금지) |
 | 5 | **Rami (라미)** | 라면 | 느긋한 야식왕 | `a cute noodle cup character with curly noodle hair, a pair of chopsticks as a hair pin, lazy happy face` (※ 특정 라면 포장 금지) |
 
 ## 2권 이후 등장 캐릭터
@@ -71,3 +71,14 @@ soft cheerful palette, white background, sticker style, high detail, no text
 1. 캐릭터마다 **컬러 시트를 1장씩** 먼저 만들고(정면·옆·뒤), 이후 장면 생성 시 **참조 이미지로 첨부**합니다.
 2. 프롬프트의 캐릭터 문장은 **매번 똑같이** 복사해 씁니다(단어를 바꾸면 외형이 바뀝니다).
 3. 한 장면에 캐릭터는 **최대 3~4명**까지만 넣습니다. 많아지면 외형이 무너집니다.
+
+## v2 디자인 확정 후보 (2026-12, 사용자 피드백 반영)
+
+| 캐릭터 | 변경 요지 | 시트 ID |
+|---|---|---|
+| 카피 여동생 (이름 미정) | 쌍둥이 여동생: 핑크 뒤로 쓴 캡, 옆 포니테일, 데님 멜빵원피스, 줄무늬 티, 핑크 하이탑, 하트 크로스백 | `MAHc2SM9oyk` |
+| 김미 | 더 귀엽게: 빨간 리본, 연어 토핑 번, 주름 김치마, 메리제인 | `MAHc2ajxhTU` |
+| 바나 | 둥근 팩 + 한옥 지붕 유지, 바나나 머리핀, 바나나 무늬 한복 치마 | `MAHc2W8oyX8` |
+| 페피 | 불닭 마스코트와 차별화: **파랑 몸 + 태극 배 무늬 + 고추 머리 + 빨간 하이탑**. 한반도 지도는 국경 표기 논란·굿즈 심사 리스크로 제외 | `MAHc2SuSPlM` |
+| 라미 | 컵라면 → **노란 양은냄비**, 뚜껑 베레모, 계란 핀, 젓가락, 슬리퍼 | `MAHc2e533ik` |
+| 패니 | 팬케이크 → **레트로 다이너 롤러스케이트 소녀**, 블루베리 주근깨, 버터 모자, 체크 앞치마 | `MAHc2c-C5xY` |

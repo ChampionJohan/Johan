@@ -12,14 +12,15 @@ STYLE = ("Black and white coloring book page for kids and teens, cute kawaii chi
 
 DNA = {
     "카피": "Kapi: a chubby round capybara kid (clearly a capybara, not a bear: a long wide rectangular snout with a big flat nose, tiny round ears on top) with short stubby legs, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap",
-    "김미": "Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag",
-    "바나": "Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs",
-    "페피": "Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers",
-    "라미": "Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile",
+    "김미": "Kimmy: a cute soft triangle rice ball girl with very rounded corners, a big red ribbon bow and a small salmon-bun tuft on top, a pleated seaweed skirt wrapped around the lower half, big round sparkling eyes, rosy cheeks, tiny arms holding a small triangle guide flag, mary-jane shoes",
+    "바나": "Bana: a cute rounded soft-cornered milk carton girl (not a jar, not boxy) whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a banana-shaped hairpin under the eave, half-moon smiling eyes on the front, a hanbok skirt with a small banana pattern, a norigae tassel, small round hands, short legs",
+    "페피": "Peppy: a round chubby blue chick (not red, no flame) with a red chili-pepper-shaped tuft on the head, a red-and-blue taegeuk swirl circle on the belly, big sparkling eyes, a small yellow beak, tiny wings with a sporty wristband, bold red high-top sneakers",
+    "라미": "Rami: a cute yellow Korean aluminum ramen pot with two little handles as arms, the pot lid worn like a tilted beret, curly noodle hair spilling out, a fried egg hair clip, chopsticks tucked in the hair, a cheerful sleepy-eyed smile, comfy slippers",
+    "카피걸": "Kapi's twin sister: a chubby round capybara girl (long wide rectangular snout, tiny round ears) with a pink backwards baseball cap, a side ponytail with a scrunchie, a denim overall dress over a striped tee, pink high-top sneakers, a heart-shaped crossbody bag",
     "떡이·볶이": "Tteoki and Bokki: two small cylindrical rice cake twins with sauce-red cheeks and playful grins",
     "도기": "Doggy: a corn dog character with crispy potato cube coating, a sugar sprinkle and a sporty headband",
     "붕순이": "Bungi: a fish-shaped pastry with golden waffle texture and a heart-shaped belly",
-    "패니": "Panny: a cute stack of three fluffy pancakes with a small butter pat on top like a hat, maple syrup dripping like bangs, rosy cheeks, a cheerful open smile, small arms and legs",
+    "패니": "Panny: a cheerful retro diner roller-skating pancake girl, round pancake body with blueberry freckles, a butter pat worn like a waitress cap, maple syrup bangs, a red-and-white checkered apron, a syrup-bottle backpack, red roller skates",
     "호떡 할아버지": "Grandpa Hotteok: a flat round pancake grandpa with a honey drip mustache, small round glasses and a vest",
 }
 ALL = ["카피", "김미", "바나", "페피", "라미"]
