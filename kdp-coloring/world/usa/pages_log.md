@@ -30,3 +30,27 @@
 | 26 | MAHc2kKL2cI | 쉬움 | |
 | 27 | MAHc2rlwQRo | 쉬움 | |
 | 28 | MAHc2ks06dY | 보통 | |
+| 29 | MAHc2uOpFdk | 쉬움 | |
+| 30 | MAHc2vbJrRU | 도전 | 6인 단체 |
+| 31 | MAHc2nba5O8 | 보통 | |
+| 32 | MAHc2uM49dQ | 쉬움 | 카피 주둥이 짧음 → 확인 |
+| 33 | MAHc2hhQ-bU | 도전 | 7인 단체 |
+| 34 | MAHc2uiTttU | 쉬움 | |
+| 35 | MAHc2us-wUs | 쉬움 | |
+| 36 | MAHc2ldIQhA | 쉬움 | 카피가 하마처럼 보임 → 재생성 후보 |
+| 37 | MAHc2j4hnmM | 보통 | |
+| 38 | MAHc2tb9DZg | 보통 | |
+| 39 | MAHc2t4sg8Q | 쉬움 | |
+| 40 | MAHc2uW31EY | 보통 | |
+| 41 | MAHc2gi7j80 | 도전 | 6인 단체 |
+| 42 | MAHc2o3swxA | 보통 | |
+| 43 | MAHc2p-RGOY | 쉬움 | |
+| 44 | MAHc2nQYiIc | 쉬움 | |
+| 45 | MAHc2llh4PQ | 보통 | |
+| 46 | MAHc2nQ2_Vs | 쉬움 | |
+| 47 | MAHc2iw2Dkk | 보통 | 7인 뒷모습 |
+| 48 | MAHc2tbCT2k | 도전 | 7인 단체 |
+| 49 | MAHc2tAQuqk | 도전 | 지도 오른쪽 아래 글자 같은 표시 확인 |
+| 50 | MAHc2goxTSg | 쉬움 | |
+
+총 50장 · 난이도: 보통 17, 도전 9, 쉬움 24
