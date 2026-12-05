@@ -35,7 +35,8 @@ def load_captions(book):
         for line in open(path, encoding="utf-8"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if len(cells) >= 6 and re.fullmatch(r"\d\d", cells[0]):
-                caps[cells[0]] = (cells[4], cells[5])
+                story = cells[6] if len(cells) >= 7 else ""
+                caps[cells[0]] = (cells[4], cells[5], story)
     return caps
 
 
@@ -57,6 +58,47 @@ def draw_caption(c, q, a):
     s2 = fit(a, "Helvetica", 12, w)
     c.setFont("Helvetica", s2)
     c.drawCentredString(TRIM / 2, MARGIN + CAP_H * 0.2, a)
+
+
+def wrap(text, font, size, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if stringWidth(t, font, size) <= width:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    return lines + [cur] if cur else lines
+
+
+def draw_story_page(c, no, story, q, a):
+    """동화책 모드: 왼쪽 페이지에 이야기 + Kapi Asks, 오른쪽 페이지에 색칠 그림."""
+    w = ART - 0.6 * inch
+    size = 22
+    lines = wrap(story, "Helvetica-Bold", size, w)
+    while len(lines) > 4 and size > 14:
+        size -= 1
+        lines = wrap(story, "Helvetica-Bold", size, w)
+    lead = size * 1.45
+    y = TRIM * 0.62 + (len(lines) - 1) * lead / 2
+    c.setFont("Helvetica-Bold", size)
+    for ln in lines:
+        c.drawCentredString(TRIM / 2, y, ln); y -= lead
+    # Kapi Asks 상자
+    bh = 1.5 * inch
+    c.setLineWidth(1.5)
+    c.roundRect(MARGIN + 0.3 * inch, MARGIN + 0.5 * inch, ART - 0.6 * inch, bh, 14)
+    c.setFont("Helvetica-Bold", 15)
+    c.drawCentredString(TRIM / 2, MARGIN + 0.5 * inch + bh - 0.38 * inch, "Kapi Asks!")
+    for i, (txt, font) in enumerate([(q, "Helvetica-Oblique"), (a, "Helvetica")]):
+        sz = 13
+        ls = wrap(txt, font, sz, w - 0.4 * inch)
+        c.setFont(font, sz)
+        yy = MARGIN + 0.5 * inch + bh - 0.72 * inch - i * 0.42 * inch
+        for ln in ls[:2]:
+            c.drawCentredString(TRIM / 2, yy, ln); yy -= sz * 1.2
+    c.setFont("Helvetica", 10)
+    c.drawCentredString(TRIM / 2, MARGIN * 0.6, str(int(no)))
 
 
 def clean_lineart(path):
@@ -123,26 +165,41 @@ def main():
     c.setLineWidth(1.5)
     c.line(TRIM * 0.2, TRIM * 0.45, TRIM * 0.8, TRIM * 0.45)
     blank()
-    blank()  # 4. 공백 → 첫 그림이 오른쪽(홀수) 페이지에 오도록
-
     caps = load_captions(a.book)
+    names = [os.path.splitext(os.path.basename(f))[0] for f in files]
+    storybook = all(caps.get(n, ("", "", ""))[2] for n in names)
+
+    def story_or_blank(n):
+        if storybook:
+            q, ans, st = caps[n]
+            draw_story_page(c, n, st, q, ans)
+        blank()
+
+    # 4. (동화책 모드) 첫 이야기 / (일반) 공백 → 첫 그림이 오른쪽(홀수) 페이지
+    story_or_blank(names[0])
+
     warn = []
-    for f in files:
+    for i, f in enumerate(files):
         img = clean_lineart(f)
         if min(img.size) < MIN_PX:
             warn.append(f"{os.path.basename(f)} {img.size[0]}x{img.size[1]}px")
         w, h = img.size
-        cap = caps.get(os.path.splitext(os.path.basename(f))[0])
+        cap = None if storybook else caps.get(names[i])
         box = ART - CAP_H if cap else ART
         s = min(box / w, box / h)
         dw, dh = w * s, h * s
         if cap:
             c.drawImage(ImageReader(img), (TRIM - dw) / 2, TRIM - MARGIN - dh, dw, dh)
-            draw_caption(c, *cap)
+            draw_caption(c, cap[0], cap[1])
         else:
             c.drawImage(ImageReader(img), (TRIM - dw) / 2, (TRIM - dh) / 2, dw, dh)
         blank()
-        blank()  # 뒷면 공백 (마커 번짐 방지)
+        if i + 1 < len(files):
+            story_or_blank(names[i + 1])  # 다음 그림의 이야기(왼쪽) 또는 공백
+        else:
+            if storybook:
+                centered(c, "The End", TRIM / 2, 30, "Helvetica-Bold")
+            blank()
 
     # 색 테스트 페이지
     centered(c, "Color Test Page", TRIM - MARGIN - 30, 22, "Helvetica-Bold")
