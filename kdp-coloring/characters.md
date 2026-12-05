@@ -96,3 +96,11 @@ soft cheerful palette, white background, sticker style, high detail, no text
 - 카피 여동생 이름: **코코 (Coco)** — 2글자, 카피와 운율
 - 라미: **B안** `MAHc2fhqPUw` 확정
 - 바나: **v4** `MAHc2Rr2K3k` 계란형 얼굴로 확정
+
+## 성별 구성 (2026-12, 4차)
+
+| 남 (3) | 여 (4) |
+|---|---|
+| 카피, 라미(v5 `MAHc2laJKoU`), 페피 | 코코, 김미, 바나, 패니 |
+
+라미는 남자로 변경(굵은 눈썹·장난스러운 미소·손목밴드). 페피도 남자로 명시.
