@@ -13,7 +13,7 @@ STYLE = ("Black and white coloring book page for kids and teens, cute kawaii chi
 DNA = {
     "카피": "Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap",
     "김미": "Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag",
-    "바나": "Bana: a cute gable-top milk carton with a peaked roof top, a face with gentle half-moon smiling eyes on the front panel, a bendy straw on top tilted like a hat, a small ribbon bow, small round hands, short legs (box-shaped carton, not a jar)",
+    "바나": "Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs",
     "매피": "Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers",
     "라미": "Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile",
     "떡이·볶이": "Tteoki and Bokki: two small cylindrical rice cake twins with sauce-red cheeks and playful grins",

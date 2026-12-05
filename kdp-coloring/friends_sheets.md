@@ -32,24 +32,26 @@ big round shiny eyes, a shy small smile, pink blush, tiny arms and short legs, h
 
 ---
 
-## 2. 바나 (Bana): 바나나우유 팩, 다정한 언니
+## 2. 바나 (Bana): 한옥 지붕을 쓴 바나나우유 팩, 다정한 언니
 
 **DNA**
 ```
-Bana, a cute milk carton character shaped like a classic gable-top carton with a peaked roof top,
-banana yellow body, a plain white front panel with a simple banana icon and no letters,
-a pink bendy straw stuck on top tilted like a hat, a small pink ribbon bow on the peak,
-gentle half-moon smiling eyes, soft pink blush, small round hands, short legs
+Bana, a cute banana-yellow box-shaped milk carton character whose top is a traditional Korean hanok tiled roof (a small curved giwa roof with gently upturned eaves) instead of a carton top, a pink bendy straw poking out of the roof like a chimney, a gentle face on the front: half-moon smiling eyes and soft pink blush, a small flower hairpin tucked under the roof eave, a little hanbok norigae tassel ornament hanging on one side, small round hands, short legs
 ```
 
 | 요소 | HEX |
 |---|---|
 | 몸통 | `#FFE27A` |
-| 앞면 패널 | `#FFFFFF` |
-| 바나나 아이콘 | `#F7C948` |
-| 빨대·리본 | `#F4A7B9` |
+| 한옥 기와지붕 | `#5B6770` (기와) / `#C68B59` (처마 나무) |
+| 빨대(굴뚝) | `#F4A7B9` |
+| 노리개 술 | `#E85D5D` |
+| 꽃핀 | `#F4A7B9` |
 
-**주의**: **항아리·단지 모양은 절대 쓰지 않습니다.** 실제 바나나우유 용기 모양은 입체상표로 보호될 수 있습니다. 결과물이 둥근 단지처럼 나오면 프롬프트 끝에 `not a jar, not a round bottle, box-shaped carton only`를 추가하십시오.
+**콘셉트**: 우유팩의 뾰족한 윗부분 대신 **한옥 기와지붕**을 얹고, 빨대는 굴뚝처럼 지붕 위로 나옵니다. 노리개와 꽃핀으로 조선 아가씨 분위기를 냅니다.
+- 실제 바나나우유의 단지 모양과 완전히 다른 실루엣이라 상표 위험이 사라집니다.
+- 한국적인 요소가 한눈에 보여 해외 독자에게도 특징이 분명합니다.
+
+**주의**: 특정 인물이나 기존 캐릭터를 모델로 삼지 않습니다. 정면에 반드시 얼굴이 오도록 `the face is always on the front panel`을 덧붙이십시오.
 
 ---
 

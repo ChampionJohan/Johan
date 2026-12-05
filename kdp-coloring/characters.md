@@ -24,7 +24,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 |---|---|---|---|---|
 | 1 | **Kapi (카피)** | 카피바라 여행자 | 호기심 많고 느긋함 | `a chubby round capybara tourist with a small yellow backpack, a camera on a strap, a tiny bucket hat, calm sleepy smile` |
 | 2 | **Kimmy (김미)** | 삼각김밥 | 수줍은 리더·가이드 | `a cute triangle rice ball character, white rice body with a dark seaweed band worn like a cape, small rosy cheeks, holding a little guide flag` |
-| 3 | **Bana (바나)** | 바나나우유 (사각 팩) | 다정한 언니 | `a cute rectangular milk carton character, banana yellow, a bendy straw on top like a hat, gentle smile` (※ 항아리·단지 모양 금지) |
+| 3 | **Bana (바나)** | 한옥 지붕을 쓴 바나나우유 팩 | 다정한 언니 | `a banana-yellow box-shaped milk carton with a small Korean hanok tiled roof as its top, a straw like a chimney, a norigae tassel, gentle smile` |
 | 4 | **Maepi (매피)** | 매운 병아리 | 열정·사고뭉치 | `a small round red chick with a tiny flame-shaped tuft on its head, big excited eyes, sweating from spicy food` |
 | 5 | **Rami (라미)** | 라면 | 느긋한 야식왕 | `a cute noodle cup character with curly noodle hair, a pair of chopsticks as a hair pin, lazy happy face` (※ 특정 라면 포장 금지) |
 
