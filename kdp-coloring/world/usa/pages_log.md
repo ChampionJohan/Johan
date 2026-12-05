@@ -14,4 +14,19 @@
 | 10 | MAHc2uudlU8 | 도전 | 7인 단체 |
 | 11 | MAHc2pZarhU | 쉬움 | |
 | 12 | MAHc2hkgSXs | 쉬움 | 기준 장면 |
+| 13 | MAHc2k2hFXE | 쉬움 | |
+| 14 | MAHc2olAki8 | 보통 | |
+| 15 | MAHc2kXevGs | 쉬움 | |
+| 16 | MAHc2gzzx0E | 보통 | |
+| 17 | MAHc2sbAH5Q | 쉬움 | |
+| 18 | MAHc2o1yhX0 | 쉬움 | 카피 주둥이가 짧아 곰처럼 보일 수 있음 → 확인 |
+| 19 | MAHc2iBR2r0 | 쉬움 | |
+| 20 | MAHc2t_pq4k | 도전 | 7인 단체 |
+| 21 | MAHc2q4eWbo | 보통 | |
+| 22 | MAHc2slUuIc | 쉬움 | |
 | 23 | MAHc2jl8wyc | 보통 | 오른쪽 아래 표시 확인 |
+| 24 | MAHc2pt2J-I | 쉬움 | |
+| 25 | MAHc2ttH5Vc | 도전 | 6인 단체 |
+| 26 | MAHc2kKL2cI | 쉬움 | |
+| 27 | MAHc2rlwQRo | 쉬움 | |
+| 28 | MAHc2ks06dY | 보통 | |
