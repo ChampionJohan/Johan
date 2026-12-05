@@ -56,8 +56,8 @@ Scene: bread and snack shelves with buns and round cookie packs with simple patt
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
-Scene: shiny store floor, mop and bucket with bubbles, Maepi sliding on the wet floor.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Scene: shiny store floor, mop and bucket with bubbles, Peppy sliding on the wet floor.
 ```
 
 ## 08. 커피 머신 배우기
@@ -128,23 +128,23 @@ Scene: parcel counter with boxes of many sizes, a scale and tape, Kapi weighing 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
-Scene: counter with a card reader, Maepi holding up a transit card, coins.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Scene: counter with a card reader, Peppy holding up a transit card, coins.
 ```
 
 ## 17. 1+1 행사 표시 붙이기
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
-Scene: shelf with big star and heart shaped sale tags, Maepi on a step stool sticking a tag.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Scene: shelf with big star and heart shaped sale tags, Peppy on a step stool sticking a tag.
 ```
 
 ## 18. 아이스크림 냉동고
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
 Scene: chest freezer full of ice pops and cones, cold mist, Kapi leaning in.
 ```
 
@@ -184,16 +184,16 @@ Scene: long snack aisle with chip bags of simple patterns, Rami and Kapi tidying
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
-Scene: colorful candy and gummy shelf with jars and lollipops, Maepi with sparkling eyes.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Scene: colorful candy and gummy shelf with jars and lollipops, Peppy with sparkling eyes.
 ```
 
 ## 24. 캡슐 장난감 뽑기 기계
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
-Scene: row of capsule toy machines with round capsules, Maepi turning the handle.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Scene: row of capsule toy machines with round capsules, Peppy turning the handle.
 ```
 
 ## 25. 문구·생활용품 코너
@@ -216,8 +216,8 @@ Scene: busy store with many students, Kapi and Rami at the counter working fast.
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
-Scene: instant food station with a cup of spicy rice cakes and a microwave, Maepi excited.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Scene: instant food station with a cup of spicy rice cakes and a microwave, Peppy excited.
 ```
 
 ## 28. 어묵바 찜기
@@ -268,12 +268,12 @@ Characters: Kapi: a chubby round capybara tourist with short stubby legs, small 
 Scene: small storage room with shelves of boxes, a ladder, Kapi organizing.
 ```
 
-## 34. 매피의 매운 라면 도전
+## 34. 페피의 매운 라면 도전
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
-Scene: Maepi eating red noodles with fire flames around its head, Kapi offering milk.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers.
+Scene: Peppy eating red noodles with fire flames around its head, Kapi offering milk.
 ```
 
 ## 35. 노을 지는 가게 앞
@@ -392,7 +392,7 @@ Scene: sunrise behind the store, rooftops glowing, Kapi stretching happily.
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
-Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs. Maepi: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
+Characters: Kapi: a chubby round capybara tourist with short stubby legs, small round ears, a wide gentle snout, small calm dot eyes, a bucket hat with a tiny leaf pin, a small backpack with a heart keychain, a camera on a strap. Kimmy: a cute triangle rice ball with softly rounded corners, a seaweed sheet wrapped around the lower half like a little dress, a small filling tuft on top, big round shiny eyes, a shy smile, tiny arms and legs, a small triangle guide flag. Bana: a cute box-shaped milk carton whose top is a small traditional Korean hanok tiled roof with upturned eaves, a bendy straw poking out of the roof like a chimney, a gentle face with half-moon smiling eyes on the front, a flower hairpin under the eave, a small norigae tassel ornament, small round hands, short legs. Peppy: a tiny round fluffy baby chick with a single small flame-shaped tuft on the head, big sparkling eyes, a small beak, tiny wings, a sporty headband, little sneakers. Rami: a cute noodle cup with a simple wavy band pattern and no logo, curly noodle hair piled on top with a small egg slice, chopsticks crossed in the hair like a hairpin, sleepy half-closed eyes, a relaxed smile.
 Scene: friends clapping, Rami pinning a big star badge on Kapi, confetti.
 ```
 

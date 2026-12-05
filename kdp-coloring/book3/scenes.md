@@ -2,7 +2,7 @@
 
 **줄거리**: 떡이·볶이 쌍둥이가 카피에게 전통시장 축제 "스탬프 투어" 카드를 건넵니다. 시장의 먹거리 가게 10곳에서 도장을 모으면 경품을 받을 수 있습니다. 카피와 친구들은 낮 시장을 돌며 도장을 모으다 카드를 잃어버리는 소동을 겪고, 힘을 합쳐 되찾습니다. 밤에는 등불이 켜진 야시장에서 도장 10개를 완성하고 경품으로 "서울 투어 티켓"을 받습니다. 마지막 장은 4권(서울 명소)으로 이어집니다.
 
-**주연**: 떡이·볶이, 도기(핫도그) · **새로 등장**: 떡이·볶이, 도기, 붕순이(붕어빵), 호떡 할아버지 · **함께**: 카피, 김미, 바나, 매피, 라미
+**주연**: 떡이·볶이, 도기(핫도그) · **새로 등장**: 떡이·볶이, 도기, 붕순이(붕어빵), 호떡 할아버지 · **함께**: 카피, 김미, 바나, 페피, 라미
 **대상**: 어린이·청소년 (8~14세). 선은 굵게, 색칠 칸은 크게, 아주 작은 디테일은 피합니다.
 **스탬프 장치**: 도장을 받는 장면(★ 표시, 10곳)마다 그림 구석에 **빈 원 10개짜리 스탬프 카드**를 넣고, 받은 만큼 별 도장을 그려 넣습니다. 아이들이 진행 상황을 직접 색칠하며 따라가는 장치입니다.
 
@@ -25,7 +25,7 @@
 | 04 | 호떡 할아버지와 만남 | 카피, 호떡 할아버지 | `Grandpa Hotteok greeting Kapi at the market entrance, holding a walking stick` |
 | 05 | 시장 지도 보기 | 카피, 호떡 할아버지 | `big illustrated market map on a board with stall icons, Grandpa pointing` |
 | 06 | ★ 떡볶이 가게 (도장 1) | 카피, 떡이·볶이 | `market stall with a huge flat pan of rice cakes in sauce, steam, the twins stirring` |
-| 07 | 떡볶이 맛보기 | 카피, 매피 | `Kapi and Maepi eating rice cakes with toothpicks from paper cups, happy faces` |
+| 07 | 떡볶이 맛보기 | 카피, 페피 | `Kapi and Peppy eating rice cakes with toothpicks from paper cups, happy faces` |
 | 08 | 어묵 꼬치와 국물 | 카피, 김미 | `fish cake skewers in a steaming pot, paper cups of broth, Kimmy blowing on the soup` |
 | 09 | ★ 핫도그 가게 (도장 2) | 카피, 도기 | `corn dog stall, Doggy rolling a corn dog in sugar, potato cube coated corn dogs on a rack` |
 | 10 | 핫도그 소스 뿌리기 | 카피, 도기 | `Kapi squeezing zigzag sauce on a corn dog, Doggy giving a thumbs up` |
@@ -39,14 +39,14 @@
 | 18 | ★ 떡집 (도장 5) | 카피, 떡이·볶이 | `rice cake shop with colorful layered rice cakes on trays, the twins showing them off` |
 | 19 | 과일 가게 | 카피, 바나 | `fruit stall with baskets of apples, tangerines, grapes and watermelons, Bana choosing` |
 | 20 | ★ 전통 과자 가게 (도장 6) | 카피, 호떡 할아버지 | `traditional sweets stall with honey cookies and rice puffs, Grandpa offering a sample` |
-| 21 | ★ 달고나 뽑기 (도장 7) | 카피, 매피 | `honeycomb toffee stall, Kapi carefully cutting a star shape with a needle, Maepi watching` |
+| 21 | ★ 달고나 뽑기 (도장 7) | 카피, 페피 | `honeycomb toffee stall, Kapi carefully cutting a star shape with a needle, Peppy watching` |
 | 22 | 솜사탕 | 카피, 붕순이 | `cotton candy machine making a big fluffy cloud, Bungi holding a giant cotton candy` |
 | 23 | 전통 음료 한 잔 | 카피, 김미 | `drink stall with jars of sweet rice drink and ice, Kimmy sipping from a cup` |
 | 24 | 회오리 감자 | 카피, 도기 | `spiral potato on a stick, Doggy and Kapi holding them up like swords` |
-| 25 | 닭강정 컵 | 카피, 매피 | `cups of crispy sweet chicken bites with toothpicks, Maepi hugging the cup` |
-| 26 | 매피의 매운맛 소동 | 카피, 매피 | `Maepi with fire flames around its head after spicy food, Kapi fanning with a paper fan` |
-| 27 | 물 찾아 뛰기 | 카피, 매피 | `Maepi running through the market aisle, friends chasing, flying steam` |
-| 28 | 바나의 우유로 구조 | 바나, 매피 | `Bana handing a milk carton to Maepi, Maepi relieved with a big sigh` |
+| 25 | 닭강정 컵 | 카피, 페피 | `cups of crispy sweet chicken bites with toothpicks, Peppy hugging the cup` |
+| 26 | 페피의 매운맛 소동 | 카피, 페피 | `Peppy with fire flames around its head after spicy food, Kapi fanning with a paper fan` |
+| 27 | 물 찾아 뛰기 | 카피, 페피 | `Peppy running through the market aisle, friends chasing, flying steam` |
+| 28 | 바나의 우유로 구조 | 바나, 페피 | `Bana handing a milk carton to Peppy, Peppy relieved with a big sigh` |
 | 29 | 스탬프 카드가 없어졌다! | 카피, 김미 | `Kapi searching an empty backpack, worried face, question marks floating` |
 | 30 | 시장 곳곳 찾기 | 전원 | `friends searching under tables, behind baskets and in crates around the market` |
 | 31 | 고양이가 카드를 물고 감 | 카피, 도기 | `a market cat running across rooftops with the stamp card in its mouth, Doggy pointing` |

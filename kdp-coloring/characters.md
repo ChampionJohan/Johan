@@ -1,4 +1,15 @@
-# 캐릭터 설정 (전 10권 공통)
+# 캐릭터 설정 (전 시리즈 공통)
+
+## 확정 이름 (2글자, 2026-12 확정)
+
+| 캐릭터 | 이름 | 처음 등장 |
+|---|---|---|
+| 카피바라 여행자 (주인공) | **카피 (Kapi)** | 세계 1권 |
+| 삼각김밥 | **김미 (Kimmy)** | 세계 1권 |
+| 한옥 지붕 바나나우유 | **바나 (Bana)** | 세계 1권 |
+| 매운 병아리 | **페피 (Peppy)** (구 매피) | 세계 1권 |
+| 컵라면 | **라미 (Rami)** | 세계 1권 |
+| 팬케이크 | **패니 (Panny)** | 세계 1권 미국 |
 
 > 원칙: 실제 브랜드명·포장 디자인·마스코트는 사용하지 않습니다. 모두 **일반 음식**을 의인화한 오리지널 캐릭터입니다.
 
@@ -25,7 +36,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 | 1 | **Kapi (카피)** | 카피바라 여행자 | 호기심 많고 느긋함 | `a chubby round capybara tourist with a small yellow backpack, a camera on a strap, a tiny bucket hat, calm sleepy smile` |
 | 2 | **Kimmy (김미)** | 삼각김밥 | 수줍은 리더·가이드 | `a cute triangle rice ball character, white rice body with a dark seaweed band worn like a cape, small rosy cheeks, holding a little guide flag` |
 | 3 | **Bana (바나)** | 한옥 지붕을 쓴 바나나우유 팩 | 다정한 언니 | `a banana-yellow box-shaped milk carton with a small Korean hanok tiled roof as its top, a straw like a chimney, a norigae tassel, gentle smile` |
-| 4 | **Maepi (매피)** | 매운 병아리 | 열정·사고뭉치 | `a small round red chick with a tiny flame-shaped tuft on its head, big excited eyes, sweating from spicy food` |
+| 4 | **Peppy (페피)** | 매운 병아리 | 열정·사고뭉치 | `a small round red chick with a tiny flame-shaped tuft on its head, big excited eyes, sweating from spicy food` |
 | 5 | **Rami (라미)** | 라면 | 느긋한 야식왕 | `a cute noodle cup character with curly noodle hair, a pair of chopsticks as a hair pin, lazy happy face` (※ 특정 라면 포장 금지) |
 
 ## 2권 이후 등장 캐릭터
