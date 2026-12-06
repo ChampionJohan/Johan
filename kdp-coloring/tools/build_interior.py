@@ -9,6 +9,7 @@
 """
 import argparse
 import glob
+import math
 import os
 import re
 import sys
@@ -276,26 +277,48 @@ def _sheet_crop(box):
     return im.crop(tuple(int(v * s) for v in box)).point(lambda v: 255 if v > 200 else v)  # 회색 바탕 제거
 
 
+def _heart_halfw(yu):
+    """하트 곡선(x=16sin^3t, y 아래로 +)에서 높이 yu(단위)일 때 바깥 반폭(단위)."""
+    best = 0.0
+    for k in range(2000):
+        t = math.pi * k / 2000
+        x = 16 * math.sin(t) ** 3
+        y = -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))
+        if abs(y - yu) < 0.25:
+            best = max(best, x)
+    return best
+
+
 def belongs_page(c):
-    art = os.path.join(CHAR_DIR, "belongs.png")  # 친구 7명이 가운데 꽃 화환으로 꽃을 건네는 그림 (가운데 빈 원)
-    if os.path.exists(art):
-        img = clean_lineart(art)
-        # 그림은 위쪽에 조금 작게, 아래에는 긴 이름도 쓸 수 있는 넓은 이름 칸
-        side = ART * 0.80
-        x0, y0 = (TRIM - side) / 2, TRIM - MARGIN - side
-        c.drawImage(ImageReader(img), x0, y0, side, side)
-        cx, cy = TRIM / 2, y0 + side / 2 + BELONGS_DY * side
+    heart = os.path.join(CHAR_DIR, "belongs_heart.png")  # 친구 7명 + 가운데 꽃 하트 (tools/make_belongs_heart.py)
+    if os.path.exists(heart):
+        import json
+        meta = json.load(open(os.path.join(CHAR_DIR, "belongs_heart.json")))
+        side = ART
+        x0, y0 = MARGIN, MARGIN
+        c.drawImage(ImageReader(clean_lineart(heart)), x0, y0, side, side)
+        cx = x0 + meta["cx"] * side
+        hy = y0 + side - meta["cy"] * side          # 하트 중심(PDF 좌표)
+        u = meta["sc"] * side                         # 하트 1단위 길이
+        pad = meta["flower_r"] * side + 0.06 * inch   # 꽃 안쪽 여백
+
+        def at(yu):
+            return hy - yu * u
+
+        def inner_w(yu):
+            return 2 * (_heart_halfw(yu) * u - pad)
+
         c.setFillColorRGB(0, 0, 0)
-        for k, t in enumerate(("This Book", "Belongs To")):
-            c.setFont("Helvetica-Bold", 15)
-            c.drawCentredString(cx, cy + 0.06 * inch - k * 0.24 * inch, t)
-        c.setFont("Helvetica-Bold", 18)
-        c.drawCentredString(TRIM / 2, MARGIN + 0.95 * inch, "My name is")
-        bw, bh = ART - 0.3 * inch, 0.75 * inch
-        c.setLineWidth(1.6)
-        c.roundRect((TRIM - bw) / 2, MARGIN + 0.05 * inch, bw, bh, 0.3 * inch)
-        c.setLineWidth(1.0)
-        c.line((TRIM - bw) / 2 + 0.3 * inch, MARGIN + 0.25 * inch, (TRIM + bw) / 2 - 0.3 * inch, MARGIN + 0.25 * inch)
+        t = "This Book Belongs To"
+        fs = 17
+        while c.stringWidth(t, "Helvetica-Bold", fs) > inner_w(-4.0) - 0.1 * inch and fs > 10:
+            fs -= 0.5
+        c.setFont("Helvetica-Bold", fs)
+        c.drawCentredString(cx, at(-4.0) - fs * 0.35, t)
+        c.setLineWidth(1.4)
+        for yu in (1.0, 5.6):                         # 이름 2줄(긴 이름도 두 줄로)
+            hw = inner_w(yu) / 2
+            c.line(cx - hw, at(yu), cx + hw, at(yu))
         return
     centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Helvetica-Bold")
     c.setLineWidth(1.5)
