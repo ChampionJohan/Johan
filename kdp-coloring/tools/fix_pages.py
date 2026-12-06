@@ -84,7 +84,81 @@ def erase_small(img, x0, y0, x1, y1, max_area=2500):
             reg[cv2.dilate((lab == k).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0] = 255
 
 
+def clean_gray(img, lo=40, hi=200):
+    """연한 회색 얼룩(눈 반짝이 번짐·흐린 별 등)을 흰색으로, 진한 선은 검게. 선 가장자리 부드러움은 유지."""
+    f = (img.astype(np.float32) - lo) * 255.0 / (hi - lo)
+    img[:] = np.clip(f, 0, 255).astype(np.uint8)
+
+
+def line(img, pts, lw=5):
+    x0, y0 = min(p[0] for p in pts) - 20, min(p[1] for p in pts) - 20
+    x1, y1 = max(p[0] for p in pts) + 20, max(p[1] for p in pts) + 20
+    m = np.zeros(((y1 - y0) * K, (x1 - x0) * K), np.uint8)
+    P = np.array([((x - x0) * K, (y - y0) * K) for x, y in pts], np.int32)
+    cv2.polylines(m, [P], False, 255, lw * K, cv2.LINE_AA)
+    m = cv2.resize(m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    reg = img[y0:y1, x0:x1]
+    reg[:] = np.minimum(reg, 255 - m)
+
+
+def copy_eye(img, src, dst):
+    """멀쩡한 눈(src 중심)을 번진 눈(dst 중심) 자리에 그대로 옮겨 그린다."""
+    def blob(c):
+        n, lab, st, ce = cv2.connectedComponentsWithStats((img < 128).astype(np.uint8))
+        k = min(range(1, n), key=lambda k: (ce[k][0] - c[0]) ** 2 + (ce[k][1] - c[1]) ** 2 if 15 < st[k][2] < 80 else 1e9)
+        m = (lab == k).astype(np.uint8)
+        cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        f = np.zeros_like(m)
+        cv2.drawContours(f, cs, -1, 1, -1)
+        return f, st[k]
+    fs, (sx, sy, sw, sh, _) = blob(src)
+    fd, _ = blob(dst)
+    img[cv2.dilate(fd, np.ones((5, 5), np.uint8)) > 0] = 255          # 번진 눈 지우기
+    dx, dy = dst[0] - src[0], dst[1] - src[1]
+    m = cv2.dilate(fs, np.ones((3, 3), np.uint8))[sy - 2:sy + sh + 2, sx - 2:sx + sw + 2] > 0
+    patch = img[sy - 2:sy + sh + 2, sx - 2:sx + sw + 2].copy()
+    reg = img[sy - 2 + dy:sy + sh + 2 + dy, sx - 2 + dx:sx + sw + 2 + dx]
+    reg[m] = np.minimum(reg[m], patch[m])
+
+
+def fix05(img):
+    copy_eye(img, (518, 833), (417, 850))     # Peppy 왼눈 번짐
+    erase_small(img, 543, 803, 578, 838)      # 오른눈 옆 얼룩
+    erase_small(img, 393, 803, 422, 826)
+
+
+def marshmallow(img, c, ang, w=46, h=36, lw=6):
+    """둥근 모서리 사각 마시멜로(흰 바탕 + 테두리)."""
+    big = np.zeros((200 * K, 200 * K), np.uint8)
+    rect = ((100 * K, 100 * K), (w * K, h * K), ang)
+    box = cv2.boxPoints(rect).astype(np.int32)
+    fill = np.zeros_like(big)
+    cv2.fillPoly(fill, [box], 255)
+    r = 9 * K
+    fill = cv2.morphologyEx(fill, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r, 2 * r)))
+    edge = cv2.subtract(fill, cv2.erode(fill, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (lw * K, lw * K))))
+    fill = cv2.resize(fill, (200, 200), interpolation=cv2.INTER_AREA)
+    edge = cv2.resize(edge, (200, 200), interpolation=cv2.INTER_AREA)
+    reg = img[c[1] - 100:c[1] + 100, c[0] - 100:c[0] + 100]
+    reg[fill > 128] = 255
+    reg[:] = np.minimum(reg, 255 - edge)
+
+
+def fix25(img):
+    # Peppy: 꼬치 끝에 마시멜로가 빠지고 옆에 조각(d 모양)만 남음 → 마시멜로 그림 / 볼 옆 물방울 지움
+    erase_small(img, 462, 938, 500, 982)
+    erase_small(img, 539, 1018, 558, 1050)
+    marshmallow(img, (490, 972), 60)
+
+
+def fix18(img):
+    # Panny: 치마의 별 아래쪽이 흐림 → 다시 그림 / 들어 올린 다리가 빠짐 → 다리 윗선 추가
+    line(img, [(950, 815), (967, 801), (989, 812)], 5)
+    line(img, [(1018, 836), (1033, 845), (1053, 857)], 5)
+
+
 def fix49(img):
+    copy_eye(img, (807, 816), (700, 806))     # Peppy 왼눈 번짐
     # Bana: 한쪽만 감긴 눈·치우친 입 → 원래 캐릭터처럼 두 눈 웃는 눈(^ ^), 가운데 작은 웃음, 볼 터치
     erase_small(img, 405, 735, 652, 845)
     erase_small(img, 585, 715, 641, 800)                     # 오른쪽에 남은 원래 눈·볼
@@ -107,6 +181,9 @@ FIXES = {
     "41": lambda im: straw(im, (248, 702), 78),
     "47": lambda im: (cv2.line(im, (627, 786), (673, 786), 0, 5, cv2.LINE_AA), straw(im, (650, 800), 70, w=11, erase_knob=(650, 773, 19))),
     "49": fix49,
+    "18": fix18,
+    "05": fix05,
+    "25": fix25,
 }
 
 
@@ -115,14 +192,17 @@ def main():
     pages = os.path.join(book, "pages")
     orig = os.path.join(pages, "orig")
     os.makedirs(orig, exist_ok=True)
-    for n, fn in FIXES.items():
+    names = sorted(f[:-4] for f in os.listdir(pages) if f[:-4].isdigit() and f.endswith(".png"))
+    for n in names:                          # 모든 쪽: 회색 얼룩 정리 + 쪽별 손보기
         src = os.path.join(orig, f"{n}.png")
         if not os.path.exists(src):
             shutil.copy2(os.path.join(pages, f"{n}.png"), src)
         im = cv2.imread(src, cv2.IMREAD_GRAYSCALE)
-        fn(im)
+        clean_gray(im)
+        if n in FIXES:
+            FIXES[n](im)
+            print("고침:", n)
         cv2.imwrite(os.path.join(pages, f"{n}.png"), im)
-        print("고침:", n)
 
 
 if __name__ == "__main__":

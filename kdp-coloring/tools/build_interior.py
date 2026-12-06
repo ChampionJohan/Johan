@@ -39,7 +39,26 @@ def load_captions(book):
             if len(cells) >= 6 and re.fullmatch(r"\d\d", cells[0]):
                 story = cells[6] if len(cells) >= 7 else ""
                 caps[cells[0]] = (cells[4], cells[5], story)
+                CAST[cells[0]] = cells[2]
+    _pick_askers()
     return caps
+
+
+CAST, ASKER = {}, {}
+_EN = {"카피": "Kapi", "코코": "Coco", "김미": "Kimmy", "바나": "Bana", "페피": "Peppy", "라미": "Rami", "패니": "Panny"}
+
+
+def _pick_askers():
+    """질문하는 친구를 쪽마다 돌아가며 정한다(카피만 나오지 않도록, 그 장면에 나오는 친구 중 덜 물어본 친구)."""
+    used = {v: 0 for v in _EN.values()}
+    for no in sorted(CAST):
+        names = []
+        for n in [x.strip() for x in CAST[no].split(",")]:
+            names += ["코코", "김미", "바나", "페피", "라미"] if n == "전원" else [n]
+        cand = [_EN[n] for n in dict.fromkeys(names) if n in _EN and n != "카피"] or ["Kapi"]
+        who = min(cand, key=lambda w: used[w])
+        used[who] += 1
+        ASKER[no] = who
 
 
 def fit(text, font, size, width):
@@ -133,7 +152,7 @@ def _label_lines(text, font, size, width):
     return wrap(text, font, size, width - 0.3 * inch)
 
 
-def draw_combined(c, img, story, q, a, dotted=False, no=None):
+def draw_combined(c, img, story, q, a, dotted=False, no=None, asker="Kapi"):
     """한 페이지 모드: 그림은 전체 크기(7.5"), 이야기·Kapi Asks 는 그림 안 빈 곳에 흰 글상자로 얹음."""
     iw, ih = img.size
     sc = min(ART / iw, ART / ih)
@@ -154,7 +173,7 @@ def draw_combined(c, img, story, q, a, dotted=False, no=None):
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [((f"Kapi Asks #{no}: " if no else "Kapi Asks: ") + q, "Helvetica-Bold", 14.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 16), ("(Check your answer on the last page!)", "Helvetica-Oblique", 10)],
+        [((f"{asker} Asks #{no}: " if no else f"{asker} Asks: ") + q, "Helvetica-Bold", 14.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 16), ("(Check your answer on the last page!)", "Helvetica-Oblique", 10)],
     ]
     for bi, parts in enumerate(boxes):
         # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
@@ -248,7 +267,7 @@ def answer_key(c, items, blank):
     size, lh = 9.5, 12.5
 
     def header():
-        centered(c, "Kapi's Answers", TRIM - MARGIN - 0.2 * inch, 22, "Helvetica-Bold")
+        centered(c, "Answers", TRIM - MARGIN - 0.2 * inch, 22, "Helvetica-Bold")
         centered(c, "Did you get them right? Check your answers here!", TRIM - MARGIN - 0.48 * inch, 11)
 
     header()
@@ -429,7 +448,7 @@ def main():
     if a.combined:
         for i, (n, f) in enumerate(zip(names, files)):
             q, ans, st = caps.get(n, ("", "", ""))
-            draw_combined(c, clean_lineart(f), st, q, ans, a.dotted, no=i + 1)   # 질문 번호 = 정답 쪽 번호
+            draw_combined(c, clean_lineart(f), st, q, ans, a.dotted, no=i + 1, asker=ASKER.get(names[i], "Kapi"))   # 질문 번호 = 정답 쪽 번호
             blank()
             if a.single:
                 blank()  # 한 면 인쇄: 그림 뒷면은 비움 (사인펜 번짐 방지)
