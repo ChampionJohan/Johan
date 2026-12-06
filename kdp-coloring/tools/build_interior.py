@@ -280,16 +280,22 @@ def belongs_page(c):
     art = os.path.join(CHAR_DIR, "belongs.png")  # 친구 7명이 가운데 꽃 화환으로 꽃을 건네는 그림 (가운데 빈 원)
     if os.path.exists(art):
         img = clean_lineart(art)
-        c.drawImage(ImageReader(img), MARGIN, MARGIN, ART, ART)
-        cx = cy = TRIM / 2
-        cy += BELONGS_DY * ART
+        # 그림은 위쪽에 조금 작게, 아래에는 긴 이름도 쓸 수 있는 넓은 이름 칸
+        side = ART * 0.80
+        x0, y0 = (TRIM - side) / 2, TRIM - MARGIN - side
+        c.drawImage(ImageReader(img), x0, y0, side, side)
+        cx, cy = TRIM / 2, y0 + side / 2 + BELONGS_DY * side
         c.setFillColorRGB(0, 0, 0)
         for k, t in enumerate(("This Book", "Belongs To")):
-            c.setFont("Helvetica-Bold", 16)
-            c.drawCentredString(cx, cy + 0.28 * inch - k * 0.25 * inch, t)
-        c.setLineWidth(1.3)
-        half = BELONGS_R * ART * 0.55
-        c.line(cx - half, cy - 0.3 * inch, cx + half, cy - 0.3 * inch)
+            c.setFont("Helvetica-Bold", 15)
+            c.drawCentredString(cx, cy + 0.06 * inch - k * 0.24 * inch, t)
+        c.setFont("Helvetica-Bold", 18)
+        c.drawCentredString(TRIM / 2, MARGIN + 0.95 * inch, "My name is")
+        bw, bh = ART - 0.3 * inch, 0.75 * inch
+        c.setLineWidth(1.6)
+        c.roundRect((TRIM - bw) / 2, MARGIN + 0.05 * inch, bw, bh, 0.3 * inch)
+        c.setLineWidth(1.0)
+        c.line((TRIM - bw) / 2 + 0.3 * inch, MARGIN + 0.25 * inch, (TRIM + bw) / 2 - 0.3 * inch, MARGIN + 0.25 * inch)
         return
     centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Helvetica-Bold")
     c.setLineWidth(1.5)

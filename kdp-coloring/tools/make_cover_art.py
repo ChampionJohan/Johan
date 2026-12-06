@@ -113,25 +113,32 @@ def back(book, thumbs, out, color="#BDE0FE"):
     for ln in BULLETS:
         d.text((x0, y), ln, font=fb, fill="#1E2A5A")
         y += 84
-    # 속지 미리보기 4장: 바코드 자리(오른쪽 아래 2" x 1.2", 안전선 0.25" 안쪽) 위에서 끝나게
-    barcode_top = H - BLEED - 75 - 360
-    t = min(480, (W - 75 - x0 - 3 * 34) // 4, barcode_top - 50 - (y + 40))
-    # 색칠 예시가 있으면(cover/color/NN.png, tools/colorize.py) 흑백 → 컬러 짝으로 보여 준다
+    barcode_top, barcode_left = H - BLEED - 75 - 360, W - 75 - 600
+    bottom_text_top = H - BLEED - 75 - 150 - 170
+    # 색칠 예시(cover/color/NN.png, tools/colorize.py)가 있으면 첫 번째 것을 흑백 → 컬러 한 쌍으로 크게
+    # (모든 캐릭터가 나오는 장면을 thumbs 맨 앞에 두면 뒤표지에 7명이 모두 나온다)
     ex = [n for n in thumbs if os.path.exists(os.path.join(book, "cover", "color", f"{n}.png"))]
-    if len(ex) >= 2:
+    if ex:
         d.text((x0, y + 20), "Black & white pages -> your colors!", font=font(FONT_B, 64), fill="#E63946")
         y += 100
-        srcs = []
-        for n in ex[:2]:
-            srcs += [os.path.join(book, "pages", f"{n}.png"), os.path.join(book, "cover", "color", f"{n}.png")]
+        t = min(760, bottom_text_top - 30 - (y + 40), (barcode_left - 40 - x0 - 140) // 2)
+        srcs = [os.path.join(book, "pages", f"{ex[0]}.png"), os.path.join(book, "cover", "color", f"{ex[0]}.png")]
+        gap = 140
     else:
+        t = min(480, (W - 75 - x0 - 3 * 34) // 4, barcode_top - 50 - (y + 40))
         srcs = [os.path.join(book, "pages", f"{n}.png") for n in thumbs[:4]]
-    for i, src in enumerate(srcs[:4]):
+        gap = 34
+    py_ = y + 40 + max(0, (bottom_text_top - 30 - (y + 40) - t) // 2)
+    for i, src in enumerate(srcs):
         p = Image.open(src).convert("RGB").resize((t, t), Image.LANCZOS)
-        px_, py_ = x0 + i * (t + 34), y + 40 + max(0, (H - BLEED - 75 - 150 - 170 - (y + 40) - t) // 2)
+        px_ = x0 + i * (t + gap)
         d.rounded_rectangle([px_ - 10, py_ - 10, px_ + t + 10, py_ + t + 10], 30, fill="white")
         img.paste(p, (px_, py_))
-    assert y + 40 + t + 10 < barcode_top, "미리보기가 바코드 자리와 겹칩니다"
+    if ex:  # 흑백 → 컬러 화살표
+        ax, ay = x0 + t + 25, py_ + t // 2
+        d.polygon([(ax, ay - 22), (ax + 60, ay - 22), (ax + 60, ay - 50), (ax + 95, ay), (ax + 60, ay + 50), (ax + 60, ay + 22), (ax, ay + 22)], fill="#E63946")
+    right = x0 + len(srcs) * t + (len(srcs) - 1) * gap + 10
+    assert right < barcode_left or py_ + t + 10 < barcode_top, "미리보기가 바코드 자리와 겹칩니다"
     # 맨 아래 왼쪽(바코드 자리 옆): 책 사용법 2줄 + COLOR · READ · ANSWER 띠
     f1 = font(FONT_B, 104)
     bw = d.textlength(FEATURES, font=f1) + 100
@@ -154,7 +161,7 @@ def main():
     ap.add_argument("--title", default="Kapi's World Trip")
     ap.add_argument("--subtitle", default="USA")
     ap.add_argument("--lettered", action="store_true", help="제목이 그림 안에 그려진 표지")
-    ap.add_argument("--thumbs", nargs="*", default=["14", "27", "05", "46"])
+    ap.add_argument("--thumbs", nargs="*", default=["13", "14", "27", "05"])
     a = ap.parse_args()
     cdir = os.path.join(a.book, "cover")
     os.makedirs(cdir, exist_ok=True)
