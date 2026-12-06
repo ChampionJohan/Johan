@@ -1,0 +1,62 @@
+{
+ "iso": "PRK",
+ "title": "Kapi's Dream Map",
+ "bbox": [
+  124.2,
+  37.6,
+  130.8,
+  43.1
+ ],
+ "regions": true,
+ "region_abbr": false,
+ "region_font": 32,
+ "cities": 6,
+ "region_skip": [
+  "P'yŏngyang"
+ ],
+ "region_names": {
+  "P'yŏngan-bukto": "North Pyongan",
+  "P'yŏngan-namdo": "South Pyongan",
+  "Hwanghae-bukto": "North Hwanghae",
+  "Hwanghae-namdo": "South Hwanghae",
+  "Hamgyŏng-bukto": "North Hamgyong",
+  "Hamgyŏng-namdo": "South Hamgyong",
+  "Chagang-do": "Chagang",
+  "Kangwŏn-do": "Kangwon",
+  "Rasŏn": "Rason"
+ },
+ "flag": {
+  "code": "kp",
+  "colors": "red, blue, white",
+  "w": 420
+ },
+ "pins": [
+  {
+   "n": 1,
+   "lon": 128.08,
+   "lat": 42.0,
+   "label": "Mt. Paektu: Heaven Lake"
+  },
+  {
+   "n": 2,
+   "lon": 128.18,
+   "lat": 38.65,
+   "label": "Mt. Kumgang"
+  },
+  {
+   "n": 3,
+   "lon": 125.75,
+   "lat": 39.02,
+   "label": "Pyongyang: Taedong River"
+  },
+  {
+   "n": 4,
+   "lon": 129.55,
+   "lat": 41.03,
+   "label": "Mt. Chilbo"
+  }
+ ],
+ "region_outside": [
+  "Rasŏn"
+ ]
+}

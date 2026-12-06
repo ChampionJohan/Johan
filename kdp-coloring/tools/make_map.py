@@ -223,6 +223,63 @@ def main():
                 xs, ys = [q[0] for q in pts], [q[1] for q in pts]
                 if len(pts) > 2 and (max(xs) - min(xs) >= 12 or max(ys) - min(ys) >= 12):
                     d.line(pts + [pts[0]], fill="black", width=9, joint="curve")
+    if cfg.get("regions"):  # 주·도 이름 먼저 (도시 이름보다 우선)
+        fr = ImageFont.truetype(FONT_R, cfg.get("region_font", 30))
+        names = cfg.get("region_names", {})
+        skip = set(cfg.get("region_skip", []))
+        for g in sorted(regs, key=lambda g: -len(g["rings"][0])):
+            if g["name"] in skip:
+                continue
+            label = names.get(g["name"], g["name"])
+            x, y = pj(g["lon"], g["lat"])
+            polys = []
+            for ring in g["rings"]:
+                q = [pj(a_, b_) for a_, b_ in ring]
+                step = max(1, len(q) // 400)  # 판정용으로 점 수 줄이기
+                polys.append(q[::step])
+            inside_g = lambda px, py: any(pip(px, py, q) for q in polys)
+            xs = [q[0] for poly in polys for q in poly]
+            ys = [q[1] for poly in polys for q in poly]
+            grid = [(gx, gy) for gx in range(int(min(xs)), int(max(xs)), 18) for gy in range(int(min(ys)), int(max(ys)), 18)]
+            grid.sort(key=lambda t: (t[0] - x) ** 2 + (t[1] - y) ** 2)
+            opts = [label]
+            if " " in label or "-" in label:  # 좁은 도는 두 줄로
+                sep = " " if " " in label else "-"
+                head, tail = label.split(sep, 1)
+                opts.append(head + ("" if sep == " " else "-") + "\n" + tail)
+            if cfg.get("region_abbr", True) and g["abbr"]:
+                opts.append(g["abbr"])
+            def clean(bx):  # 그 자리에 이미 그려진 선이 하나도 없어야 함
+                return img.crop(tuple(int(v) for v in bx)).convert("L").getextrema()[0] > 128
+            done = False
+            out_ok = g["name"] in set(cfg.get("region_outside", []))
+            for size in (cfg.get("region_font", 30), cfg.get("region_font", 30) - 6, cfg.get("region_font", 30) - 10):
+                f2 = ImageFont.truetype(FONT_R, size)
+                for t in opts:
+                    lines = t.split("\n")
+                    tw = max(d.textlength(l, font=f2) for l in lines)
+                    th = (size + 8) * len(lines)
+                    cand = grid[:2500]
+                    if out_ok:  # 작은 섬: 섬 밖 바다 쪽에도 이름 허용
+                        cand = cand + sorted(((gx, gy) for gx in range(int(min(xs)) - 260, int(max(xs)) + 260, 18)
+                                              for gy in range(int(min(ys)) - 120, int(max(ys)) + 120, 18)),
+                                             key=lambda t_: (t_[0] - x) ** 2 + (t_[1] - y) ** 2)
+                    for cx, cy in cand:
+                        bx = (cx - tw / 2 - 6, cy - th / 2 - 4, cx + tw / 2 + 6, cy + th / 2 + 4)
+                        if bx[0] < map_box[0] or bx[2] > map_box[2]:
+                            continue
+                        inside_ok = all(inside_g(px, py) for px in (bx[0], cx, bx[2]) for py in (bx[1], cy, bx[3]))
+                        if (inside_ok or out_ok) and sp.free(bx) and clean(bx):
+                            d.multiline_text((cx, cy), t, font=f2, fill="black", anchor="mm", align="center", spacing=4)
+                            sp.take(bx)
+                            done = True
+                            break
+                    if done:
+                        break
+                if done:
+                    break
+            if not done:
+                print("  이름 못 넣음:", label)
     cities = load_cities(cfg["iso"], cfg.get("cities", 0)) if cfg.get("cities") else []
     fc = ImageFont.truetype(FONT_B, 32)
     for c in cities:
@@ -231,39 +288,26 @@ def main():
         x, y = pj(c["lon"], c["lat"])
         tw = d.textlength(c["name"], font=fc)
         dot = (x - 11, y - 11, x + 11, y + 11)
+        off = 18
         if not sp.free(dot, 30):
-            continue
-        for lb in ((x + 18, y - 20, x + 18 + tw, y + 20), (x - 18 - tw, y - 20, x - 18, y + 20)):
+            if not c["cap"]:
+                continue
+            off = 46  # 수도가 명소 핀과 겹치면 점 없이 핀 옆에 이름만
+            dot = None
+        for lb in ((x + off, y - 20, x + off + tw, y + 20), (x - off - tw, y - 20, x - off, y + 20),
+                   (x - tw / 2, y + off, x + tw / 2, y + off + 40), (x - tw / 2, y - off - 40, x + tw / 2, y - off)):
             if sp.free(lb):
                 break
         else:
             continue
-        d.ellipse(dot, fill="black")
-        if c["cap"]:
-            d.ellipse((x - 19, y - 19, x + 19, y + 19), outline="black", width=4)
+        if dot:
+            d.ellipse(dot, fill="black")
+            if c["cap"]:
+                d.ellipse((x - 19, y - 19, x + 19, y + 19), outline="black", width=4)
+            sp.take(dot)
         d.rounded_rectangle((lb[0] - 4, lb[1] + 2, lb[2] + 4, lb[3] - 2), 8, fill="white")
-        d.text((lb[0], y), c["name"], font=fc, fill="black", anchor="lm")
-        sp.take(dot)
+        d.text((lb[0], (lb[1] + lb[3]) / 2), c["name"], font=fc, fill="black", anchor="lm")
         sp.take(lb)
-    if cfg.get("regions"):
-        fr = ImageFont.truetype(FONT_R, 30)
-        for g in sorted(regs, key=lambda g: -len(g["rings"][0])):
-            x, y = pj(g["lon"], g["lat"])
-            polys = [[pj(a, b) for a, b in ring] for ring in g["rings"]]
-            inside_g = lambda px, py: any(pip(px, py, q) for q in polys)
-            done = False
-            for t in ((g["name"], g["abbr"]) if cfg.get("region_abbr", True) else (g["name"],)):
-                if not t or done:
-                    continue
-                tw = d.textlength(t, font=fr)
-                for dx, dy in ((0, 0), (0, 45), (0, -45), (50, 0), (-50, 0), (0, 90), (0, -90)):
-                    cx, cy = x + dx, y + dy
-                    b = (cx - tw / 2 - 8, cy - 22, cx + tw / 2 + 8, cy + 22)
-                    if all(inside_g(px, py) for px in (b[0], cx, b[2]) for py in (b[1], b[3])) and sp.free(b):
-                        d.text((cx, cy), t, font=fr, fill="black", anchor="mm")
-                        sp.take(b)
-                        done = True
-                        break
     for p in pins:
         pin(d, pj(p["lon"], p["lat"]), p["n"])
     # 범례 2열

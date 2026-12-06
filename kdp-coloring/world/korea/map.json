@@ -1,0 +1,73 @@
+{
+ "iso": "KOR",
+ "title": "Kapi's Korea Map",
+ "bbox": [
+  124.5,
+  33.0,
+  132.1,
+  38.7
+ ],
+ "regions": true,
+ "region_abbr": false,
+ "region_font": 32,
+ "cities": 10,
+ "region_skip": [
+  "Seoul",
+  "Busan",
+  "Incheon",
+  "Daegu",
+  "Daejeon",
+  "Gwangju",
+  "Ulsan",
+  "Sejong"
+ ],
+ "region_names": {
+  "North Chungcheong": "Chungbuk",
+  "South Chungcheong": "Chungnam",
+  "North Gyeongsang": "Gyeongbuk",
+  "South Gyeongsang": "Gyeongnam",
+  "North Jeolla": "Jeonbuk",
+  "South Jeolla": "Jeonnam"
+ },
+ "extra": [
+  {
+   "name": "Dokdo",
+   "lon": 131.87,
+   "lat": 37.24
+  }
+ ],
+ "flag": {
+  "code": "kr",
+  "colors": "red, blue, black, white",
+  "w": 420
+ },
+ "pins": [
+  {
+   "n": 1,
+   "lon": 126.977,
+   "lat": 37.579,
+   "label": "Seoul: Gyeongbokgung & N Seoul Tower"
+  },
+  {
+   "n": 2,
+   "lon": 129.16,
+   "lat": 35.159,
+   "label": "Busan: Haeundae Beach"
+  },
+  {
+   "n": 3,
+   "lon": 126.53,
+   "lat": 33.36,
+   "label": "Jeju: Haenyeo & Dol Hareubang"
+  },
+  {
+   "n": 4,
+   "lon": 129.22,
+   "lat": 35.835,
+   "label": "Gyeongju: Cheomseongdae"
+  }
+ ],
+ "region_outside": [
+  "Jeju"
+ ]
+}
