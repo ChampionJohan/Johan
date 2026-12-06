@@ -72,8 +72,8 @@ A great gift for birthdays, holidays and road trips. The adventure continues in 
 | Trim size | 8.5 x 8.5 in |
 | Bleed settings | **No Bleed** (속지) |
 | Paperback cover finish | Glossy (아동서 선호) |
-| Manuscript | `interior.pdf` (58쪽, 양면, 지도 1쪽 추가 후 — 재생성 시 출력된 쪽수로 수정) |
-| Cover | Upload a cover you already have → `cover.pdf` (책등은 최종 쪽수 기준으로 재생성) |
+| Manuscript | `interior.pdf` (58쪽, 양면) |
+| Cover | Upload a cover you already have → `cover.pdf` (책등 58쪽 기준, 0.1306") |
 | AI-generated content | **Yes** → Images: AI-generated (Canva), Text: AI-assisted로 사실대로 체크 |
 
 ## 6. Pricing
@@ -84,7 +84,7 @@ A great gift for birthdays, holidays and road trips. The adventure continues in 
 | Primary marketplace | Amazon.com |
 | List price | **USD 9.99** |
 | 로열티율 | 60% (9.99달러 이상. 9.98달러 이하는 50%) |
-| 예상 인쇄비 | 약 2.3~2.9달러 (56쪽 흑백, 큰 판형, KDP 계산기로 확인) |
+| 예상 인쇄비 | 약 2.3~2.9달러 (58쪽 흑백, 큰 판형, KDP 계산기로 확인) |
 | 예상 로열티 | 약 3.1~3.7달러/권 (= 9.99 × 60% − 인쇄비) |
 
 ## 7. 출판 전 체크리스트

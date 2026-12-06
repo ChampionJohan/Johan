@@ -29,6 +29,7 @@ BLURB = [
     "- 50 big, easy-to-color pages",
     "- A storybook you read while you color",
     "- Fun facts about the USA on every page",
+    "- A USA map and flag to color",
     "- Big pictures with simple lines for young artists",
 ]
 
