@@ -153,7 +153,7 @@ def draw_combined(c, img, story, q, a, dotted=False):
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("Answer: " + a, "Helvetica-Bold", 11.5)],
+        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("Kapi Says: " + a, "Helvetica-Bold", 11.5)],
     ]
     taken = []
     for bi, parts in enumerate(boxes):
