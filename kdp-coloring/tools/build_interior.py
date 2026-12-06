@@ -153,7 +153,7 @@ def draw_combined(c, img, story, q, a, dotted=False):
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("My answer: " + "_" * 32, "Helvetica-Bold", 15), ("(Check your answer on the last page!)", "Helvetica-Oblique", 9)],
+        [("Kapi Asks: " + q, "Helvetica-Bold", 14.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 16), ("(Check your answer on the last page!)", "Helvetica-Oblique", 10)],
     ]
     for bi, parts in enumerate(boxes):
         # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
