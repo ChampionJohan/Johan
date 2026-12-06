@@ -108,15 +108,7 @@ def back(book, thumbs, out, color="#BDE0FE"):
     for ln in BLURB:
         d.text((x0, y), ln, font=fb, fill="#1E2A5A")
         y += 84
-    # COLOR · READ · ANSWER 띠 (책 사용법)
     y += 30
-    f1 = font(FONT_B, 104)
-    bw = d.textlength(FEATURES, font=f1) + 100
-    d.rounded_rectangle([x0, y, x0 + bw, y + 150], 75, fill="white", outline="#E63946", width=10)
-    d.text((x0 + bw / 2, y + 75), FEATURES, font=f1, fill="#E63946", anchor="mm")
-    y += 175
-    d.text((x0, y), FEATURES2, font=font(FONT_B, 60), fill="#1E2A5A")
-    y += 110
     for ln in BULLETS:
         d.text((x0, y), ln, font=fb, fill="#1E2A5A")
         y += 84
@@ -125,10 +117,22 @@ def back(book, thumbs, out, color="#BDE0FE"):
     t = min(480, (W - 75 - x0 - 3 * 34) // 4, barcode_top - 50 - (y + 40))
     for i, n in enumerate(thumbs[:4]):
         p = Image.open(os.path.join(book, "pages", f"{n}.png")).convert("RGB").resize((t, t), Image.LANCZOS)
-        px_, py_ = x0 + i * (t + 34), y + 40
+        px_, py_ = x0 + i * (t + 34), y + 40 + max(0, (H - BLEED - 75 - 150 - 170 - (y + 40) - t) // 2)
         d.rounded_rectangle([px_ - 10, py_ - 10, px_ + t + 10, py_ + t + 10], 30, fill="white")
         img.paste(p, (px_, py_))
     assert y + 40 + t + 10 < barcode_top, "미리보기가 바코드 자리와 겹칩니다"
+    # 맨 아래 왼쪽(바코드 자리 옆): 책 사용법 2줄 + COLOR · READ · ANSWER 띠
+    f1 = font(FONT_B, 104)
+    bw = d.textlength(FEATURES, font=f1) + 100
+    by1 = H - BLEED - 75
+    by0 = by1 - 150
+    fu = font(FONT_B, 58)
+    d.text((x0, by0 - 160), "On every page: read the story,", font=fu, fill="#1E2A5A")
+    d.text((x0, by0 - 90), "answer Kapi's question, then color!", font=fu, fill="#1E2A5A")
+    d.rounded_rectangle([x0, by0, x0 + bw, by1], 75, fill="white", outline="#E63946", width=10)
+    d.text((x0 + bw / 2, by0 + 75), FEATURES, font=f1, fill="#E63946", anchor="mm")
+    assert x0 + bw < W - 75 - 600, "띠가 바코드 자리와 겹칩니다"
+    assert y + 40 + t + 10 < by0 - 170, "미리보기와 아래 띠가 겹칩니다"
     img.save(out, dpi=(300, 300))
 
 
