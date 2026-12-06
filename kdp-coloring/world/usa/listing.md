@@ -30,8 +30,9 @@ Together they see the Statue of Liberty, cheer at the biggest football game of t
 <b>Inside this book:</b>
 <ul>
 <li>50 original coloring pages that tell one story from start to finish</li>
-<li>A short, easy story on every page, perfect for early readers</li>
-<li>"Kapi Asks!" question and fun fact about the USA on every page</li>
+<li>Color, read and answer: a short story told by the friends on every page, perfect for early readers</li>
+<li>A "Kapi Asks!" question about the USA on every page, with the hint hidden in the story and a line to write your answer</li>
+<li>An answer key on the last page, so kids can check their answers</li>
 <li>Bold lines and big spaces, great for crayons and colored pencils</li>
 <li>A USA map with states, big cities and a flag to color</li>
 <li>Large 8.5 x 8.5 inch pages and a color test page</li>

@@ -21,18 +21,20 @@ BLURB = [
     "",
     "Kapi the capybara and his twin sister Coco welcome",
     "four snack friends from Korea to America!",
+    "Visit New York and the White House, make a movie",
+    "in Hollywood, camp at the Grand Canyon and more.",
     "",
-    "Read a short story, answer a \"Kapi Asks!\" question,",
-    "then color the picture. Visit New York and the",
-    "White House, make a movie in Hollywood, camp at",
-    "the Grand Canyon and more.",
+    "On every page: READ the friends' story, ANSWER",
+    "Kapi's question, then COLOR the picture!",
     "",
-    "- 50 big, easy-to-color pages",
-    "- A storybook you read while you color",
-    "- Fun facts about the USA on every page",
+    "- 50 big coloring pages with simple, bold lines",
+    "- A short story on every page (the hint is inside!)",
+    "- \"Kapi Asks!\" questions about the USA to answer",
+    "- An answer key on the last page",
     "- A USA map and flag to color",
-    "- Big pictures with simple lines for young artists",
 ]
+FEATURES = "COLOR  ·  READ  ·  ANSWER!"
+FEATURES2 = "50 Coloring Pages  ·  Story & Q&A on Every Page  ·  Ages 4-14"
 
 
 def font(path, size):
@@ -53,8 +55,8 @@ def fit_text(d, text, path, max_w, start):
 def front(art, title, subtitle, out, lettered=False):
     img = ImageOps.fit(Image.open(art).convert("RGB"), (W, H), Image.LANCZOS)
     d = ImageDraw.Draw(img)
-    if lettered:  # 제목이 그림에 이미 그려진 경우: 그림 그대로 (연령·부제는 뒤표지에)
-        return img.save(out, dpi=(300, 300))
+    if lettered:  # 제목이 그림에 이미 그려진 경우: 그림 + 아래쪽 '이 책에 무엇이 있나' 띠
+        return features(img, d, out)
     inner = W - 2 * SAFE
     ft = fit_text(d, title, FONT_B, inner, 260)
     outlined(d, (W // 2, SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
@@ -75,6 +77,18 @@ def band(img, d, out):
     tw = d.textlength(line, font=fb)
     d.rounded_rectangle([W / 2 - tw / 2 - 60, y - 70, W / 2 + tw / 2 + 60, y + 70], 70, fill="white", outline="#1E2A5A", width=8)
     d.text((W // 2, y), line, font=fb, fill="#1E2A5A", anchor="mm")
+    img.save(out, dpi=(300, 300))
+
+
+def features(img, d, out):
+    """앞표지 하단: 드로잉·이야기·질문/답이 들어 있음을 독자가 바로 알도록 2줄 띠."""
+    f1, f2 = font(FONT_B, 112), font(FONT_R, 62)
+    w = max(d.textlength(FEATURES, font=f1), d.textlength(FEATURES2, font=f2)) + 140
+    y1 = H - SAFE - 40
+    y0 = y1 - 270
+    d.rounded_rectangle([W / 2 - w / 2, y0, W / 2 + w / 2, y1], 60, fill="white", outline="#1E2A5A", width=10)
+    outlined(d, (W // 2, y0 + 95), FEATURES, f1, "#E63946", "white", 4)
+    d.text((W // 2, y0 + 205), FEATURES2, font=f2, fill="#1E2A5A", anchor="mm")
     img.save(out, dpi=(300, 300))
 
 
