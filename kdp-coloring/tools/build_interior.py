@@ -282,7 +282,15 @@ def belongs_page(c):
     for k in range(2):
         y = TRIM - MARGIN - 1.25 * inch - k * 0.6 * inch
         c.line(MARGIN + 0.2 * inch, y, TRIM - MARGIN - 0.2 * inch, y)
-    if os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
+    art = os.path.join(CHAR_DIR, "belongs.png")  # 친구 7명이 둥글게 모여 꽃을 건네는 그림 (모든 책 공통)
+    if os.path.exists(art):
+        img = clean_lineart(art)
+        w, h = img.size
+        dh = TRIM - 2 * MARGIN - 2.0 * inch
+        dw = min(ART, dh * w / h)
+        dh = dw * h / w
+        c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + 0.1 * inch, dw, dh)
+    elif os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
         img = _sheet_crop((36, 185, 1232, 660))  # 카피·코코·김미·바나
         w, h = img.size
         dw = ART - 0.2 * inch
@@ -293,6 +301,14 @@ def belongs_page(c):
 def color_test(c):
     centered(c, "Color Test Page", TRIM - MARGIN - 0.35 * inch, 26, "Helvetica-Bold")
     centered(c, "Try your crayons, pencils and markers here first!", TRIM - MARGIN - 0.65 * inch, 12)
+    art = os.path.join(CHAR_DIR, "color_test.png")  # 페피 물건 모음 (라면·우유·컵·치약·수건·장갑·양말·안경 등)
+    if os.path.exists(art):
+        img = clean_lineart(art)
+        w, h = img.size
+        dh = TRIM - 2 * MARGIN - 0.95 * inch
+        dw = dh * w / h
+        c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN, dw, dh)
+        return
     c.setLineWidth(1.5)
     box, gap = 0.75 * inch, 0.2 * inch
     cols = 7
