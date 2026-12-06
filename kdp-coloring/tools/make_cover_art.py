@@ -2,7 +2,7 @@
 """앞/뒤표지 이미지 합성기 → cover/front.png, cover/back.png 생성 후 build_cover.py 로 PDF.
 
 사용: python3 tools/make_cover_art.py world/usa --art cover/art.png \
-        --title "Kapi's World Trip" --subtitle "USA" --thumbs 05 09 25 46
+        --title "Kapi's World Trip" --subtitle "USA" --thumbs 05 14 25 46
 - art: 정사각 컬러 일러스트(위쪽 1/3 하늘 비움). 글자는 AI가 아니라 여기서 넣는다.
 - 크기: 2588 x 2625 px (8.625" x 8.75", 블리드 포함 @300DPI)
 """
@@ -20,11 +20,12 @@ BLURB = [
     "A Storybook Coloring Book",
     "",
     "Kapi the capybara and his twin sister Coco welcome",
-    "five snack friends from Korea to America!",
+    "four snack friends from Korea to America!",
     "",
     "Read a short story, answer a \"Kapi Asks!\" question,",
-    "then color the picture. Visit New York, cheer at a",
-    "football game, camp at the Grand Canyon and more.",
+    "then color the picture. Visit New York and the",
+    "White House, make a movie in Hollywood, camp at",
+    "the Grand Canyon and more.",
     "",
     "- 50 big, easy-to-color pages",
     "- A storybook you read while you color",
@@ -105,7 +106,7 @@ def main():
     ap.add_argument("--title", default="Kapi's World Trip")
     ap.add_argument("--subtitle", default="USA")
     ap.add_argument("--lettered", action="store_true", help="제목이 그림 안에 그려진 표지")
-    ap.add_argument("--thumbs", nargs="*", default=["05", "09", "25", "46"])
+    ap.add_argument("--thumbs", nargs="*", default=["05", "14", "25", "46"])
     a = ap.parse_args()
     cdir = os.path.join(a.book, "cover")
     os.makedirs(cdir, exist_ok=True)
