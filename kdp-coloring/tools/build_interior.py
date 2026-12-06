@@ -133,7 +133,7 @@ def _label_lines(text, font, size, width):
     return wrap(text, font, size, width - 0.3 * inch)
 
 
-def draw_combined(c, img, story, q, a, dotted=False):
+def draw_combined(c, img, story, q, a, dotted=False, no=None):
     """한 페이지 모드: 그림은 전체 크기(7.5"), 이야기·Kapi Asks 는 그림 안 빈 곳에 흰 글상자로 얹음."""
     iw, ih = img.size
     sc = min(ART / iw, ART / ih)
@@ -154,7 +154,7 @@ def draw_combined(c, img, story, q, a, dotted=False):
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [("Kapi Asks: " + q, "Helvetica-Bold", 14.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 16), ("(Check your answer on the last page!)", "Helvetica-Oblique", 10)],
+        [((f"Kapi Asks #{no}: " if no else "Kapi Asks: ") + q, "Helvetica-Bold", 14.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 16), ("(Check your answer on the last page!)", "Helvetica-Oblique", 10)],
     ]
     for bi, parts in enumerate(boxes):
         # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
@@ -427,9 +427,9 @@ def main():
     storybook = all(caps.get(n, ("", "", ""))[2] for n in names)
 
     if a.combined:
-        for n, f in zip(names, files):
+        for i, (n, f) in enumerate(zip(names, files)):
             q, ans, st = caps.get(n, ("", "", ""))
-            draw_combined(c, clean_lineart(f), st, q, ans, a.dotted)
+            draw_combined(c, clean_lineart(f), st, q, ans, a.dotted, no=i + 1)   # 질문 번호 = 정답 쪽 번호
             blank()
             if a.single:
                 blank()  # 한 면 인쇄: 그림 뒷면은 비움 (사인펜 번짐 방지)
