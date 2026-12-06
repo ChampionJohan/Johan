@@ -54,3 +54,9 @@
 | 50 | MAHc7iMW-M0 | 쉬움 | 런던 꿈 → 한국 궁궐·비빔밥 꿈으로 교체 |
 
 총 50장 · 난이도: 보통 17, 도전 9, 쉬움 24
+
+## 공통 그림 (characters/)
+| 파일 | Canva ID | 용도 |
+|---|---|---|
+| belongs.png | MAHc9vuNC5g | This Book Belongs To: 7명이 같은 간격으로 꽃 화환에 꽃을 건넴 |
+| color_test.png | MAHc9nkHlq0 | Color Test: 페피 물건 16개 |

@@ -285,11 +285,11 @@ def belongs_page(c):
         cy += BELONGS_DY * ART
         c.setFillColorRGB(0, 0, 0)
         for k, t in enumerate(("This Book", "Belongs To")):
-            c.setFont("Helvetica-Bold", 21)
-            c.drawCentredString(cx, cy + 0.42 * inch - k * 0.32 * inch, t)
+            c.setFont("Helvetica-Bold", 16)
+            c.drawCentredString(cx, cy + 0.28 * inch - k * 0.25 * inch, t)
         c.setLineWidth(1.3)
-        half = BELONGS_R * ART * 0.62
-        c.line(cx - half, cy - 0.38 * inch, cx + half, cy - 0.38 * inch)
+        half = BELONGS_R * ART * 0.55
+        c.line(cx - half, cy - 0.3 * inch, cx + half, cy - 0.3 * inch)
         return
     centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Helvetica-Bold")
     c.setLineWidth(1.5)
@@ -304,8 +304,8 @@ def belongs_page(c):
         c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + 0.5 * inch, dw, dh)
 
 
-BELONGS_DY = 0.0   # 가운데 빈 원의 중심 위치 보정(그림 크기 대비, +는 위로)
-BELONGS_R = 0.14   # 빈 원 반지름(그림 크기 대비)
+BELONGS_DY = -0.006   # 가운데 빈 원의 중심 위치 보정(그림 크기 대비, +는 위로)
+BELONGS_R = 0.11   # 빈 원 반지름(그림 크기 대비)
 
 
 def color_test(c):
