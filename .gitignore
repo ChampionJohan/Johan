@@ -5,3 +5,4 @@ __pycache__/
 kdp-coloring/**/interior.pdf
 kdp-coloring/**/cover.pdf
 kdp-coloring/**/interior_*.pdf
+kdp-coloring/data/ne/
