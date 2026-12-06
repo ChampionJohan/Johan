@@ -148,12 +148,12 @@ def draw_combined(c, img, story, q, a, dotted=False):
         for t, f, sz in text_parts:
             for ln in _label_lines(t, f, sz, width):
                 lines.append((ln, f, sz))
-        h = sum(sz * 1.25 for _, _, sz in lines) + 0.22 * inch
+        h = sum(sz * 1.25 for _, _, sz in lines) + 0.30 * inch
         return lines, h
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 11.5)],
+        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("My answer: " + "_" * 32, "Helvetica-Bold", 15)],
     ]
     for bi, parts in enumerate(boxes):
         # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
@@ -179,7 +179,7 @@ def draw_combined(c, img, story, q, a, dotted=False):
             c.restoreState()
         else:
             c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=1)
-        ty = oy + yy + h - 0.11 * inch
+        ty = oy + yy + h - 0.15 * inch
         for ln, f, sz in lines:
             ty -= sz
             x0 = ox + xx + width / 2 - stringWidth(ln, f, sz) / 2
