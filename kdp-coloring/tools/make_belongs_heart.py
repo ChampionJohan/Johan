@@ -20,27 +20,45 @@ META = os.path.join(ROOT, "characters", "belongs_heart.json")
 C0 = (628, 640)        # 원래 화환 중심
 ERASE_R = 240          # 이 반지름 안(화환)은 지운다
 # 캐릭터 7명의 대략 몸 중심(원본 1264px 좌표): 카피, 페피, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
+# 손에 든 꽃 중심(원본 좌표): 카피, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
+HELD = [(432, 383, 0), (828, 388, 2), (964, 661, 3), (712, 981, 4), (550, 975, 5), (294, 668, 6)]   # (x, y, 캐릭터 번호)
+HELD_R = 54
 ANCHORS = [(290, 340), (630, 250), (940, 340), (1110, 690), (860, 1010), (380, 1000), (150, 660)]
+# 추가 씨앗(x, y, 캐릭터 번호): 머리·발 등 다른 캐릭터와 닿는 곳
+EXTRA_SEEDS = [(130, 560, 6), (180, 550, 6), (280, 500, 0), (130, 820, 6), (300, 270, 0), (310, 500, 0), (950, 260, 2), (920, 500, 2),
+               (1090, 560, 3), (1110, 820, 3), (870, 1150, 4), (400, 1160, 5), (330, 870, 5), (870, 880, 4)]
 OUT_PX = 2250          # 7.5" @300DPI
 
 
 def flower(r, lw):
-    """꽃잎 6장 + 가운데 원(선 그림). 흰 바탕을 채워 겹치면 위의 꽃이 아래를 가린다."""
-    s = int(2 * r + 4 * lw)
-    ink = np.zeros((s, s), np.uint8)    # 255 = 검은 선
-    fill = np.zeros((s, s), np.uint8)   # 255 = 꽃이 덮는 자리
+    """꽃잎 6장 + 가운데 원(선 그림). 4배 크기로 그려 줄여서 테두리를 매끈하게 한다.
+    돌려주는 값: ink(255=검은 선, 회색 단계 포함), fill(255=꽃이 덮는 자리)."""
+    k = 4
+    R, LW = r * k, lw * k
+    s = int(2 * r + 4 * lw) * k
+    fill = np.zeros((s, s), np.uint8)
     c = s / 2
-    pr = r * 0.42
-    pc = [(c + (r - pr) * math.cos(a), c + (r - pr) * math.sin(a)) for a in [k * math.pi / 3 + math.pi / 6 for k in range(6)]]
-    for x, y in pc:
-        cv2.circle(fill, (int(x), int(y)), int(pr + lw / 2), 255, -1, cv2.LINE_AA)
-    cv2.circle(fill, (int(c), int(c)), int(r - pr), 255, -1, cv2.LINE_AA)
-    # 바깥 테두리 = fill 의 가장자리
-    er = cv2.erode(fill, np.ones((lw, lw), np.uint8))
-    ink = cv2.subtract(fill, er)
-    # 가운데 원
-    cv2.circle(ink, (int(c), int(c)), int(r * 0.30), 255, lw, cv2.LINE_AA)
+    pr = R * 0.45
+    for j in range(6):
+        a = j * math.pi / 3 + math.pi / 6
+        cv2.circle(fill, (int(c + (R - pr) * math.cos(a)), int(c + (R - pr) * math.sin(a))), int(pr), 255, -1, cv2.LINE_AA)
+    cv2.circle(fill, (int(c), int(c)), int(R - pr), 255, -1, cv2.LINE_AA)
+    fill = (fill > 127).astype(np.uint8) * 255
+    ink = cv2.subtract(fill, cv2.erode(fill, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (LW, LW))))
+    cv2.circle(ink, (int(c), int(c)), int(R * 0.27), 255, LW, cv2.LINE_AA)
+    so = s // k
+    ink = cv2.resize(ink, (so, so), interpolation=cv2.INTER_AREA)
+    fill = (cv2.resize(fill, (so, so), interpolation=cv2.INTER_AREA) > 60).astype(np.uint8) * 255
     return ink, fill
+
+
+def paste_flower(img, fx, fy, r, lw):
+    fi, ff = flower(r, lw)
+    s = fi.shape[0]
+    x0, y0 = int(round(fx - s / 2)), int(round(fy - s / 2))
+    reg = img[y0:y0 + s, x0:x0 + s]
+    reg[ff > 0] = 255
+    reg[:] = np.minimum(reg, 255 - fi)
 
 
 def heart_pts(n):
@@ -62,6 +80,12 @@ def main():
     rad0 = np.hypot(xx - C0[0], yy - C0[1])
     up = np.abs(np.arctan2(yy - C0[1], xx - C0[0]) + math.pi / 2) < 0.30   # 페피 발 쪽은 덜 지운다
     g[(rad0 < ERASE_R) | ((rad0 < 272) & ~up)] = 255
+    # 손에 든 꽃: 잘리거나 줄기·찌꺼기가 붙은 원래 꽃을 지운다(새 꽃은 캐릭터를 옮긴 뒤 그린다). 페피는 두 손으로 감싸 그대로.
+    for fx, fy, _ in HELD:
+        dd = np.hypot(xx - fx, yy - fy)
+        ca = math.atan2(C0[1] - fy, C0[0] - fx)
+        da = np.abs((np.arctan2(yy - fy, xx - fx) - ca + np.pi) % (2 * np.pi) - np.pi)
+        g[(dd < HELD_R + 14) | ((da < 0.55) & (dd < HELD_R * 2.3))] = 255   # 꽃 + 가운데 쪽 줄기
     # 캐릭터 나누기(워터셰드): 선을 메운 실루엣에서 캐릭터마다 씨앗을 두고 영역을 키운다.
     # 맞닿은 두 캐릭터도 가장 잘록한 곳에서 갈라진다.
     rad = rad0
@@ -72,7 +96,7 @@ def main():
         if rad[m].max() < 300:
             g[m] = 255
             ink[m] = 0
-    sil = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    sil = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     ff = sil.copy() * 255
     cv2.floodFill(ff, np.zeros((h + 2, w + 2), np.uint8), (0, 0), 128)
     sil = (ff != 128).astype(np.uint8)          # 구멍 메운 실루엣
@@ -81,6 +105,8 @@ def main():
     mk[cv2.erode(1 - sil, np.ones((5, 5), np.uint8)) > 0] = len(ANCHORS) + 1   # 바탕
     for i, (x, y) in enumerate(ANCHORS):
         cv2.circle(mk, (x, y), 35, i + 1, -1)
+    for x, y, i in EXTRA_SEEDS:            # 맞닿은 캐릭터가 서로 먹지 않도록 씨앗 추가
+        cv2.circle(mk, (x, y), 14, i + 1, -1)
     topo = (255 - cv2.normalize(dist, None, 0, 255, cv2.NORM_MINMAX)).astype(np.uint8)
     cv2.watershed(cv2.cvtColor(topo, cv2.COLOR_GRAY2BGR), mk)
     # 바탕·경계로 잡힌 선 화소는 가장 가까운 캐릭터 영역에 붙인다
@@ -90,6 +116,17 @@ def main():
     lut = np.zeros(near.max() + 1, int)
     lut[near[ys, xs]] = mk[ys, xs]
     lab = np.where(good, mk, lut[near]) - 1
+    # 선 한 줄기(연결된 선)는 통째로 다수 쪽 캐릭터에 붙인다(경계에서 선이 갈라지지 않게)
+    nc, cc = cv2.connectedComponents((g < 200).astype(np.uint8), connectivity=8)
+    flat_cc, flat_lab = cc.ravel(), lab.ravel()
+    sel = (flat_cc > 0) & (flat_lab >= 0)
+    votes = np.zeros((nc, len(ANCHORS)), np.int64)
+    np.add.at(votes, (flat_cc[sel], flat_lab[sel]), 1)
+    tot = votes.sum(1)
+    win = votes.argmax(1)
+    solid = (tot > 0) & (votes.max(1) >= 0.8 * np.maximum(tot, 1))
+    fix = solid[cc] & (cc > 0)
+    lab = np.where(fix, win[cc], lab)
     lab[g >= 250] = -1
     N = int(w * spread) + 120
     canvas = np.full((N, N), 255, np.uint8)
@@ -106,23 +143,23 @@ def main():
         d = np.hypot(tx[ok] - oc[0], ty[ok] - oc[1])
         dk = d[g[ys[ok], xs[ok]] < 170]
         inner = min(inner, np.percentile(dk, 0.5))
+    for fx, fy, i in HELD:
+        cx, cy = ANCHORS[i]
+        dx = int(round((cx - C0[0]) * (spread - 1) + oc[0] - C0[0]))
+        dy = int(round((cy - C0[1]) * (spread - 1) + oc[1] - C0[1]))
+        paste_flower(canvas, fx + dx, fy + dy, HELD_R, 5)
     # 꽃 하트: 들고 있는 꽃들 안쪽에 들어가는 크기
     R = inner * 1.0                      # 하트 바깥 반지름 정도(가장 안쪽 선보다 안)
     sc = R / 17.5
     hy = oc[1] + 0.6 * sc                 # 하트 시각 중심 보정
-    pts = heart_pts(20)
-    fl_r = int(R * 0.16)
-    lw = 6
-    for k, (x, y) in enumerate(pts):
+    fl_r = int(R * 0.15)
+    t = np.linspace(0, 2 * math.pi, 4000)
+    per = np.hypot(np.diff(16 * np.sin(t) ** 3), np.diff(13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t))).sum() * sc
+    n = int(per // (2.06 * fl_r))           # 꽃끼리 살짝 닿되 겹치지 않는 개수
+    for k, (x, y) in enumerate(heart_pts(n)):
         if k == 0:      # 하트 위쪽 오목한 곳의 꽃은 빼서 글자 자리를 넓힌다
             continue
-        r = fl_r if k % 2 == 0 else int(fl_r * 0.82)
-        fi, ff = flower(r, lw)
-        s = fi.shape[0]
-        x0, y0 = int(oc[0] + x * sc - s / 2), int(hy + y * sc - s / 2)
-        reg = canvas[y0:y0 + s, x0:x0 + s]
-        reg[ff > 0] = 255
-        reg[:] = np.minimum(reg, 255 - fi)
+        paste_flower(canvas, oc[0] + x * sc, hy + y * sc, fl_r, 5)
     # 빈 테두리를 잘라 그림을 크게(하트가 가운데 오도록 중심 기준 정사각)
     ys, xs = np.nonzero(canvas < 200)
     half = int(max(oc[0] - xs.min(), xs.max() - oc[0], oc[1] - ys.min(), ys.max() - oc[1]) + 12)
