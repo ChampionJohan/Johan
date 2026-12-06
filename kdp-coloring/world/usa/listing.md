@@ -35,7 +35,8 @@ Together they see the Statue of Liberty, cheer at the biggest football game of t
 <li>An answer key on the last page, so kids can check their answers</li>
 <li>Bold lines and big spaces, great for crayons and colored pencils</li>
 <li>A USA map with states, big cities and a flag to color</li>
-<li>Large 8.5 x 8.5 inch pages and a color test page</li>
+<li>Single-sided pages, so markers will not ruin the next picture</li>
+<li>Large 8.5 x 8.5 inch pages and a color test page at the front</li>
 </ul>
 
 <b>Tip:</b> If you use markers, place a sheet of paper behind the page.

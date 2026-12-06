@@ -32,6 +32,7 @@ BULLETS = [
     "- \"Kapi Asks!\" questions about the USA to answer",
     "- An answer key on the last page",
     "- A USA map and flag to color",
+    "- Single-sided pages: no bleed-through",
 ]
 
 
@@ -115,8 +116,18 @@ def back(book, thumbs, out, color="#BDE0FE"):
     # 속지 미리보기 4장: 바코드 자리(오른쪽 아래 2" x 1.2", 안전선 0.25" 안쪽) 위에서 끝나게
     barcode_top = H - BLEED - 75 - 360
     t = min(480, (W - 75 - x0 - 3 * 34) // 4, barcode_top - 50 - (y + 40))
-    for i, n in enumerate(thumbs[:4]):
-        p = Image.open(os.path.join(book, "pages", f"{n}.png")).convert("RGB").resize((t, t), Image.LANCZOS)
+    # 색칠 예시가 있으면(cover/color/NN.png, tools/colorize.py) 흑백 → 컬러 짝으로 보여 준다
+    ex = [n for n in thumbs if os.path.exists(os.path.join(book, "cover", "color", f"{n}.png"))]
+    if len(ex) >= 2:
+        d.text((x0, y + 20), "Black & white pages -> your colors!", font=font(FONT_B, 64), fill="#E63946")
+        y += 100
+        srcs = []
+        for n in ex[:2]:
+            srcs += [os.path.join(book, "pages", f"{n}.png"), os.path.join(book, "cover", "color", f"{n}.png")]
+    else:
+        srcs = [os.path.join(book, "pages", f"{n}.png") for n in thumbs[:4]]
+    for i, src in enumerate(srcs[:4]):
+        p = Image.open(src).convert("RGB").resize((t, t), Image.LANCZOS)
         px_, py_ = x0 + i * (t + 34), y + 40 + max(0, (H - BLEED - 75 - 150 - 170 - (y + 40) - t) // 2)
         d.rounded_rectangle([px_ - 10, py_ - 10, px_ + t + 10, py_ + t + 10], 30, fill="white")
         img.paste(p, (px_, py_))
@@ -143,7 +154,7 @@ def main():
     ap.add_argument("--title", default="Kapi's World Trip")
     ap.add_argument("--subtitle", default="USA")
     ap.add_argument("--lettered", action="store_true", help="제목이 그림 안에 그려진 표지")
-    ap.add_argument("--thumbs", nargs="*", default=["05", "14", "25", "46"])
+    ap.add_argument("--thumbs", nargs="*", default=["14", "27", "05", "46"])
     a = ap.parse_args()
     cdir = os.path.join(a.book, "cover")
     os.makedirs(cdir, exist_ok=True)

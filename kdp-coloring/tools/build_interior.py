@@ -268,15 +268,44 @@ def answer_key(c, items, blank):
     blank()
 
 
-def color_test(c):
-    centered(c, "Color Test Page", TRIM - MARGIN - 30, 22, "Helvetica-Bold")
+def _sheet_crop(box):
+    """캐릭터 소개 그림(characters/intro.png)에서 이름 글자 없이 캐릭터 줄만 잘라 쓴다 (1264px 기준 좌표)."""
+    from PIL import Image
+    im = Image.open(os.path.join(CHAR_DIR, "intro.png")).convert("L")
+    s = im.size[0] / 1264
+    return im.crop(tuple(int(v * s) for v in box)).point(lambda v: 255 if v > 200 else v)  # 회색 바탕 제거
+
+
+def belongs_page(c):
+    centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Helvetica-Bold")
     c.setLineWidth(1.5)
-    box, gap = 0.9 * inch, 0.25 * inch
-    for r in range(5):
-        for col in range(6):
-            x = MARGIN + 0.3 * inch + col * (box + gap)
-            y = MARGIN + 0.3 * inch + r * (box + gap)
-            c.roundRect(x, y, box, box, 8)
+    for k in range(2):
+        y = TRIM - MARGIN - 1.25 * inch - k * 0.6 * inch
+        c.line(MARGIN + 0.2 * inch, y, TRIM - MARGIN - 0.2 * inch, y)
+    if os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
+        img = _sheet_crop((36, 185, 1232, 660))  # 카피·코코·김미·바나
+        w, h = img.size
+        dw = ART - 0.2 * inch
+        dh = dw * h / w
+        c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + 0.5 * inch, dw, dh)
+
+
+def color_test(c):
+    centered(c, "Color Test Page", TRIM - MARGIN - 0.35 * inch, 26, "Helvetica-Bold")
+    centered(c, "Try your crayons, pencils and markers here first!", TRIM - MARGIN - 0.65 * inch, 12)
+    c.setLineWidth(1.5)
+    box, gap = 0.75 * inch, 0.2 * inch
+    cols = 7
+    x0 = (TRIM - cols * box - (cols - 1) * gap) / 2
+    for r in range(3):
+        for col in range(cols):
+            c.roundRect(x0 + col * (box + gap), TRIM - MARGIN - 1.75 * inch - r * (box + gap), box, box, 8)
+    if os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
+        img = _sheet_crop((110, 760, 1130, 1160))  # 페피·라미·패니
+        w, h = img.size
+        dh = 3.1 * inch
+        dw = dh * w / h
+        c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + 0.1 * inch, dw, dh)
 
 
 def main():
@@ -290,6 +319,7 @@ def main():
     ap.add_argument("--next", default="Korea", help="마지막 쪽 'See you in ...!' 다음 나라")
     ap.add_argument("--solid", dest="dotted", action="store_false", help="글상자를 흰색으로 채움 (기본: 밑 그림을 점선으로 남김)")
     ap.add_argument("--combined", action="store_true", help="이야기+그림 한 페이지, 양면 인쇄(종이 절약)")
+    ap.add_argument("--single", action="store_true", help="그림 뒷면을 비움(한 면 인쇄). 색 테스트는 소유자 쪽 다음")
     a = ap.parse_args()
 
     files = sorted(f for e in EXTS for f in glob.glob(os.path.join(a.book, "pages", e))
@@ -321,17 +351,23 @@ def main():
     ]):
         c.drawString(MARGIN, MARGIN + 60 - i * 13, line)
     blank()
-    # 3. 소유자 페이지
-    centered(c, "This Book Belongs To", TRIM * 0.6, 26, "Helvetica-Bold")
-    c.setLineWidth(1.5)
-    c.line(TRIM * 0.2, TRIM * 0.45, TRIM * 0.8, TRIM * 0.45)
+    # 3. 소유자 페이지 (친구들 그림)
+    belongs_page(c)
     blank()
+    if a.single:
+        blank()
+        color_test(c)  # 색 테스트를 앞쪽에: 책을 받자마자 색을 시험해 볼 수 있게
+        blank(); blank()
     if intro_page(c):  # 모든 책 공통: 캐릭터 소개
         blank()
+        if a.single:
+            blank()
     map_png = os.path.join(a.book, "pages", "map.png")
     if os.path.exists(map_png):  # 나라 지도 + 국기 (tools/make_map.py)
         c.drawImage(ImageReader(clean_lineart(map_png)), MARGIN, MARGIN, ART, ART)
         blank()
+        if a.single:
+            blank()
     caps = load_captions(a.book)
     names = [os.path.splitext(os.path.basename(f))[0] for f in files]
     storybook = all(caps.get(n, ("", "", ""))[2] for n in names)
@@ -341,17 +377,20 @@ def main():
             q, ans, st = caps.get(n, ("", "", ""))
             draw_combined(c, clean_lineart(f), st, q, ans, a.dotted)
             blank()
+            if a.single:
+                blank()  # 한 면 인쇄: 그림 뒷면은 비움 (사인펜 번짐 방지)
         centered(c, "The End", TRIM * 0.55, 30, "Helvetica-Bold")
         centered(c, f"See you in {a.next}!", TRIM * 0.45, 18)
         blank()
-        color_test(c)
-        blank()
+        if not a.single:
+            color_test(c)
+            blank()
         answer_key(c, [(i + 1, caps.get(n, ("", "", ""))[1]) for i, n in enumerate(names)], blank)  # 맨 마지막 장
         if pages % 2:
             blank()
         c.save()
         print(f"완료: {out}")
-        print(f"그림 {len(files)}장 / 총 {pages}페이지 (KDP 페이지 수 입력값, 양면)")
+        print(f"그림 {len(files)}장 / 총 {pages}페이지 (KDP 페이지 수 입력값, {'한 면 그림' if a.single else '양면 그림'})")
         return
 
     def story_or_blank(n):
