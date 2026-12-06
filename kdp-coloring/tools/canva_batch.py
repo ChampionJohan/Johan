@@ -7,11 +7,11 @@ STYLE = ("Black and white coloring book page for kids ages 4-14, square 1:1, kee
          "no shading, no gray, no color fill, pure white background, rounded rectangle border frame, absolutely no letters, words, numbers or logos.")
 TAG = {
  "카피": ("Kapi (capybara boy, long wide snout, baseball cap, denim jacket with star tee, backpack, camera)", "MAHc2WD5zhU"),
- "코코": ("Coco (Kapi's twin sister capybara girl, backwards cap, side ponytail, overall dress, heart bag)", "MAHc2lmq0UA"),
+ "코코": ("Coco (Kapi's twin sister, the SAME capybara face as Kapi with a big rounded-rectangle muzzle and Y-shaped nose, backwards cap, side ponytail, overall dress, heart bag)", "MAHc2lmq0UA"),
  "김미": ("Kimmy (rounded triangle rice ball girl, ribbon bow, pleated seaweed skirt)", "MAHc2ajxhTU"),
- "바나": ("Bana (egg-shaped face, small hanok tiled roof hat with bendy straw, hanbok skirt, flower rubber shoes)", "MAHc2v1JgcA"),
+ "바나": ("Bana (egg-shaped face with happy closed curved eyes and a gentle smile, small hanok tiled roof hat with bendy straw, hanbok skirt, flower rubber shoes)", "MAHc2v1JgcA"),
  "페피": ("Peppy (small round chick boy with a curly steam puff on his head, high-top sneakers)", "MAHc2s1RBpA"),
- "라미": ("Rami (boy made of wavy ramen noodle dreadlocks, pot-lid beret, egg clip, chopsticks)", "MAHc2i6Z8po"),
+ "라미": ("Rami (human-like boy with NO animal nose, wavy ramen noodle dreadlocks, pot-lid beret, egg clip, chopsticks)", "MAHc2i6Z8po"),
  "패니": ("Panny (pancake-stack cheerleader girl, whipped cream hair with strawberry, star pom-poms)", "MAHc2mVgm_s"),
 }
 ALL = ["카피", "코코", "김미", "바나", "페피", "라미"]

@@ -153,7 +153,7 @@ def draw_combined(c, img, story, q, a, dotted=False):
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("My answer: " + "_" * 32, "Helvetica-Bold", 15)],
+        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("My answer: " + "_" * 32, "Helvetica-Bold", 15), ("(Check your answer on the last page!)", "Helvetica-Oblique", 9)],
     ]
     for bi, parts in enumerate(boxes):
         # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
@@ -344,9 +344,9 @@ def main():
         centered(c, "The End", TRIM * 0.55, 30, "Helvetica-Bold")
         centered(c, f"See you in {a.next}!", TRIM * 0.45, 18)
         blank()
-        answer_key(c, [(i + 1, caps.get(n, ("", "", ""))[1]) for i, n in enumerate(names)], blank)
         color_test(c)
         blank()
+        answer_key(c, [(i + 1, caps.get(n, ("", "", ""))[1]) for i, n in enumerate(names)], blank)  # 맨 마지막 장
         if pages % 2:
             blank()
         c.save()
