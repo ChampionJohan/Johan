@@ -277,25 +277,35 @@ def _sheet_crop(box):
 
 
 def belongs_page(c):
+    art = os.path.join(CHAR_DIR, "belongs.png")  # 친구 7명이 가운데 꽃 화환으로 꽃을 건네는 그림 (가운데 빈 원)
+    if os.path.exists(art):
+        img = clean_lineart(art)
+        c.drawImage(ImageReader(img), MARGIN, MARGIN, ART, ART)
+        cx = cy = TRIM / 2
+        cy += BELONGS_DY * ART
+        c.setFillColorRGB(0, 0, 0)
+        for k, t in enumerate(("This Book", "Belongs To")):
+            c.setFont("Helvetica-Bold", 21)
+            c.drawCentredString(cx, cy + 0.42 * inch - k * 0.32 * inch, t)
+        c.setLineWidth(1.3)
+        half = BELONGS_R * ART * 0.62
+        c.line(cx - half, cy - 0.38 * inch, cx + half, cy - 0.38 * inch)
+        return
     centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Helvetica-Bold")
     c.setLineWidth(1.5)
     for k in range(2):
         y = TRIM - MARGIN - 1.25 * inch - k * 0.6 * inch
         c.line(MARGIN + 0.2 * inch, y, TRIM - MARGIN - 0.2 * inch, y)
-    art = os.path.join(CHAR_DIR, "belongs.png")  # 친구 7명이 둥글게 모여 꽃을 건네는 그림 (모든 책 공통)
-    if os.path.exists(art):
-        img = clean_lineart(art)
-        w, h = img.size
-        dh = TRIM - 2 * MARGIN - 2.0 * inch
-        dw = min(ART, dh * w / h)
-        dh = dw * h / w
-        c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + 0.1 * inch, dw, dh)
-    elif os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
+    if os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
         img = _sheet_crop((36, 185, 1232, 660))  # 카피·코코·김미·바나
         w, h = img.size
         dw = ART - 0.2 * inch
         dh = dw * h / w
         c.drawImage(ImageReader(img), (TRIM - dw) / 2, MARGIN + 0.5 * inch, dw, dh)
+
+
+BELONGS_DY = 0.0   # 가운데 빈 원의 중심 위치 보정(그림 크기 대비, +는 위로)
+BELONGS_R = 0.14   # 빈 원 반지름(그림 크기 대비)
 
 
 def color_test(c):
