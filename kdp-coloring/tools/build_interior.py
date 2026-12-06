@@ -155,24 +155,12 @@ def draw_combined(c, img, story, q, a, dotted=False):
         [(story, "Helvetica-Bold", 14)],
         [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("Kapi Says: " + a, "Helvetica-Bold", 11.5)],
     ]
-    taken = []
     for bi, parts in enumerate(boxes):
-        best = None
-        for frac in (0.92, 0.66, 0.5):
-            width = dw * frac
-            lines, h = layout(parts, width)
-            for yy in (dh - inset - h, inset):            # 위 / 아래
-                for xx in (inset, (dw - width) / 2, dw - inset - width):  # 왼 / 가운데 / 오른
-                    if any(not (xx + width < tx or tx + tw < xx or yy + h < ty or ty + th < yy)
-                           for tx, ty, tw, th in taken):
-                        continue
-                    score = _ink(gray.resize((round(300 * dw / ART), round(300 * dh / ART))), xx, yy, width, h) + h / dh * 0.05
-                    if bi == 0 and yy < dh / 2:  # 이야기는 되도록 위쪽(읽는 순서)
-                        score += 0.06
-                    if best is None or score < best[0]:
-                        best = (score, xx, yy, width, h, lines)
-        _, xx, yy, width, h, lines = best
-        taken.append((xx, yy, width, h))
+        # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
+        width = dw * 0.86
+        lines, h = layout(parts, width)
+        xx = (dw - width) / 2
+        yy = dh - inset - h if bi == 0 else inset
         c.setFillColorRGB(1, 1, 1)
         c.setStrokeColorRGB(0, 0, 0)
         c.setLineWidth(1.2)
