@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """소유자 쪽 그림: 원래 캐릭터(characters/intro.png 'Meet the Friends')를 그대로 잘라
-가운데 꽃 하트 둘레에 같은 간격으로 세우고, 머리 위에 하트를 하나씩 그린다.
+가운데 큰 하트 테두리 둘레에 같은 간격으로 세우고, 머리 위에 하트를 하나씩 그린다.
 → characters/belongs_heart.png + belongs_heart.json (build_interior.py 가 하트 안에 글자·이름 줄을 쓴다)
 사용: python3 tools/make_belongs_ring.py
 """
@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_belongs_heart import heart_pts, paste_flower, paste_heart  # noqa: E402
+from make_belongs_heart import paste_heart  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "characters", "intro.png")
@@ -77,26 +77,44 @@ def main():
     # 머리 위 하트
     for cx, ty in tops:
         paste_heart(canvas, cx, ty - 62, 96, 6)
-    # 가운데 꽃 하트
-    R = inner * 0.97
-    sc = R / 17.5
-    hy = oc + 55 + 0.6 * sc
-    fl_r = int(R * 0.12)
-    t = np.linspace(0, 2 * math.pi, 4000)
-    per = np.hypot(np.diff(16 * np.sin(t) ** 3), np.diff(13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t))).sum() * sc
-    n = int(per // (2.06 * fl_r))
-    placed = []
-    for k, (x, y) in enumerate(heart_pts(n)):
-        px, py = oc + x * sc, hy + y * sc
-        if k == 0 or any(math.hypot(px - qx, py - qy) < 1.75 * fl_r for qx, qy in placed):
-            continue                  # 위쪽 오목한 곳·아래 끝에서 꽃이 겹치지 않게
-        placed.append((px, py))
-        paste_flower(canvas, px, py, fl_r, 6)
+    # 가운데 하트 테두리: 위쪽 오목한 곳이 얕은 둥근 하트((x²+y²-1)³ = x²y³).
+    # 두 줄 선 사이 띠(색칠 칸)에 작은 하트를 같은 간격으로 — 끊기는 곳 없이 이어진다
+    R = inner * 0.97                            # 하트 폭의 절반 정도
+    band = int(R * 0.13)
+    q = 2
+    yy, xx = np.mgrid[0:S * q, 0:S * q] / q
+    u = R / 1.14                                # 곡선 1단위 = u 픽셀 (곡선 폭 ±1.14, 높이 -1~1.24)
+    cy0 = oc + 55 + 0.12 * u                    # 곡선 원점(위아래 가운데 보정)
+    X = (xx - oc) / u
+    Y = -(yy - cy0) / u
+    outer = (((X ** 2 + Y ** 2 - 1) ** 3 - X ** 2 * Y ** 3) <= 0).astype(np.uint8)
+    inner_m = cv2.erode(outer, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * band * q + 1,) * 2))
+    lw = 8 * q
+    ink = cv2.subtract(outer, cv2.erode(outer, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (lw, lw))))
+    ink |= cv2.subtract(inner_m, cv2.erode(inner_m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (lw, lw))))
+    ink = cv2.resize(ink * 255, (S, S), interpolation=cv2.INTER_AREA)
+    canvas[:] = np.minimum(canvas, 255 - ink)
+    # 띠 가운데 선을 따라 작은 하트
+    mid = cv2.erode(outer, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (band * q + 1,) * 2))
+    cs, _ = cv2.findContours(mid, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cpts = max(cs, key=len)[:, 0, :] / q
+    seg = np.r_[0, np.cumsum(np.hypot(*np.diff(cpts, axis=0).T))]
+    nh = int(seg[-1] // (band * 1.45))
+    for j in range(nh):
+        i = int(np.searchsorted(seg, j * seg[-1] / nh))
+        paste_heart(canvas, cpts[i][0], cpts[i][1] + 3, int(band * 0.78), 5)
+    # 글자·이름 줄 자리: 안쪽 영역의 줄마다 왼쪽·오른쪽 끝(그림 크기 대비)
+    im_small = cv2.resize(inner_m * 255, (S, S), interpolation=cv2.INTER_AREA) > 127
+    rows = []
+    for y in range(0, S, 4):
+        xs_ = np.nonzero(im_small[y])[0]
+        if len(xs_):
+            rows.append([y / S, xs_.min() / S, xs_.max() / S])
     ys, xs = np.nonzero(canvas < 200)
     print("그림 범위:", xs.min(), ys.min(), xs.max(), ys.max())
     assert xs.min() > 0 and ys.min() > 0 and xs.max() < S - 1 and ys.max() < S - 1, "그림이 가장자리에서 잘립니다"
     cv2.imwrite(OUT, canvas)
-    json.dump({"cx": 0.5, "cy": hy / S, "sc": sc / S, "flower_r": fl_r / S}, open(META, "w"), indent=1)
+    json.dump({"inner_rows": rows}, open(META, "w"))
     print("저장:", OUT)
 
 

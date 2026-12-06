@@ -297,28 +297,27 @@ def belongs_page(c):
         side = ART
         x0, y0 = MARGIN, MARGIN
         c.drawImage(ImageReader(clean_lineart(heart)), x0, y0, side, side)
-        cx = x0 + meta["cx"] * side
-        hy = y0 + side - meta["cy"] * side          # 하트 중심(PDF 좌표)
-        u = meta["sc"] * side                         # 하트 1단위 길이
-        pad = meta["flower_r"] * side + 0.06 * inch   # 꽃 안쪽 여백
+        rows = meta["inner_rows"]                   # 하트 안쪽 영역: [위에서부터 y, 왼쪽 x, 오른쪽 x] (그림 크기 대비)
+        top, bot = rows[0][0], rows[-1][0]
+        pad = 0.10 * inch
 
-        def at(yu):
-            return hy - yu * u
-
-        def inner_w(yu):
-            return 2 * (_heart_halfw(yu) * u - pad)
+        def span(f):                                 # 안쪽 높이의 f 지점: (PDF y, 왼쪽 x, 오른쪽 x)
+            yf = top + f * (bot - top)
+            r = min(rows, key=lambda r: abs(r[0] - yf))
+            return y0 + side - yf * side, x0 + r[1] * side + pad, x0 + r[2] * side - pad
 
         c.setFillColorRGB(0, 0, 0)
         t = "This Book Belongs To"
-        fs = 17
-        while c.stringWidth(t, "Helvetica-Bold", fs) > inner_w(-4.0) - 0.1 * inch and fs > 10:
+        y, l, r = span(0.25)
+        fs = 20
+        while c.stringWidth(t, "Helvetica-Bold", fs) > (r - l) and fs > 10:
             fs -= 0.5
         c.setFont("Helvetica-Bold", fs)
-        c.drawCentredString(cx, at(-4.0) - fs * 0.35, t)
+        c.drawCentredString((l + r) / 2, y - fs * 0.35, t)
         c.setLineWidth(1.4)
-        for yu in (1.0, 5.6):                         # 이름 2줄(긴 이름도 두 줄로)
-            hw = inner_w(yu) / 2
-            c.line(cx - hw, at(yu), cx + hw, at(yu))
+        for f in (0.47, 0.66):                       # 이름 2줄(긴 이름도 두 줄로)
+            y, l, r = span(f)
+            c.line(l + 0.05 * inch, y, r - 0.05 * inch, y)
         return
     centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Helvetica-Bold")
     c.setLineWidth(1.5)
