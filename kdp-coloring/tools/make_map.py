@@ -6,7 +6,12 @@
     {"iso": "USA", "title": "Kapi's USA Map",
      "bbox": [-125, 24, -66, 50],            # 본토 범위 (경도/위도)
      "insets": [{"name": "Alaska", "bbox": [-170, 51, -129, 72]}, ...],
-     "pins": [{"n": 1, "lon": -74.04, "lat": 40.69, "label": "New York: Statue of Liberty"}, ...]}
+     "pins": [{"n": 1, "lon": -74.04, "lat": 40.69, "label": "New York: Statue of Liberty"}, ...],
+     "regions": true,     # 주·도 경계(Texas 등)와 이름 — 칸에 들어가면 이름, 좁으면 약자, 더 좁으면 생략
+     "cities": 12,        # 인구 상위 도시 점·이름 (Chicago 등), 핀과 겹치면 생략
+     "region_abbr": true, # 좁은 주는 약자(TX) — 약자가 낯선 나라는 false
+     "extra": [{"name": "Dokdo", "lon": 131.87, "lat": 37.24}],
+     "flag": {"code": "us", "colors": "red, white, blue"}}  # 빈 모서리에 자동 배치
 - 출력: <book>/pages/map.png (2250x2250, 흑백 선화) — 이웃 나라 국경은 그리지 않음
 """
 import json
@@ -44,6 +49,53 @@ def load_shapes(iso):
             parts = list(s.parts) + [len(s.points)]
             return [s.points[parts[i]:parts[i + 1]] for i in range(len(parts) - 1)]
     sys.exit(f"나라 코드 없음: {iso}")
+
+
+def _rings(shape):
+    parts = list(shape.parts) + [len(shape.points)]
+    return [shape.points[parts[i]:parts[i + 1]] for i in range(len(parts) - 1)]
+
+
+def load_regions(iso):
+    r = shapefile.Reader(os.path.join(DATA, "ne_10m_admin_1_states_provinces"))
+    out = []
+    for sr in r.iterShapeRecords():
+        rec = sr.record
+        if rec["adm0_a3"] == iso:
+            out.append({"name": rec["name"], "abbr": rec["postal"] or "", "lon": rec["longitude"],
+                        "lat": rec["latitude"], "rings": _rings(sr.shape)})
+    return out
+
+
+def load_cities(iso, n):
+    r = shapefile.Reader(os.path.join(DATA, "ne_10m_populated_places_simple"))
+    cs = [rec for rec in r.iterRecords() if rec["adm0_a3"] == iso]
+    cs.sort(key=lambda c: -c["pop_max"])
+    return [{"name": c["name"], "lon": c["longitude"], "lat": c["latitude"], "cap": c["adm0cap"] == 1} for c in cs[:n]]
+
+
+def pip(x, y, poly):
+    c = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi + 1e-9) + xi:
+            c = not c
+        j = i
+    return c
+
+
+class Spots:
+    """라벨끼리 겹치지 않게 차지한 사각형 기록."""
+    def __init__(self):
+        self.r = []
+
+    def free(self, b, pad=6):
+        return all(b[2] + pad < o[0] or b[0] - pad > o[2] or b[3] + pad < o[1] or b[1] - pad > o[3] for o in self.r)
+
+    def take(self, b):
+        self.r.append(b)
 
 
 def projector(bbox, box):
@@ -120,13 +172,98 @@ def main():
         d.text(((ibox[0] + ibox[2]) / 2, ibox[3] - 25), ins["name"], font=ImageFont.truetype(FONT_R, 36), fill="black", anchor="mm")
         ix += bw + 30
     fl = cfg.get("flag")  # {"code": "us", "colors": "red, white, blue"}
+    flag_box = None
     if fl:
         fw = fl.get("w", 480)
         fimg = flag_line(fl["code"], fw)
-        fx, fy = ix + 40, map_box[3] - fimg.height - 50  # 삽입 지도 오른쪽
+        fh = fimg.height + 60
+        cands = []
+        if cfg.get("insets"):
+            cands.append((ix + 40, map_box[3] - fh))
+        for cx in (map_box[0], map_box[2] - fw):
+            for cy in (map_box[3] - fh, map_box[1]):
+                cands.append((cx, cy))
+        gray = img.convert("L")
+        def ink(c):  # 그 자리에 이미 그려진 선의 양 → 가장 빈 곳 선택
+            reg = gray.crop((int(c[0]) - 20, int(c[1]) - 20, int(c[0] + fw) + 20, int(c[1] + fh) + 20))
+            return sum(reg.histogram()[:128])
+        fx, fy = min(cands, key=ink)
+        fx, fy = int(fx), int(fy)
         img.paste(fimg, (fx, fy))
-        d.text((fx + fw / 2, fy + fimg.height + 32), "Color the flag: " + fl["colors"],
-               font=ImageFont.truetype(FONT_R, 38), fill="black", anchor="mm")
+        cap, fcap = "Color the flag: " + fl["colors"], ImageFont.truetype(FONT_R, 38)
+        half = d.textlength(cap, font=fcap) / 2
+        cx = min(max(fx + fw / 2, 50 + half), S - 50 - half)  # 글자가 종이 밖으로 나가지 않게
+        d.text((cx, fy + fimg.height + 32), cap, font=fcap, fill="black", anchor="mm")
+        flag_box = (fx - 10, fy - 10, fx + fw + 10, fy + fh)
+    sp = Spots()
+    if flag_box:
+        sp.take(flag_box)
+    for e in cfg.get("extra", []):  # 지도 데이터에서 너무 작아 빠지는 섬 등 (예: Dokdo)
+        x, y = pj(e["lon"], e["lat"])
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill="white", outline="black", width=5)
+        fe = ImageFont.truetype(FONT_B, 32)
+        tw = d.textlength(e["name"], font=fe)
+        d.text((x, y + 36), e["name"], font=fe, fill="black", anchor="mm")
+        sp.take((x - tw / 2, y - 12, x + tw / 2, y + 56))
+    for p in pins:
+        x, y = pj(p["lon"], p["lat"])
+        sp.take((x - 40, y - 40, x + 40, y + 40))
+    lo0, la0, lo1, la1 = cfg["bbox"]
+    inside = lambda lo, la: lo0 <= lo <= lo1 and la0 <= la <= la1
+    if cfg.get("regions"):
+        regs = [g for g in load_regions(cfg["iso"]) if inside(g["lon"], g["lat"])]
+        for g in regs:  # 얇은 주 경계선
+            for ring in g["rings"]:
+                pts = [pj(x, y) for x, y in ring]
+                if len(pts) > 2:
+                    d.line(pts + [pts[0]], fill="black", width=3)
+        for ring in rings:  # 해안선·국경은 다시 굵게
+            if any(inside(x, y) for x, y in ring):
+                pts = [pj(x, y) for x, y in ring]
+                xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+                if len(pts) > 2 and (max(xs) - min(xs) >= 12 or max(ys) - min(ys) >= 12):
+                    d.line(pts + [pts[0]], fill="black", width=9, joint="curve")
+    cities = load_cities(cfg["iso"], cfg.get("cities", 0)) if cfg.get("cities") else []
+    fc = ImageFont.truetype(FONT_B, 32)
+    for c in cities:
+        if not inside(c["lon"], c["lat"]):
+            continue
+        x, y = pj(c["lon"], c["lat"])
+        tw = d.textlength(c["name"], font=fc)
+        dot = (x - 11, y - 11, x + 11, y + 11)
+        if not sp.free(dot, 30):
+            continue
+        for lb in ((x + 18, y - 20, x + 18 + tw, y + 20), (x - 18 - tw, y - 20, x - 18, y + 20)):
+            if sp.free(lb):
+                break
+        else:
+            continue
+        d.ellipse(dot, fill="black")
+        if c["cap"]:
+            d.ellipse((x - 19, y - 19, x + 19, y + 19), outline="black", width=4)
+        d.rounded_rectangle((lb[0] - 4, lb[1] + 2, lb[2] + 4, lb[3] - 2), 8, fill="white")
+        d.text((lb[0], y), c["name"], font=fc, fill="black", anchor="lm")
+        sp.take(dot)
+        sp.take(lb)
+    if cfg.get("regions"):
+        fr = ImageFont.truetype(FONT_R, 30)
+        for g in sorted(regs, key=lambda g: -len(g["rings"][0])):
+            x, y = pj(g["lon"], g["lat"])
+            polys = [[pj(a, b) for a, b in ring] for ring in g["rings"]]
+            inside_g = lambda px, py: any(pip(px, py, q) for q in polys)
+            done = False
+            for t in ((g["name"], g["abbr"]) if cfg.get("region_abbr", True) else (g["name"],)):
+                if not t or done:
+                    continue
+                tw = d.textlength(t, font=fr)
+                for dx, dy in ((0, 0), (0, 45), (0, -45), (50, 0), (-50, 0), (0, 90), (0, -90)):
+                    cx, cy = x + dx, y + dy
+                    b = (cx - tw / 2 - 8, cy - 22, cx + tw / 2 + 8, cy + 22)
+                    if all(inside_g(px, py) for px in (b[0], cx, b[2]) for py in (b[1], b[3])) and sp.free(b):
+                        d.text((cx, cy), t, font=fr, fill="black", anchor="mm")
+                        sp.take(b)
+                        done = True
+                        break
     for p in pins:
         pin(d, pj(p["lon"], p["lat"]), p["n"])
     # 범례 2열

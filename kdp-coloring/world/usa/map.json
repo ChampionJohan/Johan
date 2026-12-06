@@ -94,5 +94,7 @@
  "flag": {
   "code": "us",
   "colors": "red, white, blue"
- }
+ },
+ "regions": true,
+ "cities": 14
 }
