@@ -153,7 +153,7 @@ def draw_combined(c, img, story, q, a, dotted=False):
 
     boxes = [
         [(story, "Helvetica-Bold", 14)],
-        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("Kapi Says: " + a, "Helvetica-Bold", 11.5)],
+        [("Kapi Asks: " + q, "Helvetica-Bold", 11.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 11.5)],
     ]
     for bi, parts in enumerate(boxes):
         # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
@@ -240,6 +240,34 @@ def intro_page(c):
     return True
 
 
+def answer_key(c, items, blank):
+    """책 뒤 정답 쪽: 아이가 'My answer' 칸에 쓴 답을 맞춰 보는 곳 (2단)."""
+    top = TRIM - MARGIN - 0.75 * inch
+    col_w = (TRIM - 2 * MARGIN - 0.3 * inch) / 2
+    size, lh = 9.5, 12.5
+
+    def header():
+        centered(c, "Kapi's Answers", TRIM - MARGIN - 0.2 * inch, 22, "Helvetica-Bold")
+        centered(c, "Did you get them right? Check your answers here!", TRIM - MARGIN - 0.48 * inch, 11)
+
+    header()
+    col, y = 0, top
+    for no, ans in items:
+        lines = wrap(f"{no}. {ans}", "Helvetica", size, col_w)
+        if y - lh * len(lines) < MARGIN:
+            if col == 0:
+                col, y = 1, top
+            else:
+                blank(); header(); col, y = 0, top
+        x = MARGIN + col * (col_w + 0.3 * inch)
+        for k, ln in enumerate(lines):
+            c.setFont("Helvetica", size)
+            c.drawString(x + (0 if k == 0 else 10), y, ln)
+            y -= lh
+        y -= 3
+    blank()
+
+
 def color_test(c):
     centered(c, "Color Test Page", TRIM - MARGIN - 30, 22, "Helvetica-Bold")
     c.setLineWidth(1.5)
@@ -316,6 +344,7 @@ def main():
         centered(c, "The End", TRIM * 0.55, 30, "Helvetica-Bold")
         centered(c, f"See you in {a.next}!", TRIM * 0.45, 18)
         blank()
+        answer_key(c, [(i + 1, caps.get(n, ("", "", ""))[1]) for i, n in enumerate(names)], blank)
         color_test(c)
         blank()
         if pages % 2:
