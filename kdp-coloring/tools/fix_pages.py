@@ -151,6 +151,42 @@ def fix25(img):
     marshmallow(img, (490, 972), 60)
 
 
+def paste_char(img, box, x0, y0, h, flip=False, right=None):
+    """characters/intro.png 의 캐릭터를 잘라(이름 글자 제외) (x0, y0)에 높이 h 로 붙인다.
+    캐릭터 윤곽 안은 흰색으로 덮어 뒤 그림 선이 비치지 않게 한다(앞에 선 친구)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from make_belongs_ring import cut
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    g = cv2.imread(os.path.join(root, "characters", "intro.png"), cv2.IMREAD_GRAYSCALE)
+    c = cut(g, box)
+    if flip:
+        c = c[:, ::-1]
+    sc = h / c.shape[0]
+    c = cv2.resize(c, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
+    c = cv2.erode(c, np.ones((2, 2), np.uint8))            # 줄인 만큼 얇아진 선을 그림 선 굵기에 맞춤
+    ink = (c < 160).astype(np.uint8)
+    sil = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    cs, _ = cv2.findContours(sil, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    fill = np.zeros_like(sil)
+    cv2.drawContours(fill, cs, -1, 1, -1)
+    H, W = c.shape
+    if right is not None:
+        x0 = right - W
+    reg = img[y0:y0 + H, x0:x0 + W]
+    f = fill[:reg.shape[0], :reg.shape[1]] > 0
+    reg[f] = 255
+    reg[:] = np.minimum(reg, c[:reg.shape[0], :reg.shape[1]])
+
+
+PANNY = (800, 700, 1235, 1168)
+
+
+def fix41(img):
+    straw(img, (248, 702), 78)
+    erase_small(img, 1110, 420, 1220, 640, max_area=6000)     # 패니 자리의 음표
+    paste_char(img, PANNY, 0, 335, 340, right=1245)                      # 패니가 퍼레이드에 합류
+
+
 def fix18(img):
     # Panny: 치마의 별 아래쪽이 흐림 → 다시 그림 / 들어 올린 다리가 빠짐 → 다리 윗선 추가
     line(img, [(950, 815), (967, 801), (989, 812)], 5)
@@ -178,7 +214,7 @@ def fix49(img):
 FIXES = {
     "04": lambda im: straw(im, (700, 410), 80),
     "24": lambda im: straw(im, (397, 198), 74, w=11, erase_knob=(397, 172, 22)),
-    "41": lambda im: straw(im, (248, 702), 78),
+    "41": fix41,
     "47": lambda im: (cv2.line(im, (627, 786), (673, 786), 0, 5, cv2.LINE_AA), straw(im, (650, 800), 70, w=11, erase_knob=(650, 773, 19))),
     "49": fix49,
     "18": fix18,
