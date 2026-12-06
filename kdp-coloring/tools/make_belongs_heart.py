@@ -23,6 +23,9 @@ ERASE_R = 240          # 이 반지름 안(화환)은 지운다
 # 손에 든 꽃 중심(원본 좌표): 카피, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
 HELD = [(432, 383, 0), (828, 388, 2), (964, 661, 3), (712, 981, 4), (550, 975, 5), (294, 668, 6)]   # (x, y, 캐릭터 번호)
 HELD_R = 54
+PEPPY_FLOWER = (631, 289)
+# 머리 꼭대기(원본 좌표, 캐릭터 번호 순): 카피, 페피, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
+TOPS = [(300, 135), (630, 18), (920, 145), (1140, 452), (943, 772), (288, 795), (140, 448)]
 ANCHORS = [(290, 340), (630, 250), (940, 340), (1110, 690), (860, 1010), (380, 1000), (150, 660)]
 # 추가 씨앗(x, y, 캐릭터 번호): 머리·발 등 다른 캐릭터와 닿는 곳
 EXTRA_SEEDS = [(130, 560, 6), (180, 550, 6), (280, 500, 0), (130, 820, 6), (300, 270, 0), (310, 500, 0), (950, 260, 2), (920, 500, 2),
@@ -61,6 +64,27 @@ def paste_flower(img, fx, fy, r, lw):
     reg[:] = np.minimum(reg, 255 - fi)
 
 
+def paste_heart(img, hx, hy, wd, lw):
+    """(hx, hy) 중심, 폭 wd 인 하트(흰 바탕 + 검은 테두리). 4배로 그려 매끈하게."""
+    k = 4
+    t = np.linspace(0, 2 * math.pi, 400)
+    sc = wd * k / 34.0
+    S = int(wd * 1.2) * k
+    pts = np.stack([S / 2 + 16 * np.sin(t) ** 3 * sc,
+                    S / 2 - (13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)) * sc], -1)
+    fill = np.zeros((S, S), np.uint8)
+    cv2.fillPoly(fill, [pts.astype(np.int32)], 255, cv2.LINE_AA)
+    fill = (fill > 127).astype(np.uint8) * 255
+    ink = cv2.subtract(fill, cv2.erode(fill, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (lw * k, lw * k))))
+    so = S // k
+    ink = cv2.resize(ink, (so, so), interpolation=cv2.INTER_AREA)
+    fill = (cv2.resize(fill, (so, so), interpolation=cv2.INTER_AREA) > 60).astype(np.uint8) * 255
+    x0, y0 = int(round(hx - so / 2)), int(round(hy - so / 2))
+    reg = img[y0:y0 + so, x0:x0 + so]
+    reg[fill > 0] = 255
+    reg[:] = np.minimum(reg, 255 - ink)
+
+
 def heart_pts(n):
     t = np.linspace(0, 2 * math.pi, 4000, endpoint=False)
     x = 16 * np.sin(t) ** 3
@@ -85,7 +109,7 @@ def main():
         dd = np.hypot(xx - fx, yy - fy)
         ca = math.atan2(C0[1] - fy, C0[0] - fx)
         da = np.abs((np.arctan2(yy - fy, xx - fx) - ca + np.pi) % (2 * np.pi) - np.pi)
-        g[(dd < HELD_R + 14) | ((da < 0.55) & (dd < HELD_R * 2.3))] = 255   # 꽃 + 가운데 쪽 줄기
+        g[(dd < HELD_R + 4) | ((da < 0.55) & (dd < HELD_R * 2.3))] = 255   # 꽃 + 가운데 쪽 줄기
     # 캐릭터 나누기(워터셰드): 선을 메운 실루엣에서 캐릭터마다 씨앗을 두고 영역을 키운다.
     # 맞닿은 두 캐릭터도 가장 잘록한 곳에서 갈라진다.
     rad = rad0
@@ -147,7 +171,18 @@ def main():
         cx, cy = ANCHORS[i]
         dx = int(round((cx - C0[0]) * (spread - 1) + oc[0] - C0[0]))
         dy = int(round((cy - C0[1]) * (spread - 1) + oc[1] - C0[1]))
-        paste_flower(canvas, fx + dx, fy + dy, HELD_R, 5)
+        paste_heart(canvas, fx + dx, fy + dy + 6, 136, 5)   # 꽃 자리에 하트(팔·손이 끊기지 않게)
+    # 머리 위 하트(꽃 대신): 캐릭터마다 머리 꼭대기 위에 하트 하나
+    for i, (tx, ty) in enumerate(TOPS):
+        cx, cy = ANCHORS[i]
+        dx = int(round((cx - C0[0]) * (spread - 1) + oc[0] - C0[0]))
+        dy = int(round((cy - C0[1]) * (spread - 1) + oc[1] - C0[1]))
+        paste_heart(canvas, tx + dx, ty + dy - 58, 84, 5)
+    # 페피는 두 손으로 꽃을 감싸 쥐고 있어 꽃 대신 하트를 쥐게 한다
+    cx, cy = ANCHORS[1]
+    dx = int(round((cx - C0[0]) * (spread - 1) + oc[0] - C0[0]))
+    dy = int(round((cy - C0[1]) * (spread - 1) + oc[1] - C0[1]))
+    paste_heart(canvas, PEPPY_FLOWER[0] + dx, PEPPY_FLOWER[1] + dy + 4, 122, 5)
     # 꽃 하트: 들고 있는 꽃들 안쪽에 들어가는 크기
     R = inner * 1.0                      # 하트 바깥 반지름 정도(가장 안쪽 선보다 안)
     sc = R / 17.5
