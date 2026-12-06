@@ -25,7 +25,7 @@
 
 Kapi the capybara and his twin sister Coco are waiting at the airport in New York. Their five snack friends from Korea have just arrived: Kimmy the shy rice ball, Bana the kind banana-milk girl, Peppy the brave little red chick, and Rami the funny noodle boy. Cheerleader Panny the pancake joins the fun too!
 
-Together they see the Statue of Liberty, cheer at a football game, camp under the stars at the Grand Canyon, meet a bison in Yellowstone, celebrate Thanksgiving, Christmas and the Fourth of July, and watch a rocket at the space center.
+Together they see the Statue of Liberty, cheer at the biggest football game of the year, visit the White House, make a movie in Hollywood, camp under the stars at the Grand Canyon, meet a bison in Yellowstone, celebrate Thanksgiving, Christmas and the Fourth of July, and watch a rocket at the space center.
 
 <b>Inside this book:</b>
 <ul>
@@ -89,6 +89,6 @@ A great gift for birthdays, holidays and road trips. The adventure continues in 
 
 ## 7. 출판 전 체크리스트
 
-- [ ] 필명 결정 → 속지 제목 페이지·저작권 페이지의 "Your Pen Name" 교체 후 PDF 재생성
+- [x] 필명 결정: **Jaehyuk Choi** (KDP Author 칸, 제목 페이지, 저작권 페이지 동일하게 사용)
 - [ ] KDP 미리보기(Previewer)에서 여백·해상도 경고 확인
 - [ ] 저자 교정본(Author copy) 1권 주문 후 실물 확인 권장

@@ -177,15 +177,7 @@ def draw_combined(c, img, story, q, a, dotted=False):
         c.setStrokeColorRGB(0, 0, 0)
         c.setLineWidth(1.2)
         if dotted:
-            # 글상자 밑 그림을 지우지 않고 옅은 점선으로 남김 → 아이가 이어서 색칠할 수 있음
-            k = iw / dw
-            crop = img.convert("L").crop((int(xx * k), int((dh - yy - h) * k), int((xx + width) * k), int((dh - yy) * k)))
-            a_ = np.array(crop)
-            Y, X = np.indices(a_.shape)
-            keep = (a_ < 128) & ((((X // 7) + (Y // 7)) % 2) == 0)
-            out = np.full(a_.shape, 255, np.uint8)
-            out[keep] = 150
-            c.drawImage(ImageReader(Image.fromarray(out)), ox + xx, oy + yy, width, h)
+            # 그림은 그대로 두고, 상자 테두리와 글씨만 점선(외곽선)으로 → 밑 그림이 다 보임
             c.setDash(4, 3)
             c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=0)
             c.setDash()
@@ -195,14 +187,16 @@ def draw_combined(c, img, story, q, a, dotted=False):
         for ln, f, sz in lines:
             ty -= sz
             x0 = ox + xx + width / 2 - stringWidth(ln, f, sz) / 2
-            if dotted:  # 글자 둘레에 흰 테두리 → 점선 위에서도 잘 읽힘
+            if dotted:  # 속이 빈 점선 글씨 (색칠도 가능)
                 c.saveState()
+                c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(0.7); c.setDash(1.2, 0.9)
                 t = c.beginText(x0, ty); t.setFont(f, sz); t.setTextRenderMode(1)
-                c.setStrokeColorRGB(1, 1, 1); c.setLineWidth(2.6); t.textLine(ln); c.drawText(t)
+                t.textLine(ln); c.drawText(t)
                 c.restoreState()
-            c.setFillColorRGB(0, 0, 0)
-            c.setFont(f, sz)
-            c.drawString(x0, ty, ln)
+            else:
+                c.setFillColorRGB(0, 0, 0)
+                c.setFont(f, sz)
+                c.drawString(x0, ty, ln)
             ty -= sz * 0.25
 
 
@@ -268,11 +262,11 @@ def main():
     ap.add_argument("book", help="책 폴더 (예: book1)")
     ap.add_argument("--title", default="Kapi's Korea Trip")
     ap.add_argument("--subtitle", default="Welcome to Korea!")
-    ap.add_argument("--author", default="Your Pen Name")
+    ap.add_argument("--author", default="Jaehyuk Choi")
     ap.add_argument("--year", default="2026")
     ap.add_argument("--out", default=None)
     ap.add_argument("--next", default="Korea", help="마지막 쪽 'See you in ...!' 다음 나라")
-    ap.add_argument("--dotted", action="store_true", help="글상자 밑 그림을 점선으로 남김")
+    ap.add_argument("--solid", dest="dotted", action="store_false", help="글상자를 흰색으로 채움 (기본: 밑 그림을 점선으로 남김)")
     ap.add_argument("--combined", action="store_true", help="이야기+그림 한 페이지, 양면 인쇄(종이 절약)")
     a = ap.parse_args()
 

@@ -1,17 +1,18 @@
 # 파트 4-01 "Kapi's World Trip: USA" — 50장 장면 목록
 
-**줄거리**: 한국 간식 친구 4명(김미, 바나, 페피, 라미)이 미국에 사는 카피·코코 쌍둥이 남매를 찾아오며 세계 일주가 시작됩니다. 카피는 동네 친구 팬케이크 **패니(Panny)**와 함께 친구들을 맞이하고, 고향 미국의 뉴욕, 미식축구 경기장, 서부 국립공원, 미국의 명절과 문화를 차례로 경험합니다. 마지막 장은 다음 나라 한국을 예고합니다.
+**줄거리**: 한국 간식 친구 4명(김미, 바나, 페피, 라미)이 미국에 사는 카피·코코 쌍둥이 남매를 찾아오며 세계 일주가 시작됩니다. 카피는 동네 친구 팬케이크 **패니(Panny)**와 함께 친구들을 맞이하고, 고향 미국의 뉴욕, 슈퍼볼 경기장, 백악관과 할리우드, 서부 국립공원, 미국의 명절과 문화를 차례로 경험합니다. 마지막 장은 다음 나라 한국을 예고합니다.
 
 **새 친구**: 패니 (Panny) · 팬케이크 3단 몸통 치어리더, 생크림 머리+딸기, 별 폼폼, 명랑한 성격 (미식축구 응원 담당)
 **대상**: 어린이·청소년 (8~14세). 선은 굵게, 색칠 칸은 크게.
 **Kapi Asks!**: 각 장 아래 궁금증 1개와 답이 인쇄됩니다 (`build_interior.py`가 자동 삽입). 그림에는 글자를 넣지 않습니다.
-**주의**: NFL·실제 팀 이름·로고, 할리우드 간판 등 상표 금지. 문구의 사실은 출간 전 다시 확인합니다.
+**주의**: NFL·실제 팀 이름·로고, 슈퍼볼 로고·트로피 실물 모양, 할리우드 간판·명예의 거리 별 등 상표 금지. "Super Bowl"은 본문 문장에만 쓰고 제목·키워드에는 쓰지 않습니다. 문구의 사실은 출간 전 다시 확인합니다.
 
 **이야기 흐름 (5막)**
 | 막 | 장면 | 내용 |
 |---|---|---|
 | 1. 뉴욕 도착 | 01~08 | 비행기, 패니 마중, 자유의 여신상, 택시, 센트럴파크, 피자, 브루클린 다리, 박물관 |
-| 2. 미식축구 | 09~20 | 공 모양, 테일게이트 파티, 보호 장비, 터치다운, 하프타임 쇼, 마스코트 |
+| 2. 슈퍼볼 | 09~13 | 공 모양, 슈퍼볼 경기장, 터치다운, 하프타임 쇼, 우승 트로피 |
+| 2-2. 워싱턴·할리우드 | 14~20 | 백악관, 부활절 달걀 굴리기, 국회의사당, 영화 촬영장, 레드카펫, 영화관, 만화 스튜디오 |
 | 3. 서부 자연 | 21~32 | 그랜드캐니언, 옐로스톤, 들소, 캠핑, 세쿼이아, 금문교, 66번 도로, 옥수수밭 |
 | 4. 미국 문화 | 33~44 | 추수감사절, 독립기념일, 성탄 트리, 스쿨버스, 다이너, 우주센터, 재즈, 흰머리수리 |
 | 5. 작별 | 45~50 | 기념품, 엽서, 해변 노을, 공항 작별, 다음 나라 한국 |
@@ -26,18 +27,18 @@
 | 06 | 뉴욕 피자 한 조각 | 카피, 라미 | `small pizza shop counter, Kapi folding a huge thin pizza slice, Rami laughing` | Why do people in New York fold their pizza? | The slices are big and thin, so folding makes them easy to eat! | Kapi folds a giant slice of pizza. Rami laughs, "It's bigger than your head!" |
 | 07 | 브루클린 다리 산책 | 카피, 김미 | `walking path on a stone suspension bridge with cables, city skyline, Kapi and Kimmy walking` | How old is the Brooklyn Bridge? | It opened in 1883 — over 140 years ago! | Kapi and Kimmy walk across the Brooklyn Bridge. The city sparkles all around them. |
 | 08 | 자연사 박물관 공룡 | 카피, 페피 | `museum hall with a giant dinosaur skeleton, Peppy looking up amazed, Kapi taking a photo` | Where was the first T. rex fossil found? | In Montana, USA, in 1902! | At the museum, a huge dinosaur stands tall. Peppy can't stop staring! |
-| 09 | 미식축구 공 구경 | 카피, 패니 | `Panny holding an American football, Kapi looking at its pointy shape curiously, grass field` | Why is a football shaped like that? | The pointy shape helps it spin and fly far when thrown! | Panny shows Kapi a football. "Tomorrow is game day!" she cheers. |
-| 10 | 경기장 앞 테일게이트 파티 | 전원, 패니 | `parking lot picnic before a game, a car with an open trunk, a small grill, friends in team scarves without logos` | What is a tailgate party? | A picnic in the parking lot before the big game! | Before the game, fans have a picnic in the parking lot. It smells so yummy! |
-| 11 | 경기장 입장 | 카피, 패니 | `huge football stadium seen from the stands, crowd waving foam fingers, a green field with stripes` | How many players from each team are on the field? | 11 players! | The stadium is huge and loud! Thousands of fans wave and cheer. |
-| 12 | 보호 장비 입어 보기 | 카피, 페피 | `Kapi wearing an oversized football helmet and shoulder pads, Peppy giggling` | Why do football players wear helmets and pads? | To protect their bodies when they tackle! | Kapi tries on a helmet and pads. They are much too big! Peppy giggles. |
-| 13 | 공 던지기 연습 | 카피, 패니 | `practice field, Panny throwing a spiral pass, Kapi running to catch it` | How long is a football field? | 100 yards, plus an end zone at each end! | Panny throws the ball in a perfect spiral. Kapi runs fast to catch it. |
-| 14 | 터치다운! | 카피, 패니, 페피 | `Kapi diving into the end zone with the football, friends cheering with arms up, confetti` | How many points is a touchdown worth? | 6 points! | Touchdown! Kapi dives into the end zone, and his friends jump for joy. |
-| 15 | 필드골 킥 | 카피, 김미 | `Kimmy kicking a football through tall goal posts, Kapi holding the ball` | How many points is a field goal worth? | 3 points! | Kapi holds the ball, and Kimmy kicks it high between the goal posts. |
-| 16 | 하프타임 마칭밴드 | 카피, 바나 | `marching band on the field with drums and trumpets, Bana dancing along` | What happens at halftime? | Bands and shows entertain the crowd during the break! | At halftime, the marching band plays. Bana dances to the beat of the drums. |
-| 17 | 경기장 간식 | 카피, 라미 | `stadium snack stand with hot dogs, popcorn and nachos, Rami carrying a tray` | What is a favorite stadium snack? | Hot dogs! Fans eat millions of them every season. | Rami carries a tray of hot dogs, popcorn and nachos. Snack time! |
-| 18 | 마스코트와 하이파이브 | 카피, 페피 | `a fluffy animal mascot giving high fives to Kapi and Peppy in the stands` | Why do teams have mascots? | Mascots cheer up the fans and add fun to the game! | The team mascot gives Kapi and Peppy a big high five! |
-| 19 | 응원단 동작 따라 하기 | 카피, 바나, 김미 | `cheer squad with pom-poms, Bana and Kimmy copying the moves, Kapi clapping` | What do cheerleaders do? | They lead the crowd in cheers with dances and jumps! | Bana and Kimmy copy the cheerleaders' moves. Kapi claps along. |
-| 20 | 승리 축하 | 전원, 패니 | `stadium celebration with streamers and fireworks above, friends hugging` | What is the biggest football game of the year? | The championship game in February — watched by millions! | We won! Fireworks light up the sky, and the friends share a big hug. |
+| 09 | 미식축구 공 구경 | 카피, 패니 | `Panny holding an American football, Kapi looking at its pointy shape curiously, grass field` | Why is a football shaped like that? | The pointy shape helps it spin and fly far when thrown! | Panny shows Kapi a football. "Tomorrow is the Super Bowl!" she cheers. |
+| 10 | 슈퍼볼 경기장 입장 | 카피, 패니 | `huge football stadium seen from the stands, crowd waving foam fingers, a green field with stripes` | What is the Super Bowl? | The biggest football game of the year, played every February! | It's Super Bowl day! The stadium is huge and loud. Thousands of fans wave and cheer. |
+| 11 | 터치다운! | 카피, 패니, 페피 | `Kapi diving into the end zone with the football, friends cheering with arms up, confetti` | How many points is a touchdown worth? | 6 points! | Touchdown! Kapi dives into the end zone, and his friends jump for joy. |
+| 12 | 슈퍼볼 하프타임 쇼 | 카피, 바나 | `marching band on the field with drums and trumpets, Bana dancing along` | What is the Super Bowl halftime show? | A giant concert in the middle of the game! | At halftime, the marching band plays. Bana dances to the beat of the drums. |
+| 13 | 슈퍼볼 우승 축하 | 전원, 패니 | `stadium celebration with streamers and fireworks above, friends hugging` | What do the Super Bowl winners get? | A shiny silver trophy! | What a game! Fireworks light up the sky, and the friends share a big hug. |
+| 14 | 백악관 방문 | 카피, 김미 | `a big white house with tall columns and a round front porch, a tall iron fence, a green lawn with a round fountain, an American flag on the roof, Kapi and Kimmy waving at the gate` | Who lives in the White House? | The President of the United States! | In Washington, D.C., the friends visit the White House. "Who lives here?" asks Kimmy. "The President!" says Kapi. |
+| 15 | 백악관 부활절 달걀 굴리기 | 카피, 페피, 패니 | `big green lawn in front of a white house with columns, kids pushing big decorated eggs across the grass with long spoons, Peppy racing, Panny cheering, spring flowers` | What is the White House Easter Egg Roll? | A spring party on the White House lawn where kids roll eggs with spoons! | In spring, children roll eggs on the White House lawn. Peppy pushes his egg with a big spoon. Go, Peppy! |
+| 16 | 국회의사당 | 카피, 바나 | `a big white building with a tall round dome on a hill, wide steps, cherry blossom trees, Bana counting the steps, Kapi taking a photo` | Where are the laws of the USA made? | In the U.S. Capitol, under the big white dome! | Next, the friends see the U.S. Capitol. Its big white dome shines in the sun. |
+| 17 | 할리우드 영화 촬영장 | 카피, 라미 | `movie studio set with a big old film camera on wheels, two big spotlights, a director chair, a blank clapperboard, palm trees, Kapi in the director chair with a megaphone, Rami acting` | Where are many famous movies made? | In Hollywood, in Los Angeles, California! | Next stop, Hollywood! Kapi sits in the director's chair. "Lights, camera, action!" |
+| 18 | 레드카펫 | 바나, 김미, 패니 | `red carpet with velvet rope posts, cameras flashing, Bana and Kimmy posing in fancy outfits, Panny waving, a simple movie theater entrance` | Why do movie stars walk on a red carpet? | It is a special welcome for a big movie night! | Bana and Kimmy walk down the red carpet. Flash, flash! Everyone takes their picture. |
+| 19 | 영화관 팝콘 | 페피, 라미 | `movie theater with rows of seats and a big blank screen, Peppy and Rami sharing a huge striped popcorn bucket, wearing 3D glasses` | Did the first movies have talking? | No! Movies were silent until 1927. | Peppy and Rami watch a movie with 3D glasses. They share a giant bucket of popcorn! |
+| 20 | 만화 영화 스튜디오 | 카피, 김미 | `animation studio desk by a window with stacks of drawing paper, pencils and a glowing light table, Kimmy drawing a simple cartoon of Kapi, Kapi watching happily` | How many drawings can make one second of a cartoon? | Up to 24 drawings! | Kimmy draws Kapi as a cartoon. "Now you are a movie star too!" Kapi laughs. |
 | 21 | 그랜드캐니언 전망대 | 카피, 패니 | `viewpoint over a huge layered canyon, Kapi with binoculars, Panny pointing` | How deep is the Grand Canyon? | About 1.8 km (over a mile) deep! | Next stop, the Grand Canyon! Kapi looks through his binoculars. It's so deep! |
 | 22 | 협곡의 강 | 카피, 김미 | `canyon floor with a winding river and rafts, tall rock walls` | Who made the Grand Canyon? | The Colorado River, carving the rock for millions of years! | Far below, a river winds through the canyon. It carved these rocks over millions of years. |
 | 23 | 옐로스톤 간헐천 | 카피, 페피 | `geyser shooting water high into the sky, boardwalk, Peppy jumping in surprise` | What is a geyser? | Hot water that shoots up from the ground like a fountain! | Whoosh! Hot water shoots up from the ground. Peppy jumps in surprise! |
