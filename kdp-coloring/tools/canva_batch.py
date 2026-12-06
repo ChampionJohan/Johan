@@ -14,7 +14,7 @@ TAG = {
  "라미": ("Rami (human-like boy with NO animal nose, wavy ramen noodle dreadlocks, pot-lid beret, egg clip, chopsticks)", "MAHc2i6Z8po"),
  "패니": ("Panny (pancake-stack cheerleader girl, whipped cream hair with strawberry, star pom-poms)", "MAHc2mVgm_s"),
 }
-ALL = ["카피", "코코", "김미", "바나", "페피", "라미"]
+ALL = ["카피", "코코", "김미", "바나", "페피", "라미", "패니"]   # 전원 = 7명 모두 (패니 포함)
 book = sys.argv[1]; only = set(sys.argv[2:])
 for line in open(f"{book}/scenes.md", encoding="utf-8"):
     m = re.match(r"\| (\d\d) \| (.+?) \| (.+?) \| `(.+?)` \|", line)
