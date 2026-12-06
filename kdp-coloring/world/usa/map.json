@@ -44,57 +44,57 @@
   },
   {
    "n": 3,
-   "lon": -72.6,
-   "lat": 44.0,
-   "label": "Vermont: Little White Church"
+   "lon": -118.33,
+   "lat": 34.1,
+   "label": "Los Angeles: Hollywood"
   },
   {
    "n": 4,
-   "lon": -80.65,
-   "lat": 28.57,
-   "label": "Florida: Space Center"
-  },
-  {
-   "n": 5,
-   "lon": -90.07,
-   "lat": 29.95,
-   "label": "New Orleans: Jazz Parade"
-  },
-  {
-   "n": 6,
-   "lon": -93.5,
-   "lat": 42.0,
-   "label": "Iowa: Corn Maze"
-  },
-  {
-   "n": 7,
-   "lon": -110.59,
-   "lat": 44.43,
-   "label": "Wyoming: Yellowstone"
-  },
-  {
-   "n": 8,
    "lon": -112.11,
    "lat": 36.06,
    "label": "Arizona: Grand Canyon"
   },
   {
-   "n": 9,
+   "n": 5,
+   "lon": -110.59,
+   "lat": 44.43,
+   "label": "Wyoming: Yellowstone"
+  },
+  {
+   "n": 6,
    "lon": -118.75,
    "lat": 36.56,
    "label": "California: Giant Sequoias"
   },
   {
-   "n": 10,
+   "n": 7,
    "lon": -122.48,
    "lat": 37.82,
    "label": "San Francisco: Golden Gate Bridge"
   },
   {
+   "n": 8,
+   "lon": -93.5,
+   "lat": 42.0,
+   "label": "Iowa: Corn Maze"
+  },
+  {
+   "n": 9,
+   "lon": -72.6,
+   "lat": 44.0,
+   "label": "Vermont: Little White Church"
+  },
+  {
+   "n": 10,
+   "lon": -80.65,
+   "lat": 28.57,
+   "label": "Florida: Space Center"
+  },
+  {
    "n": 11,
-   "lon": -118.33,
-   "lat": 34.1,
-   "label": "Los Angeles: Hollywood"
+   "lon": -90.07,
+   "lat": 29.95,
+   "label": "New Orleans: Jazz Parade"
   }
  ],
  "flag": {
