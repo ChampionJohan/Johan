@@ -13,6 +13,7 @@ import os
 import re
 import sys
 
+import numpy as np
 from PIL import Image, ImageOps
 from reportlab.lib.units import inch
 from reportlab.pdfbase.pdfmetrics import stringWidth
@@ -131,7 +132,7 @@ def _label_lines(text, font, size, width):
     return wrap(text, font, size, width - 0.3 * inch)
 
 
-def draw_combined(c, img, story, q, a):
+def draw_combined(c, img, story, q, a, dotted=False):
     """한 페이지 모드: 그림은 전체 크기(7.5"), 이야기·Kapi Asks 는 그림 안 빈 곳에 흰 글상자로 얹음."""
     iw, ih = img.size
     sc = min(ART / iw, ART / ih)
@@ -175,13 +176,33 @@ def draw_combined(c, img, story, q, a):
         c.setFillColorRGB(1, 1, 1)
         c.setStrokeColorRGB(0, 0, 0)
         c.setLineWidth(1.2)
-        c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=1)
-        c.setFillColorRGB(0, 0, 0)
+        if dotted:
+            # 글상자 밑 그림을 지우지 않고 옅은 점선으로 남김 → 아이가 이어서 색칠할 수 있음
+            k = iw / dw
+            crop = img.convert("L").crop((int(xx * k), int((dh - yy - h) * k), int((xx + width) * k), int((dh - yy) * k)))
+            a_ = np.array(crop)
+            Y, X = np.indices(a_.shape)
+            keep = (a_ < 128) & ((((X // 7) + (Y // 7)) % 2) == 0)
+            out = np.full(a_.shape, 255, np.uint8)
+            out[keep] = 150
+            c.drawImage(ImageReader(Image.fromarray(out)), ox + xx, oy + yy, width, h)
+            c.setDash(4, 3)
+            c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=0)
+            c.setDash()
+        else:
+            c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=1)
         ty = oy + yy + h - 0.11 * inch
         for ln, f, sz in lines:
             ty -= sz
+            x0 = ox + xx + width / 2 - stringWidth(ln, f, sz) / 2
+            if dotted:  # 글자 둘레에 흰 테두리 → 점선 위에서도 잘 읽힘
+                c.saveState()
+                t = c.beginText(x0, ty); t.setFont(f, sz); t.setTextRenderMode(1)
+                c.setStrokeColorRGB(1, 1, 1); c.setLineWidth(2.6); t.textLine(ln); c.drawText(t)
+                c.restoreState()
+            c.setFillColorRGB(0, 0, 0)
             c.setFont(f, sz)
-            c.drawCentredString(ox + xx + width / 2, ty, ln)
+            c.drawString(x0, ty, ln)
             ty -= sz * 0.25
 
 
@@ -251,6 +272,7 @@ def main():
     ap.add_argument("--year", default="2026")
     ap.add_argument("--out", default=None)
     ap.add_argument("--next", default="Korea", help="마지막 쪽 'See you in ...!' 다음 나라")
+    ap.add_argument("--dotted", action="store_true", help="글상자 밑 그림을 점선으로 남김")
     ap.add_argument("--combined", action="store_true", help="이야기+그림 한 페이지, 양면 인쇄(종이 절약)")
     a = ap.parse_args()
 
@@ -301,7 +323,7 @@ def main():
     if a.combined:
         for n, f in zip(names, files):
             q, ans, st = caps.get(n, ("", "", ""))
-            draw_combined(c, clean_lineart(f), st, q, ans)
+            draw_combined(c, clean_lineart(f), st, q, ans, a.dotted)
             blank()
         centered(c, "The End", TRIM * 0.55, 30, "Helvetica-Bold")
         centered(c, f"See you in {a.next}!", TRIM * 0.45, 18)
