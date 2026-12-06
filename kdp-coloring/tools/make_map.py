@@ -11,6 +11,8 @@
      "cities": 12,        # 인구 상위 도시 점·이름 (Chicago 등), 핀과 겹치면 생략
      "region_abbr": true, # 좁은 주는 약자(TX) — 약자가 낯선 나라는 false
      "extra": [{"name": "Dokdo", "lon": 131.87, "lat": 37.24}],
+     "mountains": [{"name": "Hallasan", "lon": 126.53, "lat": 33.36}],
+     "region_outside": ["Vermont"],  # 작은 주·섬: 바깥에 이름 + 지시선
      "flag": {"code": "us", "colors": "red, white, blue"}}  # 빈 모서리에 자동 배치
 - 출력: <book>/pages/map.png (2250x2250, 흑백 선화) — 이웃 나라 국경은 그리지 않음
 """
@@ -223,11 +225,28 @@ def main():
                 xs, ys = [q[0] for q in pts], [q[1] for q in pts]
                 if len(pts) > 2 and (max(xs) - min(xs) >= 12 or max(ys) - min(ys) >= 12):
                     d.line(pts + [pts[0]], fill="black", width=9, joint="curve")
+    for mt in cfg.get("mountains", []):  # 산: 눈 덮인 삼각 아이콘 + 빈 곳에 이름
+        x, y = pj(mt["lon"], mt["lat"])
+        w, h = 46, 40
+        d.polygon([(x - w, y + h / 2), (x, y - h), (x + w, y + h / 2)], fill="white", outline="black", width=5)
+        d.line([(x - w * 0.42, y - h * 0.15), (x - w * 0.18, y - h * 0.32), (x, y - h * 0.12),
+                (x + w * 0.2, y - h * 0.32), (x + w * 0.42, y - h * 0.15)], fill="black", width=4)
+        sp.take((x - w - 4, y - h - 4, x + w + 4, y + h / 2 + 4))
+        fm = ImageFont.truetype(FONT_B, 32)
+        tw = d.textlength(mt["name"], font=fm)
+        for cx, cy in ((x, y + h / 2 + 28), (x, y - h - 26), (x + w + 14 + tw / 2, y), (x - w - 14 - tw / 2, y),
+                       (x, y + h / 2 + 70), (x, y - h - 68)):
+            bx = (cx - tw / 2 - 6, cy - 21, cx + tw / 2 + 6, cy + 21)
+            if sp.free(bx) and img.crop(tuple(int(v) for v in bx)).convert("L").getextrema()[0] > 128:
+                d.text((cx, cy), mt["name"], font=fm, fill="black", anchor="mm")
+                sp.take(bx)
+                break
     if cfg.get("regions"):  # 주·도 이름 먼저 (도시 이름보다 우선)
         fr = ImageFont.truetype(FONT_R, cfg.get("region_font", 30))
         names = cfg.get("region_names", {})
         skip = set(cfg.get("region_skip", []))
-        for g in sorted(regs, key=lambda g: -len(g["rings"][0])):
+        outs = set(cfg.get("region_outside", []))
+        for g in sorted(regs, key=lambda g: (g["name"] in outs, -len(g["rings"][0]))):  # 바깥 이름은 마지막에
             if g["name"] in skip:
                 continue
             label = names.get(g["name"], g["name"])
@@ -249,6 +268,19 @@ def main():
                 opts.append(head + ("" if sep == " " else "-") + "\n" + tail)
             if cfg.get("region_abbr", True) and g["abbr"]:
                 opts.append(g["abbr"])
+            def crossings(x0, y0, x1, y1):  # 지시선이 넘는 선 개수 (주 안쪽 끝 12px 제외)
+                gr = img.convert("L")
+                n = max(int(math.hypot(x1 - x0, y1 - y0) / 2), 1)
+                cnt, prev = 0, False
+                for k in range(n):
+                    tx, ty = x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n
+                    if math.hypot(x1 - tx, y1 - ty) < 12:
+                        break
+                    dark = gr.getpixel((int(tx), int(ty))) < 128
+                    cnt += dark and not prev
+                    prev = dark
+                return cnt
+
             def clean(bx):  # 그 자리에 이미 그려진 선이 하나도 없어야 함
                 return img.crop(tuple(int(v) for v in bx)).convert("L").getextrema()[0] > 128
             done = False
@@ -261,15 +293,28 @@ def main():
                     th = (size + 8) * len(lines)
                     cand = grid[:2500]
                     if out_ok:  # 작은 섬: 섬 밖 바다 쪽에도 이름 허용
-                        cand = cand + sorted(((gx, gy) for gx in range(int(min(xs)) - 260, int(max(xs)) + 260, 18)
-                                              for gy in range(int(min(ys)) - 120, int(max(ys)) + 120, 18)),
+                        cand = cand + sorted(((gx, gy) for gx in range(int(min(xs)) - 420, int(max(xs)) + 420, 16)
+                                              for gy in range(int(min(ys)) - 260, int(max(ys)) + 260, 16)),
                                              key=lambda t_: (t_[0] - x) ** 2 + (t_[1] - y) ** 2)
                     for cx, cy in cand:
                         bx = (cx - tw / 2 - 6, cy - th / 2 - 4, cx + tw / 2 + 6, cy + th / 2 + 4)
                         if bx[0] < map_box[0] or bx[2] > map_box[2]:
                             continue
                         inside_ok = all(inside_g(px, py) for px in (bx[0], cx, bx[2]) for py in (bx[1], cy, bx[3]))
+                        if not inside_ok and out_ok:
+                            side = cfg.get("outside_side")
+                            if side == "east" and bx[0] < x + 20:
+                                continue
+                            ex = min(max(x, bx[0]), bx[2])
+                            ey = min(max(y, bx[1]), bx[3])
+                            if crossings(ex, ey, x, y) > cfg.get("leader_cross", 2):
+                                continue
                         if (inside_ok or out_ok) and sp.free(bx) and clean(bx):
+                            ex = min(max(x, bx[0]), bx[2])
+                            ey = min(max(y, bx[1]), bx[3])
+                            if not inside_ok and math.hypot(ex - x, ey - y) > 70:  # 멀리 떨어진 바깥 이름만 지시선
+                                d.line([(ex, ey), (x, y)], fill="black", width=3)
+                                d.ellipse((x - 5, y - 5, x + 5, y + 5), fill="black")
                             d.multiline_text((cx, cy), t, font=f2, fill="black", anchor="mm", align="center", spacing=4)
                             sp.take(bx)
                             done = True

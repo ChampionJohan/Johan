@@ -56,9 +56,9 @@
   },
   {
    "n": 3,
-   "lon": 126.53,
-   "lat": 33.36,
-   "label": "Jeju: Haenyeo & Dol Hareubang"
+   "lon": 126.94,
+   "lat": 33.46,
+   "label": "Jeju: Hallasan, Haenyeo & Dol Hareubang"
   },
   {
    "n": 4,
@@ -69,5 +69,12 @@
  ],
  "region_outside": [
   "Jeju"
+ ],
+ "mountains": [
+  {
+   "name": "Hallasan",
+   "lon": 126.53,
+   "lat": 33.36
+  }
  ]
 }

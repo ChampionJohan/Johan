@@ -96,5 +96,19 @@
   "colors": "red, white, blue"
  },
  "regions": true,
- "cities": 14
+ "cities": 14,
+ "region_skip": [
+  "District of Columbia"
+ ],
+ "region_outside": [
+  "Maryland",
+  "Massachusetts",
+  "New Jersey",
+  "Vermont",
+  "New Hampshire",
+  "Connecticut",
+  "Delaware",
+  "Rhode Island"
+ ],
+ "outside_side": "east"
 }
