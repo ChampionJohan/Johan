@@ -250,10 +250,12 @@ def main():
     ap.add_argument("--author", default="Your Pen Name")
     ap.add_argument("--year", default="2026")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--next", default="Korea", help="마지막 쪽 'See you in ...!' 다음 나라")
     ap.add_argument("--combined", action="store_true", help="이야기+그림 한 페이지, 양면 인쇄(종이 절약)")
     a = ap.parse_args()
 
-    files = sorted(f for e in EXTS for f in glob.glob(os.path.join(a.book, "pages", e)))
+    files = sorted(f for e in EXTS for f in glob.glob(os.path.join(a.book, "pages", e))
+                   if os.path.splitext(os.path.basename(f))[0] != "map")  # 지도는 앞부분에 따로
     if not files:
         sys.exit(f"이미지가 없습니다: {a.book}/pages/ 에 01.png ~ 40.png 를 넣어 주세요.")
 
@@ -288,6 +290,10 @@ def main():
     blank()
     if intro_page(c):  # 모든 책 공통: 캐릭터 소개
         blank()
+    map_png = os.path.join(a.book, "pages", "map.png")
+    if os.path.exists(map_png):  # 나라 지도 + 국기 (tools/make_map.py)
+        c.drawImage(ImageReader(clean_lineart(map_png)), MARGIN, MARGIN, ART, ART)
+        blank()
     caps = load_captions(a.book)
     names = [os.path.splitext(os.path.basename(f))[0] for f in files]
     storybook = all(caps.get(n, ("", "", ""))[2] for n in names)
@@ -298,7 +304,7 @@ def main():
             draw_combined(c, clean_lineart(f), st, q, ans)
             blank()
         centered(c, "The End", TRIM * 0.55, 30, "Helvetica-Bold")
-        centered(c, "See you in England!", TRIM * 0.45, 18)
+        centered(c, f"See you in {a.next}!", TRIM * 0.45, 18)
         blank()
         color_test(c)
         blank()

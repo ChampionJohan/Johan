@@ -6,12 +6,12 @@
 |---|---|
 | Language | English |
 | Book Title | `Kapi's World Trip` |
-| Subtitle | `USA: A Storybook Coloring Book for Kids Ages 6-14 with Cute Korean Snack Friends` |
+| Subtitle | `USA: A Storybook Coloring Book for Kids Ages 4-14 with Cute Korean Snack Friends` |
 | Series | `Kapi's World Trip` (Book 1) |
 | Edition | 비워 둠 |
 | Author | 필명 (결정 필요. 48권 모두 동일하게 사용) |
 | Contributors | 비워 둠 |
-| Primary audience | Sexually explicit: No / Reading age: Min 6 – Max 14 |
+| Primary audience | Sexually explicit: No / Reading age: Min 4 – Max 14 |
 | Publishing rights | I own the copyright and I hold the necessary publishing rights |
 | Low-content book | 체크 안 함 (이야기·질문 텍스트가 있으므로 일반 도서) |
 | Large-print | 체크 안 함 |
@@ -25,7 +25,7 @@
 
 Kapi the capybara and his twin sister Coco are waiting at the airport in New York. Their five snack friends from Korea have just arrived: Kimmy the shy rice ball, Bana the kind banana-milk girl, Peppy the brave little red chick, and Rami the funny noodle boy. Cheerleader Panny the pancake joins the fun too!
 
-Together they see the Statue of Liberty, cheer at a football game, camp under the stars at the Grand Canyon, meet a bison in Yellowstone, celebrate Thanksgiving and the Fourth of July, and watch a rocket at the space center.
+Together they see the Statue of Liberty, cheer at a football game, camp under the stars at the Grand Canyon, meet a bison in Yellowstone, celebrate Thanksgiving, Christmas and the Fourth of July, and watch a rocket at the space center.
 
 <b>Inside this book:</b>
 <ul>
@@ -33,19 +33,20 @@ Together they see the Statue of Liberty, cheer at a football game, camp under th
 <li>A short, easy story on every page, perfect for early readers</li>
 <li>"Kapi Asks!" question and fun fact about the USA on every page</li>
 <li>Bold lines and big spaces, great for crayons and colored pencils</li>
+<li>A USA map with states, big cities and a flag to color</li>
 <li>Large 8.5 x 8.5 inch pages and a color test page</li>
 </ul>
 
 <b>Tip:</b> If you use markers, place a sheet of paper behind the page.
 
-A great gift for birthdays, holidays and road trips. The adventure continues in the next book: England!
+A great gift for birthdays, holidays and road trips. The adventure continues in the next book: Korea!
 ```
 
 ## 3. Keywords (7칸, 칸마다 하나씩)
 
 | # | 키워드 |
 |---|---|
-| 1 | coloring book for kids ages 6-8 travel |
+| 1 | coloring book for kids ages 4-8 travel |
 | 2 | storybook coloring book for kids 8-12 |
 | 3 | usa coloring book for children |
 | 4 | cute food characters coloring book |
@@ -71,8 +72,8 @@ A great gift for birthdays, holidays and road trips. The adventure continues in 
 | Trim size | 8.5 x 8.5 in |
 | Bleed settings | **No Bleed** (속지) |
 | Paperback cover finish | Glossy (아동서 선호) |
-| Manuscript | `interior.pdf` (56쪽, 양면) |
-| Cover | Upload a cover you already have → `cover.pdf` (책등 56쪽 기준) |
+| Manuscript | `interior.pdf` (58쪽, 양면, 지도 1쪽 추가 후 — 재생성 시 출력된 쪽수로 수정) |
+| Cover | Upload a cover you already have → `cover.pdf` (책등은 최종 쪽수 기준으로 재생성) |
 | AI-generated content | **Yes** → Images: AI-generated (Canva), Text: AI-assisted로 사실대로 체크 |
 
 ## 6. Pricing

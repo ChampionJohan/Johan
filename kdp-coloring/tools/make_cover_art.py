@@ -68,7 +68,7 @@ def front(art, title, subtitle, out, lettered=False):
 def band(img, d, out):
     # 하단 띠
     fb = font(FONT_R, 78)
-    line = "A Storybook Coloring Book  ·  Ages 6-14"
+    line = "A Storybook Coloring Book  ·  Ages 4-14"
     y = H - SAFE - 70
     tw = d.textlength(line, font=fb)
     d.rounded_rectangle([W / 2 - tw / 2 - 60, y - 70, W / 2 + tw / 2 + 60, y + 70], 70, fill="white", outline="#1E2A5A", width=8)
@@ -82,7 +82,7 @@ def back(book, thumbs, out, color="#BDE0FE"):
     x0 = SAFE + 40
     d.text((x0, SAFE + 40), "Color, read and travel!", font=font(FONT_B, 120), fill="#1E2A5A")
     d.rounded_rectangle([W - SAFE - 620, SAFE + 30, W - SAFE - 40, SAFE + 170], 70, fill="#E63946")
-    d.text((W - SAFE - 330, SAFE + 100), "Ages 6-14", font=font(FONT_B, 80), fill="white", anchor="mm")
+    d.text((W - SAFE - 330, SAFE + 100), "Ages 4-14", font=font(FONT_B, 80), fill="white", anchor="mm")
     fb, y = font(FONT_R, 62), SAFE + 230
     for ln in BLURB:
         d.text((x0, y), ln, font=fb, fill="#1E2A5A")

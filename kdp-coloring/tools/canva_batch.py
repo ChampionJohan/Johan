@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scenes.md → Canva generate-image 용 짧은 프롬프트 + 참조 시트 ID (장면별 JSON 줄)."""
 import json, re, sys
-STYLE = ("Black and white coloring book page for kids ages 6-14, square 1:1, keep each character exactly like the reference line-art sheets. "
+STYLE = ("Black and white coloring book page for kids ages 4-14, square 1:1, keep each character exactly like the reference line-art sheets. "
          "Thick bold clean black outlines of uniform thickness, large simple shapes with big open areas that are easy to color, "
          "simple background with at most 5 big objects, no patterns on fabric, seats or walls, no tiny repeated textures, "
          "no shading, no gray, no color fill, pure white background, rounded rectangle border frame, absolutely no letters, words, numbers or logos.")

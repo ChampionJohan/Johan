@@ -1,6 +1,6 @@
 # 파트 4-01 "Kapi's World Trip: USA" — 50장 장면 목록
 
-**줄거리**: 한국 간식 친구 4명(김미, 바나, 페피, 라미)이 미국에 사는 카피·코코 쌍둥이 남매를 찾아오며 세계 일주가 시작됩니다. 카피는 동네 친구 팬케이크 **패니(Panny)**와 함께 친구들을 맞이하고, 고향 미국의 뉴욕, 미식축구 경기장, 서부 국립공원, 미국의 명절과 문화를 차례로 경험합니다. 마지막 장은 다음 나라 영국을 예고합니다.
+**줄거리**: 한국 간식 친구 4명(김미, 바나, 페피, 라미)이 미국에 사는 카피·코코 쌍둥이 남매를 찾아오며 세계 일주가 시작됩니다. 카피는 동네 친구 팬케이크 **패니(Panny)**와 함께 친구들을 맞이하고, 고향 미국의 뉴욕, 미식축구 경기장, 서부 국립공원, 미국의 명절과 문화를 차례로 경험합니다. 마지막 장은 다음 나라 한국을 예고합니다.
 
 **새 친구**: 패니 (Panny) · 팬케이크 3단 몸통 치어리더, 생크림 머리+딸기, 별 폼폼, 명랑한 성격 (미식축구 응원 담당)
 **대상**: 어린이·청소년 (8~14세). 선은 굵게, 색칠 칸은 크게.
@@ -13,8 +13,8 @@
 | 1. 뉴욕 도착 | 01~08 | 비행기, 패니 마중, 자유의 여신상, 택시, 센트럴파크, 피자, 브루클린 다리, 박물관 |
 | 2. 미식축구 | 09~20 | 공 모양, 테일게이트 파티, 보호 장비, 터치다운, 하프타임 쇼, 마스코트 |
 | 3. 서부 자연 | 21~32 | 그랜드캐니언, 옐로스톤, 들소, 캠핑, 세쿼이아, 금문교, 66번 도로, 옥수수밭 |
-| 4. 미국 문화 | 33~44 | 추수감사절, 독립기념일, 할로윈 호박, 스쿨버스, 다이너, 우주센터, 재즈, 흰머리수리 |
-| 5. 작별 | 45~50 | 기념품, 엽서, 해변 노을, 공항 작별, 다음 나라 영국 |
+| 4. 미국 문화 | 33~44 | 추수감사절, 독립기념일, 성탄 트리, 스쿨버스, 다이너, 우주센터, 재즈, 흰머리수리 |
+| 5. 작별 | 45~50 | 기념품, 엽서, 해변 노을, 공항 작별, 다음 나라 한국 |
 
 | # | 장면 | 등장 | 프롬프트 (장면 부분, 영문) | Kapi Asks (질문) | 답 | Story (English) |
 |---|---|---|---|---|---|---|
@@ -49,10 +49,10 @@
 | 29 | 서핑 해변 | 카피, 페피 | `sunny beach with waves, surfboards, Peppy riding a small wave` | Where does surfing come from? | Long ago from Hawaii and the Pacific islands! | Peppy rides his very first wave! "Surf's up!" |
 | 30 | 66번 도로 자동차 여행 | 전원 | `old-style convertible car on a long desert road, road signs with simple shapes, friends waving` | What is Route 66? | A famous old highway from Chicago to Los Angeles! | The friends drive down old Route 66. Hello, desert! |
 | 31 | 옥수수밭 미로 | 카피, 바나 | `tall corn maze with paths, a scarecrow, Kapi and Bana finding the way` | Which state grows the most corn? | Iowa! | Kapi and Bana are lost in a corn maze. Which way is out? |
-| 32 | 로데오 구경 | 카피, 패니 | `small ranch arena with a wooden fence, cowboy hats, a friendly horse, Kapi wearing a cowboy hat` | Why do cowboys wear wide hats? | To shade their faces from the hot sun! | Kapi puts on a cowboy hat and meets a friendly horse at the ranch. |
-| 33 | 추수감사절 식탁 | 전원, 패니 | `big family dinner table with a roast turkey, pies, corn and autumn leaves` | When is Thanksgiving in the USA? | On the fourth Thursday of November! | Happy Thanksgiving! Everyone shares turkey and pie and says what they are thankful for. |
+| 32 | 버몬트 시골 하얀 교회 | 카피, 패니 | `small white wooden country church with a tall steeple and a bell, big autumn maple trees, a simple path, Kapi and Panny walking and waving` | Which state is famous for its red and orange fall leaves? | Vermont, in New England! | Ding, dong! On Sunday morning, the bell of a little white church rings. Kapi and Panny walk under bright fall leaves. |
+| 33 | 추수감사절 식탁 | 전원, 패니 | `big family dinner table with a roast turkey, pies, corn and autumn leaves` | When is Thanksgiving in the USA? | On the fourth Thursday of November! | Happy Thanksgiving! Before dinner, everyone holds hands and gives thanks. Then they share turkey and pie. |
 | 34 | 독립기념일 불꽃놀이 | 카피, 페피 | `night sky with fireworks over a park, picnic blankets, Peppy with sparklers` | Why are there fireworks on July 4th? | To celebrate Independence Day, the country's birthday! | On the Fourth of July, fireworks fill the night sky. Peppy waves a sparkler! |
-| 35 | 할로윈 호박 조각 | 카피, 김미 | `table with pumpkins carved with smiling faces, autumn leaves, Kimmy scooping seeds` | What is a jack-o'-lantern? | A pumpkin carved with a face and lit from inside! | Kimmy scoops the seeds out of a pumpkin. Soon it will be a smiling jack-o'-lantern! |
+| 35 | 성탄절 트리와 구유 | 카피, 김미 | `cozy living room with a big Christmas tree with a star on top, a small simple nativity set with a baby in a manger on a low table, a few wrapped presents, Kapi lifting Kimmy up to place the star` | What goes on top of many Christmas trees? | A shining star! | Merry Christmas! Kapi lifts Kimmy up to put the star on the tree. Next to it is a little manger. |
 | 36 | 노란 스쿨버스 | 카피, 바나 | `classic yellow school bus at a stop, kids with backpacks, Bana waving goodbye` | Why are school buses yellow? | Yellow is easy to see, even early in the morning! | A yellow school bus stops on the street. Bana waves to the kids. |
 | 37 | 다이너에서 밀크셰이크 | 카피, 라미 | `retro diner booth with a jukebox, milkshakes with cherries, Rami sipping` | What is a diner? | A cozy restaurant serving pancakes, burgers and milkshakes! | Kapi and Rami sip milkshakes at a diner. The jukebox plays a happy song. |
 | 38 | 메이플 시럽 만들기 | 카피, 패니 | `maple tree forest with buckets on the trees, a steaming pot, Panny stirring` | Where does maple syrup come from? | Sap from maple trees, boiled until thick and sweet! | Panny shows the friends how maple syrup is made. It smells so sweet! |
@@ -66,5 +66,5 @@
 | 46 | 한국으로 보내는 엽서 | 카피, 김미 | `cafe table with postcards and stamps, Kapi writing with a pen` | How many time zones does the mainland USA have? | Four! | Kapi writes a postcard to friends back in Korea. "America is amazing!" |
 | 47 | 서부 해변 노을 | 전원, 패니 | `sunset over the ocean, palm trees, friends sitting together on the sand` | Which ocean is on the west coast of the USA? | The Pacific Ocean! | The friends watch the sun set over the ocean. What a wonderful trip! |
 | 48 | 공항에서 패니와 작별 | 전원, 패니 | `airport gate, Kapi and Coco with packed backpacks joining the trip, friends hugging Panny goodbye, a big window with a plane` | What is the biggest state in the USA? | Alaska! | Everyone hugs Panny goodbye. Kapi and Coco pack their bags. They are joining the trip! |
-| 49 | 다음 나라로 출발 | 전원 | `inside an airplane, friends looking at a world map with a dotted line to an island country` | Which ocean will Kapi fly over to get to England? | The Atlantic Ocean! | The friends look at the world map. The next country is across the ocean! |
-| 50 | 꿈 — 런던의 근위병 | 카피 | `Kapi sleeping on the plane, a dream bubble showing a royal guard with a tall fluffy hat and a red double-decker bus` | What tall fluffy hats do London's royal guards wear? | Bearskin hats! See you in England! | Kapi falls asleep on the plane and dreams of London. See you in England! |
+| 49 | 다음 나라로 출발 | 전원 | `inside an airplane, friends looking at a world map with a dotted line to an island country` | How long is the flight from New York to Seoul? | About 14 to 15 hours! | The friends look at the world map. The next stop is Korea, home of Kimmy, Bana, Peppy and Rami! |
+| 50 | 꿈 — 한국 | 카피 | `Kapi sleeping on the plane, a dream bubble showing a Korean palace gate with a curved roof and a bowl of bibimbap` | What is Korea's colorful mixed rice dish called? | Bibimbap! See you in Korea! | Kapi falls asleep on the plane and dreams of Korea. See you in Korea! |
