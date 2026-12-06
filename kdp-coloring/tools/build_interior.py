@@ -177,26 +177,25 @@ def draw_combined(c, img, story, q, a, dotted=False):
         c.setStrokeColorRGB(0, 0, 0)
         c.setLineWidth(1.2)
         if dotted:
-            # 그림은 그대로 두고, 상자 테두리와 글씨만 점선(외곽선)으로 → 밑 그림이 다 보임
-            c.setDash(4, 3)
+            # 그림은 그대로 두고, 상자 테두리만 흐린 점선 → 밑 그림 선이 잘 보임
+            c.saveState()
+            c.setStrokeColorRGB(0.72, 0.72, 0.72); c.setLineWidth(0.8); c.setDash(3, 3)
             c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=0)
-            c.setDash()
+            c.restoreState()
         else:
             c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=1)
         ty = oy + yy + h - 0.11 * inch
         for ln, f, sz in lines:
             ty -= sz
             x0 = ox + xx + width / 2 - stringWidth(ln, f, sz) / 2
-            if dotted:  # 속이 빈 점선 글씨 (색칠도 가능)
+            if dotted:  # 글자 둘레에만 얇은 흰 테두리 → 그림 선 위에서도 읽힘
                 c.saveState()
-                c.setStrokeColorRGB(0, 0, 0); c.setLineWidth(0.7); c.setDash(1.2, 0.9)
                 t = c.beginText(x0, ty); t.setFont(f, sz); t.setTextRenderMode(1)
-                t.textLine(ln); c.drawText(t)
+                c.setStrokeColorRGB(1, 1, 1); c.setLineWidth(2.2); t.textLine(ln); c.drawText(t)
                 c.restoreState()
-            else:
-                c.setFillColorRGB(0, 0, 0)
-                c.setFont(f, sz)
-                c.drawString(x0, ty, ln)
+            c.setFillColorRGB(0, 0, 0)
+            c.setFont(f, sz)
+            c.drawString(x0, ty, ln)
             ty -= sz * 0.25
 
 
