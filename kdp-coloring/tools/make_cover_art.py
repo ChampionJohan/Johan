@@ -23,18 +23,16 @@ BLURB = [
     "four snack friends from Korea to America!",
     "Visit New York and the White House, make a movie",
     "in Hollywood, camp at the Grand Canyon and more.",
-    "",
-    "On every page: READ the friends' story, ANSWER",
-    "Kapi's question, then COLOR the picture!",
-    "",
+]
+FEATURES = "COLOR  \u00b7  READ  \u00b7  ANSWER!"
+FEATURES2 = "On every page: read the story, answer Kapi's question, then color!"
+BULLETS = [
     "- 50 big coloring pages with simple, bold lines",
     "- A short story on every page (the hint is inside!)",
     "- \"Kapi Asks!\" questions about the USA to answer",
     "- An answer key on the last page",
     "- A USA map and flag to color",
 ]
-FEATURES = "COLOR  ·  READ  ·  ANSWER!"
-FEATURES2 = "50 Coloring Pages  ·  Story & Q&A on Every Page  ·  Ages 4-14"
 
 
 def font(path, size):
@@ -55,8 +53,8 @@ def fit_text(d, text, path, max_w, start):
 def front(art, title, subtitle, out, lettered=False):
     img = ImageOps.fit(Image.open(art).convert("RGB"), (W, H), Image.LANCZOS)
     d = ImageDraw.Draw(img)
-    if lettered:  # 제목이 그림에 이미 그려진 경우: 그림 + 아래쪽 '이 책에 무엇이 있나' 띠
-        return features(img, d, out)
+    if lettered:  # 제목이 그림에 이미 그려진 경우: 재단 때 잘리지 않도록 안전선 안에 넣는다
+        return framed(art, out)
     inner = W - 2 * SAFE
     ft = fit_text(d, title, FONT_B, inner, 260)
     outlined(d, (W // 2, SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
@@ -80,16 +78,23 @@ def band(img, d, out):
     img.save(out, dpi=(300, 300))
 
 
-def features(img, d, out):
-    """앞표지 하단: 드로잉·이야기·질문/답이 들어 있음을 독자가 바로 알도록 2줄 띠."""
-    f1, f2 = font(FONT_B, 112), font(FONT_R, 62)
-    w = max(d.textlength(FEATURES, font=f1), d.textlength(FEATURES2, font=f2)) + 140
-    y1 = H - SAFE - 40
-    y0 = y1 - 270
-    d.rounded_rectangle([W / 2 - w / 2, y0, W / 2 + w / 2, y1], 60, fill="white", outline="#1E2A5A", width=10)
-    outlined(d, (W // 2, y0 + 95), FEATURES, f1, "#E63946", "white", 4)
-    d.text((W // 2, y0 + 205), FEATURES2, font=f2, fill="#1E2A5A", anchor="mm")
-    img.save(out, dpi=(300, 300))
+def framed(art, out):
+    """앞표지: 그림 전체를 재단선 안쪽 0.25\" 안전 영역에 넣고, 바깥은 같은 그림을 흐리게 깔아 블리드를 채운다.
+    앞표지 반쪽 기준 좌표: 왼쪽 = 책등(블리드 없음), 위·아래·오른쪽 = 블리드 0.125\"."""
+    from PIL import ImageFilter
+    src = Image.open(art).convert("RGB")
+    bg = ImageOps.fit(src, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), "white"), 0.35)
+    x0, y0 = 75, BLEED + 75                    # 책등 쪽 0.25", 위쪽 블리드+0.25"
+    side = min(W - BLEED - 75 - x0, H - 2 * (BLEED + 75))
+    x0 = x0 + (W - BLEED - 75 - x0 - side) // 2
+    pic = ImageOps.fit(src, (side, side), Image.LANCZOS)
+    m = Image.new("L", (side, side), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, side, side], 60, fill=255)
+    d = ImageDraw.Draw(bg)
+    d.rounded_rectangle([x0 - 14, y0 - 14, x0 + side + 14, y0 + side + 14], 72, fill="white")
+    bg.paste(pic, (x0, y0), m)
+    bg.save(out, dpi=(300, 300))
 
 
 def back(book, thumbs, out, color="#BDE0FE"):
@@ -103,13 +108,27 @@ def back(book, thumbs, out, color="#BDE0FE"):
     for ln in BLURB:
         d.text((x0, y), ln, font=fb, fill="#1E2A5A")
         y += 84
-    # 속지 미리보기 4장 한 줄 (아래쪽 바코드 자리와 겹치지 않음)
-    t = 540
+    # COLOR · READ · ANSWER 띠 (책 사용법)
+    y += 30
+    f1 = font(FONT_B, 104)
+    bw = d.textlength(FEATURES, font=f1) + 100
+    d.rounded_rectangle([x0, y, x0 + bw, y + 150], 75, fill="white", outline="#E63946", width=10)
+    d.text((x0 + bw / 2, y + 75), FEATURES, font=f1, fill="#E63946", anchor="mm")
+    y += 175
+    d.text((x0, y), FEATURES2, font=font(FONT_B, 60), fill="#1E2A5A")
+    y += 110
+    for ln in BULLETS:
+        d.text((x0, y), ln, font=fb, fill="#1E2A5A")
+        y += 84
+    # 속지 미리보기 4장: 바코드 자리(오른쪽 아래 2" x 1.2", 안전선 0.25" 안쪽) 위에서 끝나게
+    barcode_top = H - BLEED - 75 - 360
+    t = min(480, (W - 75 - x0 - 3 * 34) // 4, barcode_top - 50 - (y + 40))
     for i, n in enumerate(thumbs[:4]):
         p = Image.open(os.path.join(book, "pages", f"{n}.png")).convert("RGB").resize((t, t), Image.LANCZOS)
-        px_, py_ = x0 + i * (t + 34), y + 60
+        px_, py_ = x0 + i * (t + 34), y + 40
         d.rounded_rectangle([px_ - 10, py_ - 10, px_ + t + 10, py_ + t + 10], 30, fill="white")
         img.paste(p, (px_, py_))
+    assert y + 40 + t + 10 < barcode_top, "미리보기가 바코드 자리와 겹칩니다"
     img.save(out, dpi=(300, 300))
 
 
