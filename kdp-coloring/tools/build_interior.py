@@ -179,6 +179,13 @@ def draw_combined(c, img, story, q, a, dotted=False):
         if dotted:
             # 그림은 그대로 두고, 상자 테두리만 흐린 점선 → 밑 그림 선이 잘 보임
             c.saveState()
+            # 반투명 흰 바탕: 밑 그림 선은 연하게 보이고 글씨가 또렷해짐
+            c.setFillColorRGB(1, 1, 1); c.setFillAlpha(0.6)
+            c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=0, fill=1)
+            c.setFillAlpha(1)
+            # 오른쪽 아래 옅은 그림자 → 상자에 살짝 명암
+            c.setStrokeColorRGB(0.75, 0.75, 0.75); c.setLineWidth(2.2)
+            c.roundRect(ox + xx + 1.6, oy + yy - 1.6, width, h, 9, stroke=1, fill=0)
             c.setStrokeColorRGB(0.45, 0.45, 0.45); c.setLineWidth(1.0); c.setDash(3, 3)
             c.roundRect(ox + xx, oy + yy, width, h, 9, stroke=1, fill=0)
             c.restoreState()
