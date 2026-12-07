@@ -53,3 +53,7 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 - F2 food style (큰 둥근 배추 머리+작은 도복 몸): MAHdFfT11mg
 - F3 cabbage body (배추 통째 몸+머리띠): MAHdFdCEmTg
 - F2 line sheet (엄지척·발차기·인사): MAHdFayClN4
+
+## I 조합안 (사용자 참고: 배추 몸 + 초록/빨강 반반 잎 머리)
+- color: MAHdFVAmSk0
+- line: MAHdFbQvJxM
