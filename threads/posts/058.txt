@@ -1,0 +1,32 @@
+오늘의 투자 공부 | 가짜 ROE 구별법
+#ROE함정
+
+ROE가 높다고 무조건 좋은 기업은 아닙니다. 분자(순이익)를 키우거나 분모(자본)를 줄여서도 높일 수 있기 때문입니다.
+
+주의할 경우
+• 비용 절감: 매출은 그대로인데 인력·연구개발비를 줄여 순이익만 늘리면 단기적으로 ROE가 오르지만 기업은 약해집니다.
+• 일회성 이익: 땅을 팔아 번 돈 등은 그해만의 순이익입니다. ROE가 꾸준한지 봐야 합니다.
+• 부채 증가: 빚을 늘리면 자본이 줄어 ROE가 높게 나옵니다.
+• 배당·자사주로 자본 줄이기: 배당으로 자본을 줄이면 순이익이 그대로여도 ROE가 오릅니다.
+
+기업이 커지면 자본이 늘어 ROE는 자연히 낮아집니다. 몸집이 커지는데도 ROE가 유지된다면 정말 좋은 기업입니다.
+
+좋은 ROE 체크: ① 높다 ② 매출이 함께 늘고 ③ 배당이 과하지 않으며 ④ 부채가 아닌 사업으로 만든 것인가. 2026년 증권사 전망에서는 코스피 ROE가 높다고 하지만 반도체 쏠림 영향이 커서 종목별로 확인해야 합니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Spotting a Fake ROE
+#ROETrap
+
+A high ROE is not automatically a good company. You can raise it by boosting the numerator (net income) or shrinking the denominator (equity).
+
+Watch for
+• Cost cutting: with flat sales, trimming staff or R&D lifts profit and ROE short term but weakens the firm.
+• One-off gains: money from selling land counts for one year only. Check that ROE is steady.
+• More debt: borrowing reduces equity, so ROE looks higher.
+• Shrinking equity through dividends or buybacks: paying out equity raises ROE even if profit is flat.
+
+As a company grows, equity grows and ROE naturally slips. If ROE holds while the firm gets bigger, it is a genuinely good company.
+
+Checklist: ① high, ② sales growing too, ③ dividends not excessive, ④ built by the business rather than by debt. In 2026, brokers say KOSPI ROE is high, but chip stocks drive that, so check company by company.
