@@ -19,19 +19,19 @@ FONT_R = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 BLURB = [
     "A Storybook Coloring Book",
     "",
-    "Kapi the capybara and his twin sister Coco welcome",
-    "four snack friends from Korea to America!",
-    "Visit New York and the White House, make a movie",
-    "in Hollywood, camp at the Grand Canyon and more.",
+    "Four snack friends take Kapi the capybara and his twin",
+    "sister Coco home to Korea, with taekwondo cabbage Bechu!",
+    "Visit Seoul's palace, cook kimchi, then travel to",
+    "Gyeongju, Busan and Jeju Island and more.",
 ]
 FEATURES = "COLOR  \u00b7  READ  \u00b7  ANSWER!"
 FEATURES2 = "On every page: read the story, answer a friend's question, then color!"
 BULLETS = [
     "- 50 big coloring pages with simple, bold lines",
     "- A short story on every page (the hint is inside!)",
-    "- \"Friends Ask!\" questions about the USA to answer",
+    "- \"Friends Ask!\" questions about Korea to answer",
     "- An answer key on the last page",
-    "- A USA map and flag to color",
+    "- A Korea map and flag to color",
     "- Single-sided pages: no bleed-through",
 ]
 
