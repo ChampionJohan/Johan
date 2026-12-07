@@ -291,6 +291,9 @@ def swap_kapi(img, region, seed, name, hs=1.0, k=15, extra=(), after_erase=None,
         paste_intro(img, name, cx, bottom, int(h))
 
 
+# 오려 붙인 친구는 정면 차렷 자세뿐이라 서로 바라보는 원래 그림보다 생동감이 떨어짐 → 쓰지 않음.
+# 카피를 줄일 쪽은 prompts_swap.md 로 새로 그려 받아 pages/orig 에 넣는다. (필요하면 쪽 번호를 USE_SWAPS 에)
+USE_SWAPS = set()
 SWAPS = {   # 쪽: (카피 둘레 상자, 카피 얼굴 안 한 점, 새 친구, 키 비율)
     "07": ((130, 150, 600, 1060), (332, 442), "Coco", 1.0),
     "08": ((20, 440, 540, 1232), (230, 610), "Coco", 1.0),
@@ -377,8 +380,6 @@ FIXES = {
     "18": fix18,
     "13": lambda im: (cv2.ellipse(im, (955, 792), (38, 34), 0, 0, 360, 255, -1),   # 겹친 바나 발끝 정리
                       strawberry(im, 955, 808, w=64, h=66)),     # 패니 머리 생크림 위 딸기
-    "27": lambda im: [cv2.line(im, a, b, 0, 5, cv2.LINE_AA) for a, b in
-                      [((150, 762), (126, 732)), ((136, 788), (104, 778)), ((176, 746), (170, 712))]],   # 놀람 표시
     "05": fix05,
 }
 
@@ -396,7 +397,7 @@ def main():
         im = cv2.imread(src, cv2.IMREAD_GRAYSCALE)
         clean_gray(im)
         clear_gray_fill(im)
-        if n in SWAPS:
+        if n in SWAPS and n in USE_SWAPS:
             swap_kapi(im, *SWAPS[n])
         if n in FIXES:
             FIXES[n](im)
