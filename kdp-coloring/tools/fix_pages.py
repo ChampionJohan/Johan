@@ -178,14 +178,14 @@ def fix05(img):
     R[(R >= 22) & (R < 235)] = 255
 
 
-def marshmallow(img, c, ang, w=46, h=36, lw=6):
+def marshmallow(img, c, ang, w=46, h=36, lw=6, rad=9):
     """둥근 모서리 사각 마시멜로(흰 바탕 + 테두리)."""
     big = np.zeros((200 * K, 200 * K), np.uint8)
     rect = ((100 * K, 100 * K), (w * K, h * K), ang)
     box = cv2.boxPoints(rect).astype(np.int32)
     fill = np.zeros_like(big)
     cv2.fillPoly(fill, [box], 255)
-    r = 9 * K
+    r = rad * K
     fill = cv2.morphologyEx(fill, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r, 2 * r)))
     edge = cv2.subtract(fill, cv2.erode(fill, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (lw * K, lw * K))))
     fill = cv2.resize(fill, (200, 200), interpolation=cv2.INTER_AREA)
@@ -199,7 +199,7 @@ def fix25(img):
     # Jjinny: 꼬치 끝에 마시멜로가 빠지고 옆에 조각(d 모양)만 남음 → 마시멜로 그림 / 볼 옆 물방울 지움
     erase_small(img, 462, 938, 500, 982)
     erase_small(img, 539, 1018, 558, 1050)
-    marshmallow(img, (488, 968), 60, w=58, h=46, lw=12)       # 다른 친구들처럼 굵고 크게
+    marshmallow(img, (488, 968), 60, w=58, h=46, lw=12, rad=16)       # 다른 친구들처럼 굵고 크게
 
 
 def paste_char(img, box, x0, y0, h, flip=False, right=None, xy=None):
@@ -413,9 +413,9 @@ def fix25_more(img, pre):
     cv2.line(img, (839, 578), (818, 560), 255, 11)          # 위쪽 옛 꼬치 조각(꼬치가 2개로 보임) 지움
     # 김미 마시멜로: 주먹에서 불 쪽으로(이전 위치 그대로), 굵기만 다른 친구들과 같게
     line(img, [(850, 604), (806, 640), (774, 666)], 10)
-    marshmallow(img, (752, 684), -40, w=58, h=46, lw=12)
+    marshmallow(img, (752, 684), -40, w=58, h=46, lw=12, rad=16)
     # 코코의 마시멜로가 오른손(꼬치) 바로 앞 바닥에 '톡' 떨어짐
-    marshmallow(img, (492, 728), 18, w=52, h=42, lw=12)
+    marshmallow(img, (492, 728), 18, w=52, h=42, lw=12, rad=15)
     for a, b in (((462, 708), (452, 700)), ((460, 730), (448, 730)), ((522, 708), (532, 700))):
         line(img, [a, b], 5)
     # 코코 표정: 어떡해~ (걱정 눈썹 + 동그란 입 + 땀방울)
@@ -541,7 +541,7 @@ def fix13_shoe(img):
     img[802:866, 180:286] = 255
     img[802:866, 176:292] = np.minimum(img[802:866, 176:292], src)
     img[788:802, 254:264] = 255                              # 옛 오른발 다리선 남은 조각
-    line(img, [(258, 786), (270, 795), (283, 806)], 7)        # 다리 옆선을 치마까지 이음(왼발과 같게)
+    line(img, [(283, 808), (281, 790), (279, 772)], 7)        # 다리 옆선을 치마까지 곧게 이음(왼발과 같게)
 
 
 _pre25 = [None]
