@@ -17,3 +17,10 @@
 | 14 | MAHdFkNEZWA | 동상 얼굴이 카피 같음 → 재생성 검토 |
 | 15 | MAHdFqOnfbs | 미리보기 |
 | 16 | MAHdFqRhn6w | 미리보기 |
+| 17 | MAHdFpuJv2A | 미리보기 |
+| 18 | MAHdFlvmp2E | 미리보기 |
+| 19 | MAHdFuqe2QQ | 미리보기 |
+| 20 | MAHdFlMD12M | 미리보기 |
+| 21 | MAHdFvI_YAI | 미리보기 |
+| 03 재생성 | MAHdFkaK5tU | 간판 비움, 미리보기 |
+| 14 재생성 | MAHdFgoGIRA | 사람 왕 동상, 미리보기 |
