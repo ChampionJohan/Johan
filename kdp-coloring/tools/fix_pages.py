@@ -181,10 +181,27 @@ def paste_char(img, box, x0, y0, h, flip=False, right=None):
 PANNY = (800, 700, 1235, 1168)
 
 
+def paste_cutout(img, name, x0, y0, h):
+    """characters/cutouts/<name>.png (+ _mask) 를 높이 h 로 키워 붙인다. 윤곽 안은 흰색으로 덮음."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    c = cv2.imread(os.path.join(root, "characters", "cutouts", name + ".png"), cv2.IMREAD_GRAYSCALE)
+    m = cv2.imread(os.path.join(root, "characters", "cutouts", name + "_mask.png"), cv2.IMREAD_GRAYSCALE)
+    sc = h / c.shape[0]
+    c = cv2.resize(c, None, fx=sc, fy=sc, interpolation=cv2.INTER_CUBIC)
+    c = cv2.GaussianBlur(c, (3, 3), 0)
+    clean_gray(c, 60, 190)                                   # 키운 그림 선을 또렷하게
+    c = cv2.erode(c, np.ones((2, 2), np.uint8))              # 선 굵기를 그림에 맞춤
+    m = cv2.resize(m, (c.shape[1], c.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+    H, W = c.shape
+    reg = img[y0:y0 + H, x0:x0 + W]
+    reg[m[:reg.shape[0], :reg.shape[1]]] = 255
+    reg[:] = np.minimum(reg, c[:reg.shape[0], :reg.shape[1]])
+
+
 def fix41(img):
     straw(img, (248, 702), 78)
     erase_small(img, 1110, 420, 1220, 640, max_area=6000)     # 패니 자리의 음표
-    paste_char(img, PANNY, 0, 335, 340, right=1245)                      # 패니가 퍼레이드에 합류
+    paste_cutout(img, "panny_cheer", 1000, 288, 385)          # 패니가 퍼레이드에 합류(응원 자세)
 
 
 def fix18(img):
