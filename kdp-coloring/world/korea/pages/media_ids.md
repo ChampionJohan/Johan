@@ -31,3 +31,8 @@
 | 26 | MAHdFgltNY0 | 1600px (test/26A_v4.png) |
 | 27 | MAHdFgGrE4Y | 미리보기 |
 | 27 재생성 | MAHdFk6MFaI | 바나 올린 다리 추가, 1600px 확인 (prev/27.png) |
+| 28 | MAHdFlUfM9o | 빈 깃발 → 태극기 합성 필요 |
+| 29 | MAHdFri1DYo | 라미 다리 확인 필요 |
+| 30 | MAHdFkFFHgM | 미리보기 |
+| 31 | MAHdFjey5DQ | 미리보기 |
+| 32 | MAHdFmGqtbw | 미리보기 |
