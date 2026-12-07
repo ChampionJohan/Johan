@@ -408,6 +408,29 @@ def intro_page(c):
     return True
 
 
+def guest_page(c, book):
+    """특별 게스트 소개 쪽: <book>/guest.txt (1행 이름, 2행 한 줄 소개, 나머지 줄 설명) + 그림 characters/faces/<이름>.png"""
+    gp = os.path.join(book, "guest.txt")
+    if not os.path.exists(gp):
+        return False
+    lines = [l.strip() for l in open(gp, encoding="utf-8") if l.strip()]
+    name, tag, rest = lines[0], lines[1], lines[2:]
+    pic = os.path.join(CHAR_DIR, "faces", name + ".png")
+    centered(c, "Special Guest!", TRIM - MARGIN - 0.45 * inch, 30, "Kid-Bold")
+    centered(c, name, TRIM - MARGIN - 0.95 * inch, 24, "Kid-Bold")
+    centered(c, tag, TRIM - MARGIN - 1.3 * inch, 13)
+    img = clean_lineart(pic)
+    iw, ih = img.size
+    box = ART - 0.2 * inch
+    sc = min(box / iw, (TRIM - 2 * MARGIN - 3.4 * inch) / ih)
+    c.drawImage(ImageReader(img), (TRIM - iw * sc) / 2, MARGIN + 1.2 * inch, iw * sc, ih * sc)
+    y = MARGIN + 0.85 * inch
+    for l in rest:
+        centered(c, l, y, 12)
+        y -= 0.24 * inch
+    return True
+
+
 def answer_key(c, items, blank):
     """책 뒤 정답 쪽: 아이가 'My answer' 칸에 쓴 답을 맞춰 보는 곳 (2단)."""
     top = TRIM - MARGIN - 0.75 * inch
@@ -581,6 +604,10 @@ def main():
         color_test(c)  # 색 테스트를 앞쪽에: 책을 받자마자 색을 시험해 볼 수 있게
         blank(); blank()
     if intro_page(c):  # 모든 책 공통: 캐릭터 소개
+        blank()
+        if a.single:
+            blank()
+    if guest_page(c, a.book):  # 나라별 특별 게스트 소개 (guest.txt 가 있을 때)
         blank()
         if a.single:
             blank()
