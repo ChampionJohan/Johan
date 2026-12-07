@@ -79,4 +79,4 @@ no color fill, pure white background, no text
 
 ## 다른 캐릭터에도 같은 방식 적용
 
-`characters.md`의 캐릭터 문장을 "카피 DNA" 자리에 넣고 A → D 순서로 똑같이 만듭니다. 1권에 필요한 캐릭터는 카피, 김미, 바나, 호토, 라미 5명입니다.
+`characters.md`의 캐릭터 문장을 "카피 DNA" 자리에 넣고 A → D 순서로 똑같이 만듭니다. 1권에 필요한 캐릭터는 카피, 김미, 바나, 찌니, 라미 5명입니다.

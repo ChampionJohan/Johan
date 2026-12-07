@@ -15,7 +15,7 @@ DNA = {
     "카피": "Kapi: a chubby round capybara kid (clearly a capybara, not a bear: a long wide rectangular snout with a big flat nose, tiny round ears on top) with short stubby legs, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap",
     "김미": "Kimmy: a cute soft triangle rice ball girl with very rounded corners, a big red ribbon bow and a small salmon-bun tuft on top, a pleated seaweed skirt wrapped around the lower half, big round sparkling eyes, rosy cheeks, tiny arms holding a small triangle guide flag, mary-jane shoes",
     "바나": "Bana: a snowman-shaped girl made of two stacked parts (an egg-shaped oval head, a round chubby body), pale banana-yellow color, half-moon smiling eyes and rosy cheeks, a small traditional Korean hanok roof with red roof tiles on top of the head, a bright yellow bendy straw poking out of the roof like a chimney, a banana-shaped hairpin, a hanbok skirt, a norigae tassel, Korean flower-pattern rubber shoes (kkotgomusin)",
-    "호토": "Hotto: a BOY, a round chubby baby chick with a warm red body, a puff of white curly steam rising from the top of the head (steam, never fire or flame), big sparkling eyes, a small yellow beak, tiny wings with a white wristband, mismatched high-top sneakers: left red, right blue",
+    "찌니": "Jjinny: a BOY, a round chubby baby chick with a warm red body, a puff of white curly steam rising from the top of the head (steam, never fire or flame), big sparkling eyes, a small yellow beak, tiny wings with a white wristband, mismatched high-top sneakers: left red, right blue",
     "라미": "Rami: a laid-back BOY, a round ball of wavy ramen noodles with a cute face, thick bold eyebrows, a mischievous grin, the noodles hanging down like reggae dreadlocks, a yellow pot lid worn on top like a tilted beret, a fried egg hair clip, chopsticks tucked in the noodles, a wide cheerful grin, red sandals with white socks",
     "코코": "Coco, Kapi's twin sister: a chubby round capybara girl (long wide rectangular snout, tiny round ears) with a pink backwards baseball cap, a side ponytail with a scrunchie, a denim overall dress over a striped tee, pink high-top sneakers, a heart-shaped crossbody bag",
     "떡이·볶이": "Tteoki and Bokki: two small cylindrical rice cake twins with sauce-red cheeks and playful grins",
@@ -24,7 +24,7 @@ DNA = {
     "패니": "Panny: an American cheerleader girl whose body is a stack of three fluffy pancakes, a puffy whipped cream hairdo with a strawberry on top like a tiny hat, big bright eyes and a big smile, a blue-and-white cheerleader skirt with a white star, star pom-poms, white sneakers with red laces",
     "호떡 할아버지": "Grandpa Hotteok: a flat round pancake grandpa with a honey drip mustache, small round glasses and a vest",
 }
-ALL = ["카피", "코코", "김미", "바나", "호토", "라미"]
+ALL = ["카피", "코코", "김미", "바나", "찌니", "라미"]
 
 
 def main():

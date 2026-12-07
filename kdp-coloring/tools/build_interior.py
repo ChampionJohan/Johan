@@ -45,7 +45,7 @@ def load_captions(book):
 
 
 CAST, ASKER = {}, {}
-_EN = {"카피": "Kapi", "코코": "Coco", "김미": "Kimmy", "바나": "Bana", "호토": "Hotto", "라미": "Rami", "패니": "Panny"}
+_EN = {"카피": "Kapi", "코코": "Coco", "김미": "Kimmy", "바나": "Bana", "찌니": "Jjinny", "라미": "Rami", "패니": "Panny"}
 
 
 def _pick_askers():
@@ -225,7 +225,7 @@ CHARS = [  # (파일명, 이름, 한 줄 소개) — 모든 책 공통 캐릭터
     ("coco", "Coco", "Kapi's twin sister, loves maps"),
     ("kimmy", "Kimmy", "Shy but brave rice ball"),
     ("bana", "Bana", "Kind banana-milk big sister"),
-    ("hotto", "Hotto", "Sporty chick, tries everything"),
+    ("jjinny", "Jjinny", "Sporty chick, tries everything"),
     ("rami", "Rami", "Funny noodle boy"),
     ("panny", "Panny", "Pancake cheerleader"),
 ]
@@ -359,7 +359,7 @@ BELONGS_R = 0.11   # 빈 원 반지름(그림 크기 대비)
 def color_test(c):
     centered(c, "Color Test Page", TRIM - MARGIN - 0.35 * inch, 26, "Helvetica-Bold")
     centered(c, "Try your crayons, pencils and markers here first!", TRIM - MARGIN - 0.65 * inch, 12)
-    art = os.path.join(CHAR_DIR, "color_test.png")  # 호토 물건 모음 (라면·우유·컵·치약·수건·장갑·양말·안경 등)
+    art = os.path.join(CHAR_DIR, "color_test.png")  # 찌니 물건 모음 (라면·우유·컵·치약·수건·장갑·양말·안경 등)
     if os.path.exists(art):
         img = clean_lineart(art)
         w, h = img.size
@@ -375,7 +375,7 @@ def color_test(c):
         for col in range(cols):
             c.roundRect(x0 + col * (box + gap), TRIM - MARGIN - 1.75 * inch - r * (box + gap), box, box, 8)
     if os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
-        img = _sheet_crop((110, 760, 1130, 1160))  # 호토·라미·패니
+        img = _sheet_crop((110, 760, 1130, 1160))  # 찌니·라미·패니
         w, h = img.size
         dh = 3.1 * inch
         dw = dh * w / h

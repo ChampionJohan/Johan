@@ -1,11 +1,11 @@
-# 김미·바나·호토·라미 캐릭터 시트 프롬프트
+# 김미·바나·찌니·라미 캐릭터 시트 프롬프트
 
 > 방식은 `kapi_sheet.md`와 같습니다. **A(컬러 기준) → B(표정) → C(포즈) → D(선화)** 순서로 만들고, B~D는 A 이미지를 첨부해 생성합니다.
 > 각 캐릭터의 **DNA 문장은 매번 똑같이 복사**하십시오. 단어를 바꾸면 외형이 바뀝니다.
 
 ## 키 비율 (단체 장면용, 카피 = 100)
 
-| 카피 | 바나 | 김미 | 라미 | 호토 |
+| 카피 | 바나 | 김미 | 라미 | 찌니 |
 |---|---|---|---|---|
 | 100 | 90 | 80 | 75 | 50 |
 
@@ -55,11 +55,11 @@ Bana, a cute banana-yellow box-shaped milk carton character whose top is a tradi
 
 ---
 
-## 3. 호토 (Hotto): 매운 병아리, 열정 사고뭉치
+## 3. 찌니 (Jjinny): 매운 병아리, 열정 사고뭉치
 
 **DNA**
 ```
-Hotto, a tiny round baby chick, bright red fluffy body, a single small flame-shaped tuft on the head (orange and yellow),
+Jjinny, a tiny round baby chick, bright red fluffy body, a single small flame-shaped tuft on the head (orange and yellow),
 big sparkling excited eyes, a small orange beak, tiny wings, small orange feet,
 a mint-green sporty headband, little white sneakers, often with a small sweat drop
 ```
@@ -130,7 +130,7 @@ Keep proportions, details and colors identical. Thick bold black outlines, flat 
 |---|---|
 | 김미 | `waving the guide flag, pointing at a map, bowing politely, walking, eating with chopsticks, hiding shyly behind hands` |
 | 바나 | `waving hello, pouring a drink, reading a book, hugging, holding an umbrella, giving a thumbs up` |
-| 호토 | `jumping with joy, running fast, eating spicy food with flames, cheering with wings up, kicking in taekwondo, sweating and fanning` |
+| 찌니 | `jumping with joy, running fast, eating spicy food with flames, cheering with wings up, kicking in taekwondo, sweating and fanning` |
 | 라미 | `yawning, stirring a pot of noodles, sitting at a store counter, sweeping, sleeping on a stool, giving a relaxed peace sign` |
 
 **D. 선화 기준 시트** (A 첨부)
@@ -147,8 +147,8 @@ no color fill, pure white background, no text
 
 ```
 Using the exact same five characters as the attached images, create a group lineup:
-from left to right Bana, Kimmy, Kapi in the center, Rami, Hotto, all standing side by side and smiling at the viewer.
-Height ratio: Kapi 100, Bana 90, Kimmy 80, Rami 75, Hotto 50.
+from left to right Bana, Kimmy, Kapi in the center, Rami, Jjinny, all standing side by side and smiling at the viewer.
+Height ratio: Kapi 100, Bana 90, Kimmy 80, Rami 75, Jjinny 50.
 Cute kawaii chibi style, thick bold black outlines, flat pastel colors, white background, no text
 ```
 

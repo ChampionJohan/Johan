@@ -25,7 +25,7 @@ Kapi's Korea Trip (Book 1)
 ```
 Pack your bag and join Kapi the capybara on a fun trip to Korea!
 
-Kapi has just landed in Seoul, and new friends are waiting: Kimmy the shy rice ball, Bana the sweet milk carton, Hotto the spicy little chick, and Rami the sleepy noodle cup. Together they explore everyday life in Korea — riding the subway, taking off shoes at the door, eating with chopsticks, trying taekwondo, rolling kimbap, playing traditional games, and so much more.
+Kapi has just landed in Seoul, and new friends are waiting: Kimmy the shy rice ball, Bana the sweet milk carton, Jjinny the spicy little chick, and Rami the sleepy noodle cup. Together they explore everyday life in Korea — riding the subway, taking off shoes at the door, eating with chopsticks, trying taekwondo, rolling kimbap, playing traditional games, and so much more.
 
 This 'Kapi's Korea Trip' coloring book includes:
 • 50 original coloring pages with one fun story from arrival to bedtime

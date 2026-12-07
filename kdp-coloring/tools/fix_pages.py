@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""그림 쪽 손보기: Bana 모자에 빠진 빨대 그려 넣기, 49쪽 Bana·Hotto 얼굴 다시 그리기.
+"""그림 쪽 손보기: Bana 모자에 빠진 빨대 그려 넣기, 49쪽 Bana·Jjinny 얼굴 다시 그리기.
 원본은 world/usa/pages/orig/ 에 한 번만 백업하고, 항상 원본에서 다시 만든다(여러 번 돌려도 같은 결과).
 사용: python3 tools/fix_pages.py world/usa
 """
@@ -165,7 +165,7 @@ def copy_eye(img, src, dst):
 
 
 def fix05(img):
-    copy_eye(img, (518, 833), (417, 850))     # Hotto 왼눈 번짐
+    copy_eye(img, (518, 833), (417, 850))     # Jjinny 왼눈 번짐
     erase_small(img, 543, 803, 578, 838)      # 오른눈 옆 얼룩
     erase_small(img, 393, 803, 422, 826)
     img[772:802, 546:594] = 255               # 머리 오른쪽 위 털 조각(선은 아래에서 다시 그림)
@@ -196,7 +196,7 @@ def marshmallow(img, c, ang, w=46, h=36, lw=6):
 
 
 def fix25(img):
-    # Hotto: 꼬치 끝에 마시멜로가 빠지고 옆에 조각(d 모양)만 남음 → 마시멜로 그림 / 볼 옆 물방울 지움
+    # Jjinny: 꼬치 끝에 마시멜로가 빠지고 옆에 조각(d 모양)만 남음 → 마시멜로 그림 / 볼 옆 물방울 지움
     erase_small(img, 462, 938, 500, 982)
     erase_small(img, 539, 1018, 558, 1050)
     marshmallow(img, (490, 972), 60)
@@ -326,8 +326,8 @@ def swap_kapi(img, region, seed, name, hs=1.0, k=15, extra=(), after_erase=None,
     ys, xs = np.nonzero(sel)
     x0, y0 = region[:2]
     cx, bottom, h = x0 + (xs.min() + xs.max()) / 2, y0 + ys.max() - 3, (ys.max() - ys.min()) * hs
-    cut = {"Panny_cheer": "panny_cheer", "Coco": "coco_happy", "Hotto": "hotto_happy",
-           "Hotto_wow": "hotto_wow", "Bana": "bana_happy"}.get(name)
+    cut = {"Panny_cheer": "panny_cheer", "Coco": "coco_happy", "Jjinny": "jjinny_happy",
+           "Jjinny_wow": "jjinny_wow", "Bana": "bana_happy"}.get(name)
     if cut:                                  # 표정·자세를 손본 그림(characters/cutouts)
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         c = cv2.imread(os.path.join(root, "characters", "cutouts", cut + ".png"), 0)
@@ -348,7 +348,7 @@ SWAPS = {   # 쪽: (카피 둘레 상자, 카피 얼굴 안 한 점, 새 친구,
     "16": ((40, 460, 500, 1232), (215, 607), "Coco", 1.0),
     "23": ((30, 480, 480, 1200), (253, 670), "Bana", 0.95),
     "26": ((60, 80, 720, 1232), (329, 506), "Coco", 1.0, 15, [((60, 80, 740, 560), (379, 228))]),   # 레인저 모자도 지움
-    "27": ((55, 600, 420, 1232), (180, 800), "Hotto_wow", 0.95),   # 큰 나무를 보고 놀란 호토
+    "27": ((55, 600, 420, 1232), (180, 800), "Jjinny_wow", 0.95),   # 큰 나무를 보고 놀란 찌니
     "29": ((160, 400, 670, 1180), (278, 657), "Coco", 1.0),
     "31": ((150, 380, 660, 1210), (329, 581), "Kimmy", 0.95, 15,
            [((190, 380, 620, 580), (470, 450)), ((150, 690, 640, 1215), (300, 1020))], None,
@@ -388,7 +388,7 @@ def strawberry(img, cx, cy, w=46, h=50, lw=5):
 
 
 def fix30(img):
-    """패니: 바나와 호토 사이 뒤에서 응원(다리는 두 친구 머리 뒤로 가려짐). 호토는 둘레 선이 길과 이어져
+    """패니: 바나와 찌니 사이 뒤에서 응원(다리는 두 친구 머리 뒤로 가려짐). 찌니는 둘레 선이 길과 이어져
     자동 마스크가 안 되므로 머리·연기 모양 타원으로 앞 부분을 지정한다."""
     keep = img.copy()
     bana = char_mask(img, (330, 150, 650, 760), (470, 470))
@@ -407,7 +407,7 @@ def fix18(img):
 
 
 def fix49(img):
-    copy_eye(img, (807, 816), (700, 806))     # Hotto 왼눈 번짐
+    copy_eye(img, (807, 816), (700, 806))     # Jjinny 왼눈 번짐
     # Bana: 한쪽만 감긴 눈·치우친 입 → 원래 캐릭터처럼 두 눈 웃는 눈(^ ^), 가운데 작은 웃음, 볼 터치
     erase_small(img, 405, 735, 652, 845)
     erase_small(img, 585, 715, 641, 800)                     # 오른쪽에 남은 원래 눈·볼
@@ -418,7 +418,7 @@ def fix49(img):
     arc(img, (cx, cy + 22), 16, 12, 20, 160, 5)             # 웃는 입
     for bx in (cx - 88, cx + 88):
         circle(img, (bx, cy + 26), 15, 3)                    # 볼
-    # Hotto: 벌린 부리 → 원래 캐릭터의 작은 부리
+    # Jjinny: 벌린 부리 → 원래 캐릭터의 작은 부리
     erase_small(img, 715, 805, 790, 865)
     arc(img, (752, 830), 20, 9, 180, 360, 5)
     arc(img, (752, 830), 20, 13, 0, 180, 5)

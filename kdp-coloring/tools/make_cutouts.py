@@ -87,9 +87,9 @@ def intro_cut(name):
     return cut(g, dict(CHARS)[name])
 
 
-def hotto_happy():
-    """호토: 작은 부리 → 활짝 벌린 부리(웃으며 노래하듯)."""
-    c = intro_cut("Hotto")
+def jjinny_happy():
+    """찌니: 작은 부리 → 활짝 벌린 부리(웃으며 노래하듯)."""
+    c = intro_cut("Jjinny")
     c[166:203, 118:170] = 255                     # 원래 부리 지우기
 
     def face(b):
@@ -104,7 +104,7 @@ def hotto_happy():
         del pts
         open_mouth(b, 143, 181, 15, 15)           # 아랫부리(벌린 입)
     draw(c, face)
-    save("hotto_happy", c)
+    save("jjinny_happy", c)
 
 
 def bana_happy():
@@ -115,9 +115,9 @@ def bana_happy():
     save("bana_happy", c)
 
 
-def hotto_wow():
-    """호토: 큰 나무를 올려다보며 놀란 얼굴(동그랗게 벌린 부리, 올라간 눈썹)."""
-    c = intro_cut("Hotto")
+def jjinny_wow():
+    """찌니: 큰 나무를 올려다보며 놀란 얼굴(동그랗게 벌린 부리, 올라간 눈썹)."""
+    c = intro_cut("Jjinny")
     c[166:203, 118:170] = 255
 
     def face(b):
@@ -134,11 +134,11 @@ def hotto_wow():
         for ex in (91, 195):                       # 높이 올라간 눈썹
             cv2.ellipse(b, P(ex, 140), (13 * K, 6 * K), 0, 200, 340, 0, int(3 * K), cv2.LINE_AA)
     draw(c, face)
-    save("hotto_wow", c)
+    save("jjinny_wow", c)
 
 
 if __name__ == "__main__":
-    hotto_wow()
+    jjinny_wow()
     coco_happy()
-    hotto_happy()
+    jjinny_happy()
     bana_happy()
