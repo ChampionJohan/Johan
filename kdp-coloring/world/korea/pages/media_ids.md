@@ -54,3 +54,6 @@
 | 45 | MAHdFvERyWA | 미리보기 |
 | 46 | MAHdFmiulEs | 미리보기 |
 | 47 | MAHdFpC8U2E | 재생성(배추 잎 머리 복원). 우상단 안내판에 비행기 그림 있음 → 최종 검수 때 제거 |
+| 48 | MAHdFry5JDM | 미리보기 (뒷모습 4명) |
+| 49 | MAHdFjLqlm8 | 미리보기 (6명) |
+| 50 | MAHdFgtOqNY | 미리보기 |
