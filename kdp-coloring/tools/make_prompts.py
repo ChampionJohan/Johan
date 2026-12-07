@@ -25,7 +25,7 @@ DNA = {
     "도기": "Doggy: a corn dog character with crispy potato cube coating, a sugar sprinkle and a sporty headband",
     "붕순이": "Bungi: a fish-shaped pastry with golden waffle texture and a heart-shaped belly",
     "패니": "Panny: an American cheerleader girl whose body is a stack of three fluffy pancakes, a puffy whipped cream hairdo with a strawberry on top like a tiny hat, big bright eyes and a big smile, a blue-and-white cheerleader skirt with a white star, star pom-poms, white sneakers with red laces",
-    "배추": "Bechu: a cheerful BOY, a round chubby kid whose head is a napa cabbage kimchi (layered crinkly leaf head with a few tiny chili-flake dots), big sparkling eyes, a determined little smile, wearing a plain white taekwondo uniform with a plain belt tied at the waist, round mitten hands, white socks and sneakers",
+    "배추": "Bechu: a cute food-mascot (NOT a human kid, no hair, no skin): a plump pale-yellow-green napa-cabbage body with a big round face (two oval black eyes with highlights, pink blush, small open smile) and a white headband; on top of the head ruffled cabbage leaves with veins, the LEFT half plain leaf and the RIGHT half red kimchi leaf with chili-flake dots, split down the center and sitting directly above the face; a small round taegeuk (yin-yang swirl) emblem on the belly above a solid BLACK belt knotted at the waist; round mitten fists, short legs, white socks and RED sneakers (same on both feet); in side view the eye and cheek are on the front of the face",
     "호떡 할아버지": "Grandpa Hotteok: a flat round pancake grandpa with a honey drip mustache, small round glasses and a vest",
 }
 ALL = ["카피", "코코", "김미", "바나", "찌니", "라미"]
