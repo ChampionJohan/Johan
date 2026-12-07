@@ -130,6 +130,47 @@ def draw_story_page(c, no, story, q, a):
     c.drawCentredString(TRIM / 2, MARGIN * 0.6, str(int(no)))
 
 
+def draw_facing_text(c, no, story, q, asker="Kapi"):
+    """마주 보는 왼쪽 쪽: 이야기 + 질문 + 답 쓰는 줄. 오른쪽 쪽은 글 없는 색칠 그림."""
+    x0, w = MARGIN + 0.2 * inch, ART - 0.4 * inch
+    top = TRIM - MARGIN
+    c.setStrokeColorRGB(0, 0, 0)
+    # 이야기 상자
+    sz = 18
+    lines = wrap(story, "Kid-Bold", sz, w - 0.5 * inch)
+    while len(lines) > 5 and sz > 13:
+        sz -= 1
+        lines = wrap(story, "Kid-Bold", sz, w - 0.5 * inch)
+    bh = len(lines) * sz * 1.4 + 0.5 * inch
+    c.setLineWidth(1.6)
+    c.roundRect(x0, top - bh, w, bh, 14)
+    y = top - 0.25 * inch - sz
+    c.setFont("Kid-Bold", sz)
+    for ln in lines:
+        c.drawString(x0 + 0.25 * inch, y, ln); y -= sz * 1.4
+    # 질문
+    y = top - bh - 0.75 * inch
+    c.setFont("Kid-Bold", 22)
+    c.drawString(x0, y, f"{asker} Asks #{no}:")
+    y -= 0.45 * inch
+    qs = 19
+    c.setFont("Kid", qs)
+    for ln in wrap(q, "Kid", qs, w):
+        c.drawString(x0, y, ln); y -= qs * 1.35
+    # 답 쓰는 줄
+    y -= 0.35 * inch
+    c.setFont("Kid-Bold", 20)
+    c.drawString(x0, y, "My answer:")
+    c.setLineWidth(1.2)
+    gap = 0.62 * inch
+    ly = y - gap
+    while ly > MARGIN + 0.55 * inch:
+        c.line(x0, ly, x0 + w, ly)
+        ly -= gap
+    c.setFont("Kid", 11)
+    c.drawString(x0, MARGIN + 0.1 * inch, "(Check your answer on the last page!)")
+
+
 def clean_lineart(path):
     """흑백 변환 + 옅은 회색 배경을 흰색으로 정리."""
     img = Image.open(path)
@@ -401,6 +442,7 @@ def main():
     ap.add_argument("--solid", dest="dotted", action="store_false", help="글상자를 흰색으로 채움 (기본: 밑 그림을 점선으로 남김)")
     ap.add_argument("--combined", action="store_true", help="이야기+그림 한 페이지, 양면 인쇄(종이 절약)")
     ap.add_argument("--single", action="store_true", help="그림 뒷면을 비움(한 면 인쇄). 색 테스트는 소유자 쪽 다음")
+    ap.add_argument("--facing", action="store_true", help="--combined --single 과 함께: 왼쪽 쪽에 이야기·질문·답 줄, 오른쪽에 글 없는 그림")
     a = ap.parse_args()
 
     files = sorted(f for e in EXTS for f in glob.glob(os.path.join(a.book, "pages", e))
@@ -447,11 +489,32 @@ def main():
     if os.path.exists(map_png):  # 나라 지도 + 국기 (tools/make_map.py)
         c.drawImage(ImageReader(clean_lineart(map_png)), MARGIN, MARGIN, ART, ART)
         blank()
-        if a.single:
+        if a.single and not a.facing:
             blank()
     caps = load_captions(a.book)
     names = [os.path.splitext(os.path.basename(f))[0] for f in files]
     storybook = all(caps.get(n, ("", "", ""))[2] for n in names)
+
+    if a.combined and a.facing:
+        for i, (n, f) in enumerate(zip(names, files)):
+            q, ans, st = caps.get(n, ("", "", ""))
+            draw_facing_text(c, i + 1, st, q, ASKER.get(n, "Kapi"))      # 왼쪽(짝수) 쪽
+            blank()
+            img = clean_lineart(f)
+            iw, ih = img.size
+            sc = min(ART / iw, ART / ih)
+            c.drawImage(ImageReader(img), (TRIM - iw * sc) / 2, (TRIM - ih * sc) / 2, iw * sc, ih * sc)   # 오른쪽(홀수) 쪽
+            blank()
+        centered(c, "The End", TRIM * 0.55, 30, "Kid-Bold")
+        centered(c, f"See you in {a.next}!", TRIM * 0.45, 18)
+        blank()
+        answer_key(c, [(i + 1, caps.get(n, ("", "", ""))[1]) for i, n in enumerate(names)], blank)
+        if pages % 2:
+            blank()
+        c.save()
+        print(f"완료: {out}")
+        print(f"그림 {len(files)}장 / 총 {pages}페이지 (왼쪽 글·오른쪽 그림)")
+        return
 
     if a.combined:
         for i, (n, f) in enumerate(zip(names, files)):

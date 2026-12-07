@@ -16,7 +16,8 @@
 ## 검수 순서 (그림을 새로 받거나 고친 뒤)
 1. 50장 썸네일을 만들어 장면마다 등장인물 수·누구인지 확인(scenes.md '등장' 열과 대조).
 2. 바나 빨대, 찌니 연기·눈, 패니 별·다리, 얼굴(눈 2개·입) 확대 확인.
-3. `python3 tools/fix_pages.py world/usa` → `python3 tools/build_interior.py world/usa --title "Kapi's World Trip" --subtitle "USA" --combined --single --next Korea`
+3. `python3 tools/fix_pages.py world/usa` → `python3 tools/build_interior.py world/usa --title "Kapi's World Trip" --subtitle "USA" --combined --single --facing --next Korea`
+   (--facing: 왼쪽 쪽에 이야기·질문·답 쓰는 줄, 오른쪽 쪽에 글 없는 색칠 그림)
 4. 고친 쪽은 전/후 비교 이미지를 만들어 사용자에게 보여준다.
 
 ## KDP
