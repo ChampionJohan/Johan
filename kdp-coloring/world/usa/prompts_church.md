@@ -1,0 +1,11 @@
+# 32쪽 교회 안 크리스마스 캐럴 — ChatGPT·Gemini 용
+
+- 블록 전체를 붙여 넣고 캐릭터 소개 그림(characters/intro.png)을 함께 첨부하십시오.
+- 결과를 32.png 로 올려 주시면 인원·특징·회색 얼룩을 확인해 책에 넣습니다.
+
+```
+Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, large open areas that are easy to color, simple background with at most 5 big objects, no patterns on seats, fabric or walls, no tiny repeated textures, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.
+Characters (EXACTLY 3 characters, each appears ONCE, each with HER/HIS OWN outfit — never the same clothes: Panny, Bana and Jjinny.) Panny: an American cheerleader girl whose body is a stack of three fluffy pancakes, a puffy whipped cream hairdo with a strawberry on top like a tiny hat, big bright eyes and a big smile, a blue-and-white cheerleader skirt with a white star, star pom-poms, white sneakers with red laces. Bana: a snowman-shaped girl made of two stacked parts (an egg-shaped oval head, a round chubby body), pale banana-yellow color, half-moon smiling eyes and rosy cheeks, a small traditional Korean hanok roof with red roof tiles on top of the head, a bright yellow bendy straw poking out of the roof like a chimney, a banana-shaped hairpin, a hanbok skirt, a norigae tassel, Korean flower-pattern rubber shoes (kkotgomusin). Jjinny: a BOY, a round chubby baby chick with a soft white body like a fluffy steamed bun (NOT red), a puff of white curly steam rising from the top of the head (steam, never fire or flame), big sparkling eyes, a small yellow beak, tiny wings with a white wristband, mismatched high-top sneakers: left red, right blue.
+Poses: the three stand side by side in front of the pews, turned toward each other, singing happily with open mouths, holding small song books, little music notes floating above them.
+Scene: inside a cozy small church at Christmas: wooden pews, a tall arched stained-glass window with a simple cross, a Christmas tree with a star, a garland with a bow. Simple background, large open areas to color.
+```
