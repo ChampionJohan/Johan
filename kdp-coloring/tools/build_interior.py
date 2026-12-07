@@ -52,7 +52,7 @@ def load_captions(book):
 
 
 CAST, ASKER = {}, {}
-_EN = {"카피": "Kapi", "코코": "Coco", "김미": "Kimmy", "바나": "Bana", "찌니": "Jjinny", "라미": "Rami", "패니": "Panny"}
+_EN = {"카피": "Kapi", "코코": "Coco", "김미": "Kimmy", "바나": "Bana", "찌니": "Jjinny", "라미": "Rami", "패니": "Panny", "배추": "Bechu"}
 
 
 def _pick_askers():

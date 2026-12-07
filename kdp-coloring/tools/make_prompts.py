@@ -9,7 +9,10 @@ STYLE = ("Black and white coloring book page for kids and teens, cute kawaii chi
          "thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, "
          "large open areas that are easy to color, simple background with at most 5 big objects, no patterns on seats, fabric or walls, no tiny repeated textures, "
          "no shading, no gray tones, no color fill, pure white background, square 1:1 composition, "
-         "rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark.")
+         "rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark. "
+         "Every character has round mitten hands (never pointing fingers), two legs joined to the body and both shoes with socks visible, "
+         "every prop (sticks, marshmallows, flags, bowls) uses the same thick outline as the characters with rounded corners, "
+         "all eyes, noses and mouths are clean closed outlines with no smudges and no gray fill.")
 
 DNA = {
     "카피": "Kapi: a chubby round capybara kid (clearly a capybara, not a bear: a long wide rectangular snout with a big flat nose, tiny round ears on top) with short stubby legs, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap",
@@ -22,6 +25,7 @@ DNA = {
     "도기": "Doggy: a corn dog character with crispy potato cube coating, a sugar sprinkle and a sporty headband",
     "붕순이": "Bungi: a fish-shaped pastry with golden waffle texture and a heart-shaped belly",
     "패니": "Panny: an American cheerleader girl whose body is a stack of three fluffy pancakes, a puffy whipped cream hairdo with a strawberry on top like a tiny hat, big bright eyes and a big smile, a blue-and-white cheerleader skirt with a white star, star pom-poms, white sneakers with red laces",
+    "배추": "Bechu: a cheerful BOY, a round chubby kid whose head is a napa cabbage kimchi (layered crinkly leaf head with a few tiny chili-flake dots), big sparkling eyes, a determined little smile, wearing a plain white taekwondo uniform with a plain belt tied at the waist, round mitten hands, white socks and sneakers",
     "호떡 할아버지": "Grandpa Hotteok: a flat round pancake grandpa with a honey drip mustache, small round glasses and a vest",
 }
 ALL = ["카피", "코코", "김미", "바나", "찌니", "라미"]
@@ -43,7 +47,9 @@ def main():
         if "전원" in cast:
             names = ALL + [n for n in names if n not in ALL]
         chars = " ".join(DNA[n] + "." for n in names)
-        out.append(f"## {no}. {title}\n\n```\n{STYLE}\nCharacters: {chars}\nScene: {scene}.\n```\n")
+        count = (f"Exactly {len(names)} characters appear in this picture, no more and no fewer: "
+                 + ", ".join(n.split(":")[0].split(",")[0] for n in (DNA[x] for x in names)) + ". ")
+        out.append(f"## {no}. {title}\n\n```\n{STYLE}\n{count}\nCharacters: {chars}\nScene: {scene}.\n```\n")
     path = f"{book}/prompts_full.md"
     open(path, "w", encoding="utf-8").write("\n".join(out))
     print(f"{path}: {len(rows)}장")
