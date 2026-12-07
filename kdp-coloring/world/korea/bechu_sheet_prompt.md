@@ -57,3 +57,7 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 ## I 조합안 (사용자 참고: 배추 몸 + 초록/빨강 반반 잎 머리)
 - color: MAHdFVAmSk0
 - line: MAHdFbQvJxM
+
+## I2 수정안 (옆모습 눈 앞으로, 빨간 신발, 검은 띠)
+- color: MAHdFSQp8SY
+- line: MAHdFbV2jKE
