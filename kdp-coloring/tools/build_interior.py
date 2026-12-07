@@ -150,11 +150,37 @@ def _star(c, cx, cy, r, lw=1.4):
     c.drawPath(path, stroke=1, fill=0)
 
 
-def draw_facing_text(c, no, story, q, asker="Kapi"):
+def _globe(c, cx, cy, r, lw=1.4):
+    """색칠용 지구본: 동그라미 + 경선·위선 + 받침대."""
+    c.setLineWidth(lw); c.setDash()
+    c.circle(cx, cy, r, stroke=1, fill=0)
+    for k in (0.5,):                                        # 경선(세로 타원)
+        c.ellipse(cx - r * k, cy - r, cx + r * k, cy + r, stroke=1, fill=0)
+    c.line(cx, cy - r, cx, cy + r)
+    for t in (-0.5, 0.0, 0.5):                              # 위선(가로줄)
+        hw = r * (1 - t * t) ** 0.5
+        c.line(cx - hw, cy + r * t, cx + hw, cy + r * t)
+    c.arc(cx - r * 1.22, cy - r * 1.22, cx + r * 1.22, cy + r * 1.22, 200, 140)   # 받침 고리
+    c.line(cx, cy - r * 1.22, cx, cy - r * 1.45)
+    c.line(cx - r * 0.5, cy - r * 1.45, cx + r * 0.5, cy - r * 1.45)
+
+
+def draw_header(c, text, x0, w):
+    """왼쪽 글 쪽 맨 위: 지구본 + 책 제목(예: Kapi's World Trip: USA)."""
+    r = 0.22 * inch
+    cy = TRIM - MARGIN - 0.1 * inch
+    _globe(c, x0 + r * 1.25, cy, r)
+    c.setFont("Kid-Bold", 20)
+    c.drawString(x0 + 2.5 * r + 0.15 * inch, cy - 7, text)
+
+
+def draw_facing_text(c, no, story, q, asker="Kapi", header=""):
     """마주 보는 왼쪽 쪽(유아용): 점선 말풍선 이야기 + 말하는 친구 + 질문 카드(이름표·별·답 한 줄). 오른쪽은 글 없는 그림."""
     x0, w = MARGIN + 0.15 * inch, ART - 0.3 * inch
     pad = 0.3 * inch
     c.setStrokeColorRGB(0, 0, 0); c.setFillColorRGB(0, 0, 0)
+    if header:
+        draw_header(c, header, x0, w)
 
     # ── 아래: 질문 카드 ──
     qs = 17
@@ -219,7 +245,7 @@ def draw_facing_text(c, no, story, q, asker="Kapi"):
         slines = wrap(story, "Kid-Bold", ss, w - 2 * pad)
     sh = len(slines) * ss * 1.45 + 2 * pad - ss * 0.45
     sy = ch_bottom + ch_h + 0.45 * inch
-    sy = min(sy, TRIM - MARGIN - 0.55 * inch - sh)
+    sy = min(sy, TRIM - MARGIN - 0.62 * inch - sh)
     c.setLineWidth(2.2); c.setDash(7, 5)
     c.roundRect(x0, sy, w, sh, 26)
     # 꼬리: 친구 머리 쪽으로
@@ -571,7 +597,8 @@ def main():
     if a.combined and a.facing:
         for i, (n, f) in enumerate(zip(names, files)):
             q, ans, st = caps.get(n, ("", "", ""))
-            draw_facing_text(c, i + 1, st, q, ASKER.get(n, "Kapi"))      # 왼쪽(짝수) 쪽
+            draw_facing_text(c, i + 1, st, q, ASKER.get(n, "Kapi"),
+                             f"{a.title}: {a.subtitle}" if a.subtitle else a.title)      # 왼쪽(짝수) 쪽
             blank()
             img = clean_lineart(f)
             iw, ih = img.size
