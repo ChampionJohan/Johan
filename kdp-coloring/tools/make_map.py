@@ -32,8 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data", "ne")
 URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/10m_cultural/ne_10m_admin_0_countries."
 S = 2250
-FONT_B = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
-FONT_R = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+FONT_B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "Fredoka-600.ttf")   # 어린이용 둥근 글씨체
+FONT_R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "Fredoka-500.ttf")
 
 
 def load_shapes(iso):

@@ -210,7 +210,7 @@ def draw_combined(c, img, story, q, a, dotted=False, no=None, asker="Kapi"):
         ty = oy + yy + h - 0.15 * inch
         for ln, f, sz in lines:
             ty -= sz
-            x0 = ox + xx + width / 2 - stringWidth(ln, f, sz) / 2
+            x0 = ox + xx + 0.15 * inch          # 왼쪽 정렬(글줄 시작을 맞춤)
             if dotted:  # 글자 둘레에만 얇은 흰 테두리 → 그림 선 위에서도 읽힘
                 c.saveState()
                 t = c.beginText(x0, ty); t.setFont(f, sz); t.setTextRenderMode(1)
