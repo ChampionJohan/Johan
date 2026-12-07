@@ -68,3 +68,8 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 
 ## 확정 (2026-12)
 I3 확정: characters/bechu_color_sheet_hi.png, bechu_line_sheet_hi.png. 선화 손은 프롬프트에서 mitten fists로 고정. make_prompts.py DNA 갱신, prompts_full.md 재생성.
+
+## 시험 장면 (Canva media)
+- 02: MAHdFReSKsM
+- 26: MAHdFcm_1dA
+- 23: MAHdFTiclGI
