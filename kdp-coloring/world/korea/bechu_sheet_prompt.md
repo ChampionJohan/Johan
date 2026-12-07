@@ -73,3 +73,7 @@ I3 확정: characters/bechu_color_sheet_hi.png, bechu_line_sheet_hi.png. 선화 
 - 02: MAHdFReSKsM
 - 26: MAHdFcm_1dA
 - 23: MAHdFTiclGI
+
+## 재시험 (outline-only, 4명 분할)
+- 선화 시트(띠 윤곽만): MAHdFQ3YixM
+- 02A: MAHdFfhaqak / 26A: MAHdFfsvzlo / 24: MAHdFWHKdL4
