@@ -131,44 +131,30 @@ def draw_story_page(c, no, story, q, a):
 
 
 def draw_facing_text(c, no, story, q, asker="Kapi"):
-    """마주 보는 왼쪽 쪽: 이야기 + 질문 + 답 쓰는 줄. 오른쪽 쪽은 글 없는 색칠 그림."""
-    x0, w = MARGIN + 0.2 * inch, ART - 0.4 * inch
-    top = TRIM - MARGIN
+    """마주 보는 왼쪽 쪽: 위에 이야기 상자, 아래에 질문 + 한 줄 답(기존 글상자와 같은 모양). 오른쪽 쪽은 글 없는 그림."""
+    x0, w = MARGIN + 0.25 * inch, ART - 0.5 * inch
+    pad = 0.25 * inch
     c.setStrokeColorRGB(0, 0, 0)
-    # 이야기 상자
-    sz = 18
-    lines = wrap(story, "Kid-Bold", sz, w - 0.5 * inch)
-    while len(lines) > 5 and sz > 13:
-        sz -= 1
-        lines = wrap(story, "Kid-Bold", sz, w - 0.5 * inch)
-    bh = len(lines) * sz * 1.4 + 0.5 * inch
-    c.setLineWidth(1.6)
-    c.roundRect(x0, top - bh, w, bh, 14)
-    y = top - 0.25 * inch - sz
-    c.setFont("Kid-Bold", sz)
-    for ln in lines:
-        c.drawString(x0 + 0.25 * inch, y, ln); y -= sz * 1.4
-    # 질문
-    y = top - bh - 0.75 * inch
-    c.setFont("Kid-Bold", 22)
-    c.drawString(x0, y, f"{asker} Asks #{no}:")
-    y -= 0.45 * inch
-    qs = 19
-    c.setFont("Kid", qs)
-    for ln in wrap(q, "Kid", qs, w):
-        c.drawString(x0, y, ln); y -= qs * 1.35
-    # 답 쓰는 줄
-    y -= 0.35 * inch
-    c.setFont("Kid-Bold", 20)
-    c.drawString(x0, y, "My answer:")
-    c.setLineWidth(1.2)
-    gap = 0.62 * inch
-    ly = y - gap
-    while ly > MARGIN + 0.55 * inch:
-        c.line(x0, ly, x0 + w, ly)
-        ly -= gap
-    c.setFont("Kid", 11)
-    c.drawString(x0, MARGIN + 0.1 * inch, "(Check your answer on the last page!)")
+    c.setLineWidth(1.4)
+
+    def box(parts, y_top=None, y_bot=None):
+        lines = [(ln, f, sz) for t, f, sz in parts for ln in wrap(t, f, sz, w - 2 * pad)]
+        h = sum(sz * 1.4 for _, _, sz in lines) + 2 * pad - lines[-1][2] * 0.4
+        yb = y_top - h if y_top is not None else y_bot
+        c.roundRect(x0, yb, w, h, 12)
+        y = yb + h - pad
+        for ln, f, sz in lines:
+            y -= sz
+            c.setFont(f, sz)
+            c.drawString(x0 + pad, y, ln)
+            if ln == "My answer:":
+                c.line(x0 + pad + stringWidth(ln, f, sz) + 6, y - 2, x0 + w - pad, y - 2)   # 답은 긴 한 줄
+            y -= sz * 0.4
+        return h
+
+    box([(story, "Kid-Bold", 16)], y_top=TRIM - MARGIN)
+    box([(f"{asker} Asks #{no}: {q}", "Kid-Bold", 16), ("My answer:", "Kid-Bold", 16),
+         ("(Check your answer on the last page!)", "Kid", 10)], y_bot=MARGIN)
 
 
 def clean_lineart(path):
