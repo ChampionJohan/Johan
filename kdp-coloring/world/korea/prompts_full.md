@@ -449,7 +449,7 @@ Scene: inside an airplane, six friends Kapi, Coco, Kimmy, Bana, Jjinny and Rami 
 
 ```
 Black and white coloring book page for kids and teens, cute kawaii chibi characters, thick bold clean black outlines of uniform thickness, large simple shapes, not too many tiny details, large open areas that are easy to color, simple background with at most 5 big objects, no patterns on seats, fabric or walls, no tiny repeated textures, no shading, no gray tones, no color fill, pure white background, square 1:1 composition, rounded rectangle border frame, absolutely no letters, words or numbers anywhere, no watermark. Every character has round mitten hands (never pointing fingers), two legs joined to the body and both shoes with socks visible, every prop (sticks, marshmallows, flags, bowls) uses the same thick outline as the characters with rounded corners, all eyes, noses and mouths are clean closed outlines with no smudges and no gray fill.
-Exactly 1 characters appear in this picture, no more and no fewer: Kapi. 
+Exactly 1 character appears in this picture, no more and no fewer: Kapi. 
 Characters: Kapi: a chubby round capybara kid (clearly a capybara, not a bear: a long wide rectangular snout with a big flat nose, tiny round ears on top) with short stubby legs, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap.
 Scene: Kapi sleeping on the plane, a dream bubble showing a guard with a tall furry hat in front of a palace and a plate of scones.
 ```

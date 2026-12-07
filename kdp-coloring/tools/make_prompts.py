@@ -47,7 +47,7 @@ def main():
         if "전원" in cast:
             names = ALL + [n for n in names if n not in ALL]
         chars = " ".join(DNA[n] + "." for n in names)
-        count = (f"Exactly {len(names)} characters appear in this picture, no more and no fewer: "
+        count = (f"Exactly {len(names)} {"character appears" if len(names) == 1 else "characters appear"} in this picture, no more and no fewer: "
                  + ", ".join(n.split(":")[0].split(",")[0] for n in (DNA[x] for x in names)) + ". ")
         out.append(f"## {no}. {title}\n\n```\n{STYLE}\n{count}\nCharacters: {chars}\nScene: {scene}.\n```\n")
     path = f"{book}/prompts_full.md"
