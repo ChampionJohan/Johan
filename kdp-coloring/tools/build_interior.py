@@ -90,7 +90,8 @@ def draw_caption(c, q, a):
 
 
 def wrap(text, font, size, width):
-    words, lines, cur = text.split(), [], ""
+    # 숫자와 단위는 한 덩어리로(4 km, 800 m, 14 hours 가 줄바꿈으로 갈라지지 않게)
+    words, lines, cur = re.findall(r"[\d][\d.,]* \S+|\S+", text), [], ""
     for w in words:
         t = (cur + " " + w).strip()
         if stringWidth(t, font, size) <= width:
