@@ -1,0 +1,9 @@
+# Canva media id (생성 결과). 미리보기 200px는 pages/prev/, 확정본 1600px는 pages/NN.png
+| 장면 | media id | 상태 |
+|---|---|---|
+| 01 | MAHdFr4QeVw | 미리보기 |
+| 02 (02A_v4) | MAHdFgFtjRg | 1600px 점검 완료: world/korea/test/02A_v4.png |
+| 03 | MAHdFlzVCf8 | 환전소 간판에 통화 기호 → 재생성 필요 |
+| 04 | MAHdFuVP3xw | 미리보기 |
+| 05 | MAHdFu76eF4 | 미리보기 |
+| 06 | MAHdFiwVX78 | 미리보기 |
