@@ -30,3 +30,4 @@
 | 25 | MAHdFvkH8eE | 미리보기 |
 | 26 | MAHdFgltNY0 | 1600px (test/26A_v4.png) |
 | 27 | MAHdFgGrE4Y | 미리보기 |
+| 27 재생성 | MAHdFk6MFaI | 바나 올린 다리 추가, 1600px 확인 (prev/27.png) |
