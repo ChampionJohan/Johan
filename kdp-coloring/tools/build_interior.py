@@ -130,11 +130,7 @@ def draw_story_page(c, no, story, q, a):
     c.drawCentredString(TRIM / 2, MARGIN * 0.6, str(int(no)))
 
 
-FACE_BOX = {  # characters/intro.png 에서 캐릭터 한 명씩 (1264px 기준, 이름 글자 제외)
-    "Kapi": (30, 190, 312, 650), "Coco": (338, 200, 622, 650), "Kimmy": (648, 255, 902, 650),
-    "Bana": (932, 185, 1205, 650), "Jjinny": (110, 722, 402, 1160), "Rami": (468, 738, 752, 1166),
-    "Panny": (822, 758, 1112, 1166),
-}
+FACE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "characters", "faces")  # tools/make_faces.py
 
 
 def _star(c, cx, cy, r, lw=1.4):
@@ -204,13 +200,13 @@ def draw_facing_text(c, no, story, q, asker="Kapi"):
     q_top = qy + qh + th / 2
 
     # ── 가운데: 말하는 친구 ──
-    ch_h = 1.9 * inch
+    ch_h = 1.6 * inch                      # 잘리지 않게 여백 둔 그림을 조금 작게
     ch_bottom = q_top + 0.3 * inch
     ch_x = x0 + 0.15 * inch
-    box = FACE_BOX.get(asker)
+    face = os.path.join(FACE_DIR, asker + ".png")
     ch_w = 0
-    if box and os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
-        im = _sheet_crop(box)
+    if os.path.exists(face):
+        im = Image.open(face).convert("L")
         ch_w = ch_h * im.size[0] / im.size[1]
         c.drawImage(ImageReader(im), ch_x, ch_bottom, ch_w, ch_h)
 
