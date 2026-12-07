@@ -11,7 +11,7 @@
 **새 친구**: 배추 (Bechu) · 배추 김치 머리에 흰 태권도복을 입은 씩씩한 소년. 한국의 스포츠는 태권도.
 **대상**: 4~14세. 선은 굵게, 색칠 칸은 크게. 그림에는 글자를 넣지 않습니다.
 **Kapi Asks**: 질문 8단어 이하, 답 1~3단어, 질문에 답 단어가 들어가지 않게. 이야기 속에 답의 힌트가 있습니다. 정답은 맨 마지막 쪽. 사실은 출간 전 다시 확인합니다.
-**신앙 장면 (자연스럽게)**: 12 성탄 거리 트리, 17 식사 전 감사, 35 일요일 아침 교회 종소리.
+**신앙 장면 (자연스럽게)**: 12 성탄 거리 트리, 17 식사 전 감사, 35 새벽 기도(한국 교회의 기도 문화).
 **주의**: 실제 브랜드·아이돌·상표 금지, DMZ·분쟁 장면 금지, 사찰은 외관만.
 
 **이야기 흐름 (5막)**
@@ -59,7 +59,7 @@
 | 32 | 고속열차로 경주 가기 | 찌니, 라미, 패니 | `a fast bullet train racing past green hills, Jjinny, Rami and Panny pressing their faces to the window` | How do we zoom to Gyeongju? | On a bullet train! | Whoosh! The train zooms past the hills. "Korea has a bullet train!" says Jjinny. Panny holds her hair. |
 | 33 | 첨성대 | 카피, 김미, 배추 | `a round stone tower shaped like a bottle in a grassy field at night with stars, Kapi, Kimmy and Bechu looking up through a little telescope` | What did people watch from Cheomseongdae? | Stars! | "People watched the stars from this tower about 1,400 years ago," says Kimmy. Bechu points at a bright star. |
 | 34 | 불국사 | 바나, 코코 | `an old hillside temple with stone stairs and a stone pagoda among autumn trees, Bana and Coco climbing the steps` | What is Bulguksa? | An old temple! | Bana and Coco climb the stone steps. "Bulguksa is an old temple in Gyeongju," says Bana. So quiet and pretty. |
-| 35 | 일요일 아침 교회 종소리 | 코코, 김미, 라미 | `a little white church with a bell tower on a quiet Sunday morning, Coco, Kimmy and Rami walking along the path` | What rings in a church tower? | A bell! | Ding, dong! The bell of the little church rings on Sunday morning. "What a peaceful day," says Kimmy. |
+| 35 | 새벽 기도 | 코코, 김미, 라미 | `a little white church with a bell tower at early dawn with a pale rising sun, Coco, Kimmy and Rami sitting quietly on a wooden bench in front of the church door with eyes closed and hands folded in prayer` | What do Korean Christians do at dawn? | Pray! | Before sunrise, the little church is quiet. "Many Korean Christians come here at dawn to pray," whispers Kimmy. Rami closes his eyes. |
 | 36 | 해운대 해변 | 코코, 패니, 찌니 | `a wide sandy beach with umbrellas and tall buildings far behind, Coco, Panny and Jjinny building a sandcastle` | What is Haeundae famous for? | Its beach! | Coco, Panny and Jjinny build a sandcastle. "Haeundae is one of Korea's most famous beaches!" says Jjinny. |
 | 37 | 감천문화마을 | 카피, 김미, 바나 | `a hillside village of small square colorful houses stacked like blocks, Kapi, Kimmy and Bana walking up the narrow stairs` | What is special about these houses? | They are colorful! | Kapi takes a photo of the hillside. "Gamcheon village is full of colorful houses, like a rainbow!" says Kimmy. |
 | 38 | 자갈치시장 | 바나, 찌니, 라미 | `a busy fish market with tanks, crabs and big fish, Bana, Jjinny and Rami peeking at a big fish` | What do people buy at Jagalchi Market? | Fresh seafood! | "Jagalchi is Korea's biggest fish market, full of fresh seafood!" says Rami. Jjinny tries not to fall into a bucket. |
