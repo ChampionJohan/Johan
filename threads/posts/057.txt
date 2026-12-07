@@ -1,0 +1,24 @@
+오늘의 투자 공부 | ROE란 무엇인가
+#ROE
+
+ROE(자기자본이익률) = 당기순이익 ÷ 자기자본(자본총계). 주주가 맡긴 돈으로 1년에 얼마를 벌었는지 보여 주는 효율 지표입니다.
+
+자본총계는 자산에서 부채를 뺀 값입니다. 10억 원 아파트를 대출 4억 원으로 샀다면 내 돈(실투자금)은 6억 원이고, 이 6억 원 대비 순이익이 ROE에 해당합니다.
+
+예) 100억 원으로 연 1억 원을 버는 사업은 ROE 1%, 10억 원으로 연 1억 원을 버는 사업은 10%입니다. 같은 이익이어도 적은 자본으로 번 쪽이 훨씬 효율적입니다.
+
+ROE의 장점은 주가나 시가총액이 들어가지 않는다는 점입니다. 주가 변동과 무관하게 사업의 효율을 보여 줍니다. 버핏이 중요하게 보는 지표이고, 연 10% 이상의 수익을 기대한다면 ROE가 꾸준히 10%를 넘는 기업을 찾는 것이 방향입니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | What Is ROE?
+#ReturnOnEquity
+
+ROE (return on equity) = net income / shareholders' equity. It shows how much a company earns in a year on the money shareholders entrusted to it.
+
+Equity is assets minus liabilities. Buy a KRW 1 billion apartment with a KRW 400 million loan and your own money is KRW 600 million; profit measured against that KRW 600 million is like ROE.
+
+Example: earning KRW 100 million a year on KRW 10 billion is an ROE of 1%; earning the same on KRW 1 billion is 10%. With the same profit, using less capital is far more efficient.
+
+ROE contains no share price or market cap, so it shows business efficiency regardless of price swings. Buffett watches it closely; if you hope for 10%+ a year, look for companies whose ROE stays above 10%.
