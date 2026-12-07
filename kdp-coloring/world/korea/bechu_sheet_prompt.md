@@ -29,3 +29,9 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 - 컬러 시트: Canva 미디어 `MAHdFRT1UJo` → `characters/bechu_color_sheet.png` (작은 미리보기 200px)
 - 선화 포즈 시트: Canva 미디어 `MAHdFTCwask` → `characters/bechu_line_sheet.png` (작은 미리보기 200px)
 - 원본 해상도 파일은 이 환경에서 내려받지 못해(Canva 다운로드 주소 차단) Canva 링크에서 직접 받아야 합니다.
+
+## 다른 디자인 후보 (Canva 미디어 ID)
+- 기존(양배추 머리 소년): MAHdFRT1UJo
+- A 양배추 몸통: MAHdFVXi5oQ
+- B 김치 항아리: MAHdFbz5Bt8
+- C 양배추 잎 모자 쓴 아이: MAHdFX--gT0
