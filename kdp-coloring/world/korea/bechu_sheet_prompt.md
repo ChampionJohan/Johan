@@ -35,3 +35,9 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 - A 양배추 몸통: MAHdFVXi5oQ
 - B 김치 항아리: MAHdFbz5Bt8
 - C 양배추 잎 모자 쓴 아이: MAHdFX--gT0
+
+## 잎이 하늘로 솟은 디자인 (참고 이미지 반영)
+- D 둥근 흰 얼굴 + 솟은 배추잎 + 도복: MAHdFTyMofg
+- E 둥근 양배추 몸통 + 솟은 잎 + 머리띠: MAHdFfUvj78
+- 선화 포즈 시트(엄지척·발차기·인사): MAHdFd8rKuE → `characters/bechu_line_sheet_leaves_up.png` (1920×1080 원본)
+- 다운로드는 export-download.canva.com 허용 후 Canva 디자인 내보내기로 받음 (미디어는 직접 내보낼 수 없어 디자인에 올려 내보냄)
