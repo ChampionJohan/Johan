@@ -151,7 +151,7 @@ def fix25(img):
     marshmallow(img, (490, 972), 60)
 
 
-def paste_char(img, box, x0, y0, h, flip=False, right=None):
+def paste_char(img, box, x0, y0, h, flip=False, right=None, xy=None):
     """characters/intro.png 의 캐릭터를 잘라(이름 글자 제외) (x0, y0)에 높이 h 로 붙인다.
     캐릭터 윤곽 안은 흰색으로 덮어 뒤 그림 선이 비치지 않게 한다(앞에 선 친구)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -172,6 +172,8 @@ def paste_char(img, box, x0, y0, h, flip=False, right=None):
     H, W = c.shape
     if right is not None:
         x0 = right - W
+    if xy is not None:                       # (가운데 x, 발끝 y)
+        x0, y0 = int(xy[0] - W / 2), int(xy[1] - H)
     reg = img[y0:y0 + H, x0:x0 + W]
     f = fill[:reg.shape[0], :reg.shape[1]] > 0
     reg[f] = 255
@@ -193,6 +195,7 @@ def paste_cutout(img, name, x0, y0, h):
     c = cv2.erode(c, np.ones((2, 2), np.uint8))              # 선 굵기를 그림에 맞춤
     m = cv2.resize(m, (c.shape[1], c.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
     H, W = c.shape
+    x0, y0 = max(0, x0), max(0, y0)
     reg = img[y0:y0 + H, x0:x0 + W]
     reg[m[:reg.shape[0], :reg.shape[1]]] = 255
     reg[:] = np.minimum(reg, c[:reg.shape[0], :reg.shape[1]])
@@ -202,6 +205,76 @@ def fix41(img):
     straw(img, (248, 702), 78)
     erase_small(img, 1110, 420, 1220, 640, max_area=6000)     # 패니 자리의 음표
     paste_cutout(img, "panny_cheer", 1000, 288, 385)          # 패니가 퍼레이드에 합류(응원 자세)
+
+
+def erase_char(img, region, seed, k=15):
+    """region(x0,y0,x1,y1) 안에서 seed 점(캐릭터 얼굴 안쪽)이 속한 캐릭터 덩어리를 통째로 지운다.
+    배경 흰 칸은 바깥에서 채워 구분하고, 가는 배경 선은 열기(open)로 떼어낸다."""
+    x0, y0, x1, y1 = region
+    R = img[y0:y1, x0:x1]
+    white = (R > 128).astype(np.uint8)
+    h, w = R.shape
+    ff = white.copy()
+    mask = np.zeros((h + 2, w + 2), np.uint8)
+    for (px, py) in [(i, 0) for i in range(0, w, 7)] + [(i, h - 1) for i in range(0, w, 7)] + \
+                    [(0, j) for j in range(0, h, 7)] + [(w - 1, j) for j in range(0, h, 7)]:
+        if ff[py, px] == 1:
+            cv2.floodFill(ff, mask, (px, py), 2)
+    body = (ff != 2).astype(np.uint8)
+    body = cv2.morphologyEx(body, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    n, lab = cv2.connectedComponents(body)
+    sel = (lab == lab[seed[1] - y0, seed[0] - x0]).astype(np.uint8)
+    sel = cv2.dilate(sel, np.ones((7, 7), np.uint8))
+    R[sel > 0] = 255
+    return sel
+
+
+def paste_intro(img, name, cx, bottom, h):
+    """intro.png 의 캐릭터를 가운데 x=cx, 발끝 y=bottom, 높이 h 로 붙인다."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from make_belongs_ring import CHARS
+    box = dict(CHARS)[name]
+    tmp = None
+    del tmp
+    paste_char(img, box, 0, 0, h, xy=(cx, bottom))
+
+
+def swap_kapi(img, region, seed, name, hs=1.0, k=15, extra=(), after_erase=None):
+    """카피를 통째로 지우고 그 자리(가운데·발끝 맞춤)에 intro.png 의 다른 친구를 세운다(카피 비중 줄이기).
+    extra: 몸을 지운 뒤 지울 카피 소품 [(상자, 점)], after_erase: 지운 뒤 붙이기 전에 할 일(가려졌던 뒤 그림 잇기)."""
+    sel = erase_char(img, region, seed, k)
+    for r, sd in extra:                      # 몸을 지운 뒤 남은 소품(모자 등)
+        erase_char(img, r, sd, 9)
+    if after_erase:
+        after_erase(img)
+    ys, xs = np.nonzero(sel)
+    x0, y0 = region[:2]
+    cx, bottom, h = x0 + (xs.min() + xs.max()) / 2, y0 + ys.max() - 3, (ys.max() - ys.min()) * hs
+    if name == "Panny_cheer":
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        c = cv2.imread(os.path.join(root, "characters", "cutouts", "panny_cheer.png"), 0)
+        w = c.shape[1] * h / c.shape[0]
+        paste_cutout(img, "panny_cheer", int(cx - w / 2), int(bottom - h), int(h))
+    else:
+        paste_intro(img, name, cx, bottom, int(h))
+
+
+SWAPS = {   # 쪽: (카피 둘레 상자, 카피 얼굴 안 한 점, 새 친구, 키 비율)
+    "07": ((130, 150, 600, 1060), (332, 442), "Coco", 1.0),
+    "08": ((20, 440, 540, 1232), (230, 610), "Coco", 1.0),
+    "12": ((30, 488, 470, 1232), (248, 708), "Panny_cheer", 1.0, 15, (),
+           lambda im: (arc(im, (310, 484), 90, 31, 0, 180, 6), arc(im, (310, 472), 88, 30, 10, 170, 5))),   # 북 아랫테
+    "16": ((40, 460, 500, 1232), (215, 607), "Coco", 1.0),
+    "23": ((30, 480, 480, 1200), (253, 670), "Bana", 0.95),
+    "26": ((60, 80, 720, 1232), (329, 506), "Coco", 1.0, 15, [((60, 80, 740, 560), (379, 228))]),   # 레인저 모자도 지움
+    "27": ((60, 580, 330, 990), (205, 743), "Peppy", 0.95),
+    "29": ((160, 400, 670, 1180), (278, 657), "Coco", 1.0),
+    "31": ((150, 380, 660, 1210), (329, 581), "Kimmy", 0.95),
+    "36": ((540, 520, 1050, 1232), (784, 758), "Rami", 1.0),
+    "40": ((60, 440, 560, 1232), (228, 708), "Coco", 1.0),
+    "43": ((100, 440, 700, 1240), (300, 700), "Coco", 1.0),
+    "45": ((20, 260, 520, 1220), (240, 480), "Kimmy", 0.95),
+}
 
 
 def fix18(img):
@@ -252,6 +325,8 @@ def main():
             shutil.copy2(os.path.join(pages, f"{n}.png"), src)
         im = cv2.imread(src, cv2.IMREAD_GRAYSCALE)
         clean_gray(im)
+        if n in SWAPS:
+            swap_kapi(im, *SWAPS[n])
         if n in FIXES:
             FIXES[n](im)
             print("고침:", n)
