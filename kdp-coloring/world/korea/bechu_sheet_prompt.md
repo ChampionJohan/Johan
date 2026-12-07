@@ -48,3 +48,8 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 - H F+G 합침(V자 잎 한쪽 빨강, 승리 포즈): MAHdFVUsvSI
 - 색칠책이라 선화에서는 빨강/초록 차이를 잎 무늬(빨강 쪽은 양념 점무늬)로만 구분합니다.
 - V 손짓은 손바닥이 앞을 향한 평화 V만 사용(뒤집힌 V 금지).
+
+## 캐릭터화 F 후보 (Canva media id)
+- F2 food style (큰 둥근 배추 머리+작은 도복 몸): MAHdFfT11mg
+- F3 cabbage body (배추 통째 몸+머리띠): MAHdFdCEmTg
+- F2 line sheet (엄지척·발차기·인사): MAHdFayClN4
