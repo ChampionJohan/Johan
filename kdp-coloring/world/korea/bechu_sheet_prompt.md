@@ -41,3 +41,10 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 - E 둥근 양배추 몸통 + 솟은 잎 + 머리띠: MAHdFfUvj78
 - 선화 포즈 시트(엄지척·발차기·인사): MAHdFd8rKuE → `characters/bechu_line_sheet_leaves_up.png` (1920×1080 원본)
 - 다운로드는 export-download.canva.com 허용 후 Canva 디자인 내보내기로 받음 (미디어는 직접 내보낼 수 없어 디자인에 올려 내보냄)
+
+## 반반 색·승리 V 디자인
+- F 잎 한쪽 빨강·한쪽 초록: MAHdFYWFzLg
+- G 승리 V 손짓 + V자로 벌어진 잎(초록): MAHdFZnDh6M
+- H F+G 합침(V자 잎 한쪽 빨강, 승리 포즈): MAHdFVUsvSI
+- 색칠책이라 선화에서는 빨강/초록 차이를 잎 무늬(빨강 쪽은 양념 점무늬)로만 구분합니다.
+- V 손짓은 손바닥이 앞을 향한 평화 V만 사용(뒤집힌 V 금지).
