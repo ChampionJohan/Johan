@@ -61,3 +61,7 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 ## I2 수정안 (옆모습 눈 앞으로, 빨간 신발, 검은 띠)
 - color: MAHdFSQp8SY
 - line: MAHdFbV2jKE
+
+## I3 (배에 태극문양 추가, 고해상도 1920x1080)
+- color: MAHdFXPLxBo -> characters/bechu_color_sheet_hi.png
+- line: MAHdFXlk-Ns -> characters/bechu_line_sheet_hi.png
