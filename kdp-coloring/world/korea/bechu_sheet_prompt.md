@@ -24,3 +24,8 @@ Round mitten hands with no pointing fingers, two legs joined to the body, both s
 5. 회색 얼룩·번짐 없음
 6. 이름이 김미와 헷갈리지 않는가 (Bechu)
 7. 승인 후 `characters/faces/Bechu.png` 로 얼굴 컷 추출 (`tools/make_faces.py` REGION에 배추 추가)
+
+## 생성 결과 (2026-12, Canva)
+- 컬러 시트: Canva 미디어 `MAHdFRT1UJo` → `characters/bechu_color_sheet.png` (작은 미리보기 200px)
+- 선화 포즈 시트: Canva 미디어 `MAHdFTCwask` → `characters/bechu_line_sheet.png` (작은 미리보기 200px)
+- 원본 해상도 파일은 이 환경에서 내려받지 못해(Canva 다운로드 주소 차단) Canva 링크에서 직접 받아야 합니다.

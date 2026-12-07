@@ -49,6 +49,10 @@ def main():
         chars = " ".join(DNA[n] + "." for n in names)
         count = (f"Exactly {len(names)} {"character appears" if len(names) == 1 else "characters appear"} in this picture, no more and no fewer: "
                  + ", ".join(n.split(":")[0].split(",")[0] for n in (DNA[x] for x in names)) + ". ")
+        if "카피" in names or "코코" in names:
+            count += ("Kapi and Coco are capybaras in every angle: in side or three-quarter view keep the long wide blunt rectangular snout with a big flat nose "
+                      "and tiny round ears on top of the head, never a bear or dog face. ")
+        count += "Every character keeps the same outfit as in the reference sheet; no costume changes. "
         out.append(f"## {no}. {title}\n\n```\n{STYLE}\n{count}\nCharacters: {chars}\nScene: {scene}.\n```\n")
     path = f"{book}/prompts_full.md"
     open(path, "w", encoding="utf-8").write("\n".join(out))
