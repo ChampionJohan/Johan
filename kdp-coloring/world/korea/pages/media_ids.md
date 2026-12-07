@@ -65,3 +65,4 @@
 | 39 최종 | MAHdFlt8iY0 | 〃 |
 | 40 최종 | MAHdFrQTVpE | 〃 |
 | 41 최종 | MAHdFieYxxE | 〃 |
+| 33 최종(첨성대 수정) | MAHdFiWNFBw | 병 모양 → 사다리꼴 석탑, 사각 창, 우물 정자 꼭대기, 1600px 확인 |
