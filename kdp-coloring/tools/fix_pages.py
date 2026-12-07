@@ -252,6 +252,9 @@ def paste_cutout(img, name, x0, y0, h, keep=1.0):
     reg = img[y0:y0 + H, x0:x0 + W]
     reg[m[:reg.shape[0], :reg.shape[1]]] = 255
     reg[:] = np.minimum(reg, c[:reg.shape[0], :reg.shape[1]])
+    full = np.zeros(img.shape, bool)
+    full[y0:y0 + reg.shape[0], x0:x0 + reg.shape[1]] = m[:reg.shape[0], :reg.shape[1]]
+    return full
 
 
 def fix41(img):
@@ -400,6 +403,17 @@ def fix30(img):
         img[m] = keep[m]
 
 
+def fix25_more(img, pre):
+    # 패니를 텐트 줄 앞으로(얼굴이 가리지 않게), 김미에게 마시멜로 꼬치
+    tmp = pre.copy()
+    m = paste_cutout(tmp, "panny_cheer", 623, 205, 420)
+    m[:, :752] = False
+    m[:, 872:] = False
+    img[m] = tmp[m]
+    line(img, [(842, 610), (806, 640), (772, 668)], 5)
+    marshmallow(img, (754, 682), -40)
+
+
 def fix38(img):
     # 패니 다리·치마 주름 선이 흐려 끊김 → 이어 그림
     line(img, [(939, 921), (940, 938), (941, 956)], 5)       # 왼다리 안쪽
@@ -407,14 +421,36 @@ def fix38(img):
     line(img, [(931, 818), (934, 831), (937, 845)], 4)       # 별 위 치마 주름
     img[935:946, 930:938] = 255                               # 다리 사이 작은 점
     # 카피 모자: 앞 이음선이 흐려 끊김, 오른쪽 둘레가 챙에 닿지 않음
-    line(img, [(311, 391), (312, 410), (313, 428), (315, 447), (316, 476)], 4)
+    img[438:456, 300:309] = 255                               # 모자 위 작은 얼룩
+    line(img, [(311, 391), (312, 410), (313, 428), (315, 447), (316, 476)], 6)
     line(img, [(403, 444), (402, 451), (400, 458)], 5)
+    # 패니 손(국자 잡은 팔) 아래 끊긴 선
+    line(img, [(997, 724), (1001, 737), (1008, 750)], 5)
+
+
+def fix30_hand(img):
+    # 라미가 흔드는 손: 오른쪽 윤곽이 빠짐 → 그림 / 손등의 점·웃는 입처럼 보이는 얼룩 지움
+    img[522:535, 854:869] = 255
+    img[542:563, 846:879] = 255
+    line(img, [(851, 520), (856, 535), (856, 551), (849, 566)], 5)
+
+
+def fix20(img):
+    # 연필꽂이 맨 오른쪽 연필이 종이 선과 엉켜 보임 → 또렷한 연필로 다시 그림(꽂이 테두리 위까지만)
+    body = np.array([(166, 1032), (192, 1032), (199, 968), (173, 968)], np.int32)
+    tip = np.array([(173, 968), (199, 968), (189, 934)], np.int32)
+    cv2.fillPoly(img, [body, tip], 255)
+    cv2.polylines(img, [np.array([(166, 1032), (173, 968), (189, 934), (199, 968), (192, 1032)], np.int32)],
+                  False, 0, 6, cv2.LINE_AA)
+    line(img, [(173, 968), (199, 968)], 5)
+    line(img, [(183, 952), (194, 952)], 4)                    # 연필심 경계
 
 
 def fix18(img):
-    # Panny: 치마의 별 아래쪽이 흐림 → 다시 그림 / 들어 올린 다리가 빠짐 → 다리 윗선 추가
+    # Panny: 치마의 별 아래쪽이 흐림 → 다시 그림. 별 양옆 지저분한 선 지움(들어 올린 다리는 치마 밑 신발로 충분)
+    erase_small(img, 915, 752, 940, 805, 600)
+    erase_small(img, 994, 758, 1015, 805, 600)
     line(img, [(950, 815), (967, 801), (989, 812)], 5)
-    line(img, [(1018, 836), (1033, 845), (1053, 857)], 5)
 
 
 def fix49(img):
@@ -435,6 +471,8 @@ def fix49(img):
     arc(img, (752, 830), 20, 13, 0, 180, 5)
 
 
+_pre25 = [None]
+
 FIXES = {
     "04": lambda im: straw(im, (700, 410), 80),
     "24": lambda im: straw(im, (397, 198), 74, w=11, erase_knob=(397, 172, 22)),
@@ -442,9 +480,13 @@ FIXES = {
     "47": lambda im: (cv2.line(im, (627, 786), (673, 786), 0, 5, cv2.LINE_AA), straw(im, (650, 800), 70, w=11, erase_knob=(650, 773, 19))),
     "49": lambda im: (fix49(im), behind(im, [((850, 470, 1250, 1100), (1000, 760))],      # 패니도 함께(라미 뒤, 창가)
                                          lambda m: paste_cutout(m, "panny_cheer", 878, 120, 540))),
-    "25": lambda im: (fix25(im), behind(im, [((430, 150, 760, 720), (560, 451)), ((760, 150, 1200, 740), (939, 487))],
-                                       lambda m: paste_cutout(m, "panny_cheer", 623, 205, 420))),
-    "30": fix30,
+    "25": lambda im: (fix25(im), _pre25.__setitem__(0, im.copy()), behind(im, [((430, 150, 760, 720), (560, 451)), ((760, 150, 1200, 740), (939, 487))],
+                                       lambda m: paste_cutout(m, "panny_cheer", 623, 205, 420)),
+                       fix25_more(im, _pre25[0])),
+    "22": lambda im: (line(im, [(744, 513), (755, 505), (766, 500)], 6),   # 김미 머리선이 리본까지 닿지 않음
+                      erase_small(im, 810, 440, 826, 460, 200)),
+    "30": lambda im: (fix30(im), fix30_hand(im)),
+    "20": fix20,
     "18": fix18,
     "38": fix38,
     "36": lambda im: line(im, [(374, 822), (380, 836), (386, 850), (391, 863), (396, 876)], 5),   # 바나 한복 오른쪽 옆선 끊김

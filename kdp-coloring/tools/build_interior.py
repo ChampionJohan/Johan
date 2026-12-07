@@ -20,6 +20,13 @@ from reportlab.lib.units import inch
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+# 어린이용 둥근 글씨체 Fredoka (SIL OFL, fonts/Fredoka-OFL.txt)
+_FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts")
+pdfmetrics.registerFont(TTFont("Kid", os.path.join(_FD, "Fredoka-500.ttf")))
+pdfmetrics.registerFont(TTFont("Kid-Bold", os.path.join(_FD, "Fredoka-600.ttf")))
 
 TRIM = 8.5 * inch          # 판형 8.5 x 8.5
 MARGIN = 0.5 * inch        # KDP 최소 여백(0.375~0.5")보다 넉넉하게
@@ -74,11 +81,11 @@ def draw_caption(c, q, a):
     c.roundRect(MARGIN, MARGIN, ART, CAP_H - 0.1 * inch, 10)
     w = ART - 0.4 * inch
     l1 = f"Kapi Asks: {q}"
-    s1 = fit(l1, "Helvetica-Bold", 13, w)
-    c.setFont("Helvetica-Bold", s1)
+    s1 = fit(l1, "Kid-Bold", 13, w)
+    c.setFont("Kid-Bold", s1)
     c.drawCentredString(TRIM / 2, MARGIN + CAP_H * 0.55, l1)
-    s2 = fit(a, "Helvetica", 12, w)
-    c.setFont("Helvetica", s2)
+    s2 = fit(a, "Kid", 12, w)
+    c.setFont("Kid", s2)
     c.drawCentredString(TRIM / 2, MARGIN + CAP_H * 0.2, a)
 
 
@@ -97,29 +104,29 @@ def draw_story_page(c, no, story, q, a):
     """동화책 모드: 왼쪽 페이지에 이야기 + Kapi Asks, 오른쪽 페이지에 색칠 그림."""
     w = ART - 0.6 * inch
     size = 22
-    lines = wrap(story, "Helvetica-Bold", size, w)
+    lines = wrap(story, "Kid-Bold", size, w)
     while len(lines) > 4 and size > 14:
         size -= 1
-        lines = wrap(story, "Helvetica-Bold", size, w)
+        lines = wrap(story, "Kid-Bold", size, w)
     lead = size * 1.45
     y = TRIM * 0.62 + (len(lines) - 1) * lead / 2
-    c.setFont("Helvetica-Bold", size)
+    c.setFont("Kid-Bold", size)
     for ln in lines:
         c.drawCentredString(TRIM / 2, y, ln); y -= lead
     # Kapi Asks 상자
     bh = 1.5 * inch
     c.setLineWidth(1.5)
     c.roundRect(MARGIN + 0.3 * inch, MARGIN + 0.5 * inch, ART - 0.6 * inch, bh, 14)
-    c.setFont("Helvetica-Bold", 15)
+    c.setFont("Kid-Bold", 15)
     c.drawCentredString(TRIM / 2, MARGIN + 0.5 * inch + bh - 0.38 * inch, "Kapi Asks!")
-    for i, (txt, font) in enumerate([(q, "Helvetica-Oblique"), (a, "Helvetica")]):
+    for i, (txt, font) in enumerate([(q, "Kid"), (a, "Kid")]):
         sz = 13
         ls = wrap(txt, font, sz, w - 0.4 * inch)
         c.setFont(font, sz)
         yy = MARGIN + 0.5 * inch + bh - 0.72 * inch - i * 0.42 * inch
         for ln in ls[:2]:
             c.drawCentredString(TRIM / 2, yy, ln); yy -= sz * 1.2
-    c.setFont("Helvetica", 10)
+    c.setFont("Kid", 10)
     c.drawCentredString(TRIM / 2, MARGIN * 0.6, str(int(no)))
 
 
@@ -173,8 +180,8 @@ def draw_combined(c, img, story, q, a, dotted=False, no=None, asker="Kapi"):
         return lines, h
 
     boxes = [
-        [(story, "Helvetica-Bold", 14)],
-        [((f"{asker} Asks #{no}: " if no else f"{asker} Asks: ") + q, "Helvetica-Bold", 14.5), ("My answer: " + "_" * 30, "Helvetica-Bold", 16), ("(Check your answer on the last page!)", "Helvetica-Oblique", 10)],
+        [(story, "Kid-Bold", 14)],
+        [((f"{asker} Asks #{no}: " if no else f"{asker} Asks: ") + q, "Kid-Bold", 14.5), ("My answer: " + "_" * 30, "Kid-Bold", 16), ("(Check your answer on the last page!)", "Kid", 10)],
     ]
     for bi, parts in enumerate(boxes):
         # 모든 쪽 통일: 이야기는 항상 위, Kapi Asks/Says 는 항상 아래, 둘 다 가운데·같은 너비
@@ -215,7 +222,7 @@ def draw_combined(c, img, story, q, a, dotted=False, no=None, asker="Kapi"):
             ty -= sz * 0.25
 
 
-def centered(c, text, y, size, font="Helvetica"):
+def centered(c, text, y, size, font="Kid"):
     c.setFont(font, size)
     c.drawCentredString(TRIM / 2, y, text)
 
@@ -242,7 +249,7 @@ def intro_page(c):
     paths = [os.path.join(CHAR_DIR, f + ".png") for f, _, _ in CHARS]
     if not all(os.path.exists(p) for p in paths):
         return False
-    centered(c, "Meet the Friends!", TRIM - MARGIN - 0.35 * inch, 30, "Helvetica-Bold")
+    centered(c, "Meet the Friends!", TRIM - MARGIN - 0.35 * inch, 30, "Kid-Bold")
     cell = ART / 4
     img_s = cell - 0.15 * inch
     rows = [(CHARS[:4], paths[:4]), (CHARS[4:], paths[4:])]
@@ -254,9 +261,9 @@ def intro_page(c):
             cx = x0 + cell * k + cell / 2
             img = clean_lineart(pth)
             c.drawImage(ImageReader(img), cx - img_s / 2, y_img, img_s, img_s)
-            c.setFont("Helvetica-Bold", 17)
+            c.setFont("Kid-Bold", 17)
             c.drawCentredString(cx, y_img - 0.3 * inch, name)
-            c.setFont("Helvetica", fit(line, "Helvetica", 10, cell - 0.08 * inch))
+            c.setFont("Kid", fit(line, "Kid", 10, cell - 0.08 * inch))
             c.drawCentredString(cx, y_img - 0.55 * inch, line)
     return True
 
@@ -268,13 +275,13 @@ def answer_key(c, items, blank):
     size, lh = 9.5, 12.5
 
     def header():
-        centered(c, "Answers", TRIM - MARGIN - 0.2 * inch, 22, "Helvetica-Bold")
+        centered(c, "Answers", TRIM - MARGIN - 0.2 * inch, 22, "Kid-Bold")
         centered(c, "Did you get them right? Check your answers here!", TRIM - MARGIN - 0.48 * inch, 11)
 
     header()
     col, y = 0, top
     for no, ans in items:
-        lines = wrap(f"{no}. {ans}", "Helvetica", size, col_w)
+        lines = wrap(f"{no}. {ans}", "Kid", size, col_w)
         if y - lh * len(lines) < MARGIN:
             if col == 0:
                 col, y = 1, top
@@ -282,7 +289,7 @@ def answer_key(c, items, blank):
                 blank(); header(); col, y = 0, top
         x = MARGIN + col * (col_w + 0.3 * inch)
         for k, ln in enumerate(lines):
-            c.setFont("Helvetica", size)
+            c.setFont("Kid", size)
             c.drawString(x + (0 if k == 0 else 10), y, ln)
             y -= lh
         y -= 3
@@ -330,16 +337,16 @@ def belongs_page(c):
         t = "This Book Belongs To"
         y, l, r = span(0.25)
         fs = 20
-        while c.stringWidth(t, "Helvetica-Bold", fs) > (r - l) and fs > 10:
+        while c.stringWidth(t, "Kid-Bold", fs) > (r - l) and fs > 10:
             fs -= 0.5
-        c.setFont("Helvetica-Bold", fs)
+        c.setFont("Kid-Bold", fs)
         c.drawCentredString((l + r) / 2, y - fs * 0.35, t)
         c.setLineWidth(1.4)
         for f in (0.47, 0.66):                       # 이름 2줄(긴 이름도 두 줄로)
             y, l, r = span(f)
             c.line(l + 0.05 * inch, y, r - 0.05 * inch, y)
         return
-    centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Helvetica-Bold")
+    centered(c, "This Book Belongs To", TRIM - MARGIN - 0.55 * inch, 30, "Kid-Bold")
     c.setLineWidth(1.5)
     for k in range(2):
         y = TRIM - MARGIN - 1.25 * inch - k * 0.6 * inch
@@ -357,7 +364,7 @@ BELONGS_R = 0.11   # 빈 원 반지름(그림 크기 대비)
 
 
 def color_test(c):
-    centered(c, "Color Test Page", TRIM - MARGIN - 0.35 * inch, 26, "Helvetica-Bold")
+    centered(c, "Color Test Page", TRIM - MARGIN - 0.35 * inch, 26, "Kid-Bold")
     centered(c, "Try your crayons, pencils and markers here first!", TRIM - MARGIN - 0.65 * inch, 12)
     art = os.path.join(CHAR_DIR, "color_test.png")  # 찌니 물건 모음 (라면·우유·컵·치약·수건·장갑·양말·안경 등)
     if os.path.exists(art):
@@ -411,12 +418,12 @@ def main():
         c.showPage(); pages += 1
 
     # 1. 제목
-    centered(c, a.title, TRIM * 0.62, 30, "Helvetica-Bold")
+    centered(c, a.title, TRIM * 0.62, 30, "Kid-Bold")
     centered(c, a.subtitle, TRIM * 0.54, 20)
     centered(c, a.author, TRIM * 0.25, 14)
     blank()
     # 2. 저작권
-    c.setFont("Helvetica", 9)
+    c.setFont("Kid", 9)
     for i, line in enumerate([
         f"Copyright (c) {a.year} {a.author}. All rights reserved.",
         "No part of this book may be reproduced in any form without written",
@@ -453,7 +460,7 @@ def main():
             blank()
             if a.single:
                 blank()  # 한 면 인쇄: 그림 뒷면은 비움 (사인펜 번짐 방지)
-        centered(c, "The End", TRIM * 0.55, 30, "Helvetica-Bold")
+        centered(c, "The End", TRIM * 0.55, 30, "Kid-Bold")
         centered(c, f"See you in {a.next}!", TRIM * 0.45, 18)
         blank()
         if not a.single:
@@ -496,7 +503,7 @@ def main():
             story_or_blank(names[i + 1])  # 다음 그림의 이야기(왼쪽) 또는 공백
         else:
             if storybook:
-                centered(c, "The End", TRIM / 2, 30, "Helvetica-Bold")
+                centered(c, "The End", TRIM / 2, 30, "Kid-Bold")
             blank()
 
     color_test(c)
