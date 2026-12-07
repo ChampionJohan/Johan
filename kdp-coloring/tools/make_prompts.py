@@ -15,7 +15,8 @@ STYLE = ("Black and white coloring book page for kids and teens, cute kawaii chi
          "all eyes, noses and mouths are clean closed outlines with no smudges and no gray fill. "
          "IMPORTANT: draw belts, skirts, shoes, sneakers, hats, sashes and flags as OUTLINES ONLY with an empty white interior, "
          "absolutely NO solid black or dark filled areas anywhere (only the small round eye dots may be black), nothing is colored in or red, "
-         "no part of any prop covers a character's face, snout or nose.")
+         "no part of any prop covers a character's face, snout or nose. "
+         "Never draw the Korean national flag or any trigram bars: if a flag or banner is needed draw it as a plain EMPTY rectangle with nothing inside (the real flag is added later by a tool).")
 
 DNA = {
     "카피": "Kapi: a chubby round capybara kid (clearly a capybara, not a bear: a long wide rectangular snout with a big flat nose, tiny round ears on top) with short stubby legs, small calm dot eyes, a baseball cap slightly tilted, a denim jacket over a t-shirt with a small star, high-top sneakers, a small backpack with a heart keychain, a camera on a strap",
