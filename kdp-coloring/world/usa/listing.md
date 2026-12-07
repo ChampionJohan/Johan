@@ -23,7 +23,7 @@
 > 형식 참고: 아마존 색칠책 1위 상품(Coco Wyo, Cozy Friends)의 설명 구조 = 굵은 핵심 문장 → 짧은 소개 → "includes:" 목록(쪽수·한 면 인쇄·크기·해상도) → 선물 문구.
 
 ```
-This book is filled with <b>a fun trip across America with super cute snack friends</b>. Kapi the capybara and his twin sister Coco welcome Kimmy the rice ball, Bana the banana-milk girl, Peppy the little chick, Rami the noodle boy and Panny the pancake cheerleader. Seeing the Statue of Liberty, visiting the White House and camping at the Grand Canyon have <b>never been this fun</b>! And it's even better when you <b>read, answer and color</b> with Kapi.
+This book is filled with <b>a fun trip across America with super cute snack friends</b>. Kapi the capybara and his twin sister Coco welcome Kimmy the rice ball, Bana the banana-milk girl, Hotto the little chick, Rami the noodle boy and Panny the pancake cheerleader. Seeing the Statue of Liberty, visiting the White House and camping at the Grand Canyon have <b>never been this fun</b>! And it's even better when you <b>read, answer and color</b> with Kapi.
 
 Every page has a short story told by the friends and a "Kapi Asks!" question about the USA. The hint is hidden in the story, so kids can find the answer, write it on the line, and check it on the last page.
 

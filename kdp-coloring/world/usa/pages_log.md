@@ -59,4 +59,4 @@
 | 파일 | Canva ID | 용도 |
 |---|---|---|
 | belongs.png | MAHc9vuNC5g | This Book Belongs To: 7명이 같은 간격으로 꽃 화환에 꽃을 건넴 |
-| color_test.png | MAHc9nkHlq0 | Color Test: 페피 물건 16개 |
+| color_test.png | MAHc9nkHlq0 | Color Test: 호토 물건 16개 |

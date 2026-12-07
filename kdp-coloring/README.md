@@ -10,7 +10,7 @@
 kdp-coloring/
   characters.md         캐릭터 12명 설정 + 이미지 프롬프트 (전 권 공통)
   kapi_sheet.md         주인공 카피 캐릭터 시트 프롬프트 (컬러·표정·포즈·선화)
-  friends_sheets.md     김미·바나·페피·라미 시트 프롬프트 + 5명 단체 라인업
+  friends_sheets.md     김미·바나·호토·라미 시트 프롬프트 + 5명 단체 라인업
   book1/
     TODAY.md            ★ 1권 오늘 작업 순서 (여기부터 보세요)
     scenes.md           50장 장면 목록 + 장면별 프롬프트

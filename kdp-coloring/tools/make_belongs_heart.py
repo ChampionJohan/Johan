@@ -19,12 +19,12 @@ OUT = os.path.join(ROOT, "characters", "belongs_heart.png")
 META = os.path.join(ROOT, "characters", "belongs_heart.json")
 C0 = (628, 640)        # 원래 화환 중심
 ERASE_R = 240          # 이 반지름 안(화환)은 지운다
-# 캐릭터 7명의 대략 몸 중심(원본 1264px 좌표): 카피, 페피, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
+# 캐릭터 7명의 대략 몸 중심(원본 1264px 좌표): 카피, 호토, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
 # 손에 든 꽃 중심(원본 좌표): 카피, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
 HELD = [(432, 383, 0), (828, 388, 2), (964, 661, 3), (712, 981, 4), (550, 975, 5), (294, 668, 6)]   # (x, y, 캐릭터 번호)
 HELD_R = 54
-PEPPY_FLOWER = (631, 289)
-# 머리 꼭대기(원본 좌표, 캐릭터 번호 순): 카피, 페피, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
+HOTTO_FLOWER = (631, 289)
+# 머리 꼭대기(원본 좌표, 캐릭터 번호 순): 카피, 호토, 코코, 오른쪽, 오른쪽 아래, 왼쪽 아래, 왼쪽
 TOPS = [(300, 135), (630, 18), (920, 145), (1140, 452), (943, 772), (288, 795), (140, 448)]
 ANCHORS = [(290, 340), (630, 250), (940, 340), (1110, 690), (860, 1010), (380, 1000), (150, 660)]
 # 추가 씨앗(x, y, 캐릭터 번호): 머리·발 등 다른 캐릭터와 닿는 곳
@@ -102,9 +102,9 @@ def main():
     yy, xx = np.mgrid[0:h, 0:w]
     g = g.copy()
     rad0 = np.hypot(xx - C0[0], yy - C0[1])
-    up = np.abs(np.arctan2(yy - C0[1], xx - C0[0]) + math.pi / 2) < 0.30   # 페피 발 쪽은 덜 지운다
+    up = np.abs(np.arctan2(yy - C0[1], xx - C0[0]) + math.pi / 2) < 0.30   # 호토 발 쪽은 덜 지운다
     g[(rad0 < ERASE_R) | ((rad0 < 272) & ~up)] = 255
-    # 손에 든 꽃: 잘리거나 줄기·찌꺼기가 붙은 원래 꽃을 지운다(새 꽃은 캐릭터를 옮긴 뒤 그린다). 페피는 두 손으로 감싸 그대로.
+    # 손에 든 꽃: 잘리거나 줄기·찌꺼기가 붙은 원래 꽃을 지운다(새 꽃은 캐릭터를 옮긴 뒤 그린다). 호토는 두 손으로 감싸 그대로.
     for fx, fy, _ in HELD:
         dd = np.hypot(xx - fx, yy - fy)
         ca = math.atan2(C0[1] - fy, C0[0] - fx)
@@ -178,11 +178,11 @@ def main():
         dx = int(round((cx - C0[0]) * (spread - 1) + oc[0] - C0[0]))
         dy = int(round((cy - C0[1]) * (spread - 1) + oc[1] - C0[1]))
         paste_heart(canvas, tx + dx, ty + dy - 58, 84, 5)
-    # 페피는 두 손으로 꽃을 감싸 쥐고 있어 꽃 대신 하트를 쥐게 한다
+    # 호토는 두 손으로 꽃을 감싸 쥐고 있어 꽃 대신 하트를 쥐게 한다
     cx, cy = ANCHORS[1]
     dx = int(round((cx - C0[0]) * (spread - 1) + oc[0] - C0[0]))
     dy = int(round((cy - C0[1]) * (spread - 1) + oc[1] - C0[1]))
-    paste_heart(canvas, PEPPY_FLOWER[0] + dx, PEPPY_FLOWER[1] + dy + 4, 122, 5)
+    paste_heart(canvas, HOTTO_FLOWER[0] + dx, HOTTO_FLOWER[1] + dy + 4, 122, 5)
     # 꽃 하트: 들고 있는 꽃들 안쪽에 들어가는 크기
     R = inner * 1.0                      # 하트 바깥 반지름 정도(가장 안쪽 선보다 안)
     sc = R / 17.5

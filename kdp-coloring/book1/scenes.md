@@ -30,39 +30,39 @@
 | 10 | 현관에서 신발 벗기 | 카피, 김미 | `Korean home entrance with a shoe rack and slippers, Kimmy showing Kapi to take off shoes` |
 | 11 | 온돌방에 이불 깔기 | 카피, 바나 | `warm floor room with folded blankets and floor cushions, Bana spreading a thick blanket, Kapi helping` |
 | 12 | 첫 한국 식당 — 찌개와 반찬 | 카피, 김미 | `small Korean restaurant table with a bubbling stew pot and many tiny side dishes, Kapi amazed` |
-| 13 | 젓가락 사용 연습 | 카피, 페피 | `Kapi practicing metal chopsticks picking up beans, Peppy cheering, bowls on the table` |
+| 13 | 젓가락 사용 연습 | 카피, 호토 | `Kapi practicing metal chopsticks picking up beans, Hotto cheering, bowls on the table` |
 | 14 | 동네 골목길 산책 | 카피, 김미 | `narrow neighborhood alley with small houses, flower pots, a cat, Kapi and Kimmy walking` |
 | 15 | 카페에서 거품 커피 마시기 | 카피, 바나 | `cute cafe interior with cakes in a display case, whipped coffee drinks, Kapi and Bana at a table` |
 | 16 | 한글 간판 배우기 | 카피, 김미 | `street with many shop signs of simple shapes, Kimmy pointing, Kapi writing in a notebook` |
-| 17 | 버스 정류장에서 버스 기다리기 | 카피, 페피 | `bus stop with a digital arrival board and a bench, Kapi and Peppy waiting, a cute bus arriving` |
+| 17 | 버스 정류장에서 버스 기다리기 | 카피, 호토 | `bus stop with a digital arrival board and a bench, Kapi and Hotto waiting, a cute bus arriving` |
 | 18 | 빵집에서 빵 고르기 | 카피, 바나 | `bakery with shelves of buns, croissants and a tray with tongs, Kapi choosing bread` |
 | 19 | 동네 마트 장보기 | 카피, 김미 | `small grocery store aisle with fruits, vegetables and a shopping basket, Kapi shopping` |
-| 20 | 공원 야외 운동기구 | 카피, 페피 | `neighborhood park with outdoor exercise machines, trees, Peppy on a twist machine, Kapi stretching` |
+| 20 | 공원 야외 운동기구 | 카피, 호토 | `neighborhood park with outdoor exercise machines, trees, Hotto on a twist machine, Kapi stretching` |
 | 21 | 셀프 빨래방 | 카피 | `self laundromat with round washing machines, laundry baskets and socks, Kapi folding clothes` |
 | 22 | 옥상에서 빨래 널기 | 카피, 바나 | `rooftop with laundry lines, clothes, potted chili plants, city rooftops in the background` |
 | 23 | 공유 부엌에서 라면 끓이기 | 카피, 라미 | `shared kitchen with a small pot of noodles on a stove, Rami supervising, Kapi with chopsticks` |
 | 24 | 설거지 | 카피, 라미 | `kitchen sink with bubbles, plates and cups, Kapi washing dishes, Rami drying` |
-| 25 | 방 청소 | 카피, 페피 | `room cleaning, broom, vacuum, dust cloud, Peppy chasing dust bunnies, Kapi tidying shelves` |
+| 25 | 방 청소 | 카피, 호토 | `room cleaning, broom, vacuum, dust cloud, Hotto chasing dust bunnies, Kapi tidying shelves` |
 | 26 | 동네 미용실 | 카피, 바나 | `cute hair salon with mirrors, chairs and hair tools, Bana styling Kapi's fur` |
-| 27 | 생활용품 가게 쇼핑 | 카피, 페피 | `variety goods store with stationery, cups, toys and baskets on shelves, Kapi with a full basket` |
+| 27 | 생활용품 가게 쇼핑 | 카피, 호토 | `variety goods store with stationery, cups, toys and baskets on shelves, Kapi with a full basket` |
 | 28 | 문구점에서 엽서 쓰기 | 카피 | `stationery shop counter, postcards, stickers and pens, Kapi writing a postcard` |
 | 29 | 우체국에서 엽서 보내기 | 카피, 김미 | `post office with a red mailbox, parcels and stamps, Kapi dropping a postcard` |
 | 30 | 비 오는 날 우산 쓰고 걷기 | 카피, 김미 | `rainy street with puddles and raindrops, Kapi and Kimmy under transparent umbrellas, boots` |
-| 31 | 강변 공원 자전거 타기 | 카피, 페피 | `riverside park with a bike path, bridges in the distance, Kapi riding a bicycle, Peppy in the basket` |
-| 32 | 치킨 배달 받기 | 카피, 페피 | `doorway with a delivery box of fried chicken, Peppy excited, Kapi holding the box` |
-| 33 | 동네 놀이터 | 카피, 김미, 페피 | `playground with a slide, swings and sand, characters playing` |
+| 31 | 강변 공원 자전거 타기 | 카피, 호토 | `riverside park with a bike path, bridges in the distance, Kapi riding a bicycle, Hotto in the basket` |
+| 32 | 치킨 배달 받기 | 카피, 호토 | `doorway with a delivery box of fried chicken, Hotto excited, Kapi holding the box` |
+| 33 | 동네 놀이터 | 카피, 김미, 호토 | `playground with a slide, swings and sand, characters playing` |
 | 34 | 꽃집 | 카피, 바나 | `flower shop full of buckets of flowers and plants, Bana wrapping a bouquet for Kapi` |
 | 35 | 한국어 수업 | 카피, 김미 | `small classroom with a whiteboard of simple shapes, Kimmy teaching, Kapi raising a hand` |
 | 36 | 김밥 말기 체험 | 카피, 김미 | `kitchen counter with a bamboo mat, rice, vegetables and seaweed, Kapi rolling a kimbap` |
 | 37 | 반찬가게 구경 | 카피, 바나 | `side dish shop with many containers of pickled vegetables, Kapi tasting, Bana smiling` |
 | 38 | 도서관에서 그림책 읽기 | 카피, 바나 | `cozy library with tall bookshelves, bean bag chairs and picture books, Bana reading to Kapi` |
 | 39 | 한국 학교 운동장 구경 | 카피, 김미 | `Korean school yard with a soccer goal, a flag pole and a school building, Kimmy showing Kapi around` |
-| 40 | 태권도장 체험 | 카피, 페피 | `taekwondo studio with mats and kick pads, Kapi in a white uniform kicking, Peppy cheering` |
-| 41 | 골목 전통 놀이 (제기차기·딱지치기) | 카피, 페피, 김미 | `alley playing traditional games, a feather shuttlecock kick toy and folded paper tiles on the ground` |
+| 40 | 태권도장 체험 | 카피, 호토 | `taekwondo studio with mats and kick pads, Kapi in a white uniform kicking, Hotto cheering` |
+| 41 | 골목 전통 놀이 (제기차기·딱지치기) | 카피, 호토, 김미 | `alley playing traditional games, a feather shuttlecock kick toy and folded paper tiles on the ground` |
 | 42 | 공원에서 강아지 산책 | 카피, 바나 | `park path with trees and benches, Kapi and Bana walking a fluffy puppy on a leash, butterflies` |
 | 43 | 비빔밥 만들기 체험 | 카피, 김미 | `kitchen table with a big bowl of rice and colorful vegetables in sections, Kapi mixing with a spoon` |
 | 44 | 글자 블록으로 이름 만들기 | 카피, 김미 | `kids' table with big wooden letter blocks of simple shapes, Kapi stacking blocks, Kimmy helping` |
-| 45 | 보드게임 카페 | 카피, 페피, 라미 | `board game cafe with shelves of game boxes, dice and cards on a table, characters laughing` |
+| 45 | 보드게임 카페 | 카피, 호토, 라미 | `board game cafe with shelves of game boxes, dice and cards on a table, characters laughing` |
 | 46 | 친구들이 보낸 선물 상자 열기 | 카피, 바나 | `room with an opened gift box full of plushies, snacks and a letter with a heart, confetti` |
 | 47 | 친구들과 단체 사진 | 전원 | `park with a camera on a tripod, all friends posing together with peace signs, flowers around` |
 | 48 | 옥상 야경 파티 | 전원 | `rooftop night party with string lights, a small table of snacks, city skyline and stars` |

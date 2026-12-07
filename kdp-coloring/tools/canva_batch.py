@@ -10,11 +10,11 @@ TAG = {
  "코코": ("Coco (Kapi's twin sister, the SAME capybara face as Kapi with a big rounded-rectangle muzzle and Y-shaped nose, backwards cap, side ponytail, overall dress, heart bag)", "MAHc2lmq0UA"),
  "김미": ("Kimmy (rounded triangle rice ball girl, ribbon bow, pleated seaweed skirt)", "MAHc2ajxhTU"),
  "바나": ("Bana (egg-shaped face with happy closed curved eyes and a gentle smile, small hanok tiled roof hat with bendy straw, hanbok skirt, flower rubber shoes)", "MAHc2v1JgcA"),
- "페피": ("Peppy (small round chick boy with a curly steam puff on his head, high-top sneakers)", "MAHc2s1RBpA"),
+ "호토": ("Hotto (small round chick boy with a curly steam puff on his head, high-top sneakers)", "MAHc2s1RBpA"),
  "라미": ("Rami (human-like boy with NO animal nose, wavy ramen noodle dreadlocks, pot-lid beret, egg clip, chopsticks)", "MAHc2i6Z8po"),
  "패니": ("Panny (pancake-stack cheerleader girl, whipped cream hair with strawberry, star pom-poms)", "MAHc2mVgm_s"),
 }
-ALL = ["카피", "코코", "김미", "바나", "페피", "라미", "패니"]   # 전원 = 7명 모두 (패니 포함)
+ALL = ["카피", "코코", "김미", "바나", "호토", "라미", "패니"]   # 전원 = 7명 모두 (패니 포함)
 book = sys.argv[1]; only = set(sys.argv[2:])
 for line in open(f"{book}/scenes.md", encoding="utf-8"):
     m = re.match(r"\| (\d\d) \| (.+?) \| (.+?) \| `(.+?)` \|", line)

@@ -7,7 +7,7 @@
 | 미국에서 온 카피바라 아이 (주인공) | **카피 (Kapi)** | 세계 1권 |
 | 삼각김밥 | **김미 (Kimmy)** | 세계 1권 |
 | 한옥 지붕 바나나우유 | **바나 (Bana)** | 세계 1권 |
-| 매운 병아리 | **페피 (Peppy)** (구 매피) | 세계 1권 |
+| 매운 병아리 | **호토 (Hotto)** (구 매피) | 세계 1권 |
 | 컵라면 | **라미 (Rami)** | 세계 1권 |
 | 팬케이크 | **패니 (Panny)** | 세계 1권 미국 |
 
@@ -51,7 +51,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 | 1 | **Kapi (카피)** | 미국에서 온 카피바라 아이 | 호기심 많고 느긋함 | `a chubby round capybara kid from America, red baseball cap, blue denim jacket, white t-shirt with a small star, red high-top sneakers, yellow backpack, camera` |
 | 2 | **Kimmy (김미)** | 삼각김밥 | 수줍은 리더·가이드 | `a cute triangle rice ball character, white rice body with a dark seaweed band worn like a cape, small rosy cheeks, holding a little guide flag` |
 | 3 | **Bana (바나)** | 한옥 지붕을 쓴 바나나우유 팩 | 다정한 언니 | `a banana-yellow box-shaped milk carton with a small Korean hanok tiled roof as its top, a straw like a chimney, a norigae tassel, gentle smile` |
-| 4 | **Peppy (페피)** | 매운 병아리 | 열정·사고뭉치 | `a round chubby blue chick with a red chili-pepper tuft, a red-and-blue taegeuk swirl on the belly, bold red high-top sneakers` (v2, 불꽃·빨간 몸 사용 금지) |
+| 4 | **Hotto (호토)** | 매운 병아리 | 열정·사고뭉치 | `a round chubby blue chick with a red chili-pepper tuft, a red-and-blue taegeuk swirl on the belly, bold red high-top sneakers` (v2, 불꽃·빨간 몸 사용 금지) |
 | 5 | **Rami (라미)** | 라면 | 느긋한 야식왕 | `a cute noodle cup character with curly noodle hair, a pair of chopsticks as a hair pin, lazy happy face` (※ 특정 라면 포장 금지) |
 
 ## 2권 이후 등장 캐릭터
@@ -79,7 +79,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 | 카피 여동생 (이름 미정) | 쌍둥이 여동생: 핑크 뒤로 쓴 캡, 옆 포니테일, 데님 멜빵원피스, 줄무늬 티, 핑크 하이탑, 하트 크로스백 | `MAHc2SM9oyk` |
 | 김미 | 더 귀엽게: 빨간 리본, 연어 토핑 번, 주름 김치마, 메리제인 | `MAHc2ajxhTU` |
 | 바나 | 둥근 팩 + 한옥 지붕 유지, 바나나 머리핀, 바나나 무늬 한복 치마 | `MAHc2W8oyX8` |
-| 페피 | 불닭 마스코트와 차별화: **파랑 몸 + 태극 배 무늬 + 고추 머리 + 빨간 하이탑**. 한반도 지도는 국경 표기 논란·굿즈 심사 리스크로 제외 | `MAHc2SuSPlM` |
+| 호토 | 불닭 마스코트와 차별화: **파랑 몸 + 태극 배 무늬 + 고추 머리 + 빨간 하이탑**. 한반도 지도는 국경 표기 논란·굿즈 심사 리스크로 제외 | `MAHc2SuSPlM` |
 | 라미 | 컵라면 → **노란 양은냄비**, 뚜껑 베레모, 계란 핀, 젓가락, 슬리퍼 | `MAHc2e533ik` |
 | 패니 | 팬케이크 → **레트로 다이너 롤러스케이트 소녀**, 블루베리 주근깨, 버터 모자, 체크 앞치마 | `MAHc2c-C5xY` |
 
@@ -87,7 +87,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 
 - 확정: 카피 여자 버전 `MAHc2SM9oyk`, 김미 v2 `MAHc2ajxhTU`
 - 바나 v3 `MAHc2UFcREk`: 눈사람형 둥근 얼굴·몸, 붉은 기와, 노란 빨대, 꽃고무신. ⚠️ 빙그레 바나나맛우유 용기는 **입체상표로 등록**돼 있으므로 항아리 모양·뚜껑·라벨은 재현하지 않음
-- 페피 v3 `MAHc2bZY9gI`: 태극무늬 제거, 붉은 몸, 머리 위 **스팀**(불꽃 금지), 신발 왼쪽 빨강·오른쪽 파랑
+- 호토 v3 `MAHc2bZY9gI`: 태극무늬 제거, 붉은 몸, 머리 위 **스팀**(불꽃 금지), 신발 왼쪽 빨강·오른쪽 파랑
 - 라미 v3 `MAHc2fhqPUw`(추천) / `MAHc2SOgJD0`: 라면 레게머리, 냄비뚜껑 베레모, 빨간 샌들+흰 양말
 - 패니 v3 `MAHc2X82V7I`: 팬케이크 3단 치어리더, 생크림 머리+딸기, 별 폼폼 (미국편 미식축구 응원과 연결)
 
@@ -101,6 +101,6 @@ soft cheerful palette, white background, sticker style, high detail, no text
 
 | 남 (3) | 여 (4) |
 |---|---|
-| 카피, 라미(v5 `MAHc2laJKoU`), 페피 | 코코, 김미, 바나, 패니 |
+| 카피, 라미(v5 `MAHc2laJKoU`), 호토 | 코코, 김미, 바나, 패니 |
 
-라미는 남자로 변경(굵은 눈썹·장난스러운 미소·손목밴드). 페피도 남자로 명시.
+라미는 남자로 변경(굵은 눈썹·장난스러운 미소·손목밴드). 호토도 남자로 명시.
