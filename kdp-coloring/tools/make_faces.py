@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGION = {  # 1264px 기준 넉넉한 구역(이름 글자 줄은 제외)
     "Kapi": (15, 175, 335, 660), "Coco": (325, 185, 645, 660), "Kimmy": (625, 240, 925, 660),
     "Bana": (915, 170, 1245, 660), "Jjinny": (95, 715, 445, 1170), "Rami": (435, 725, 795, 1172),
-    "Panny": (790, 735, 1135, 1172),
+    "Panny": (790, 735, 1185, 1172),
 }
 PAD = 24
 
@@ -22,6 +22,8 @@ for name, box in REGION.items():
     n, lab, st, _ = cv2.connectedComponentsWithStats((reg < 160).astype(np.uint8), 8)
     big = 1 + int(np.argmax(st[1:, 4]))
     bx, by, bw, bh = st[big][:4]
+    if bx == 0 or by == 0 or bx + bw == reg.shape[1] or by + bh == reg.shape[0]:
+        print("※ 구역 끝에 닿음(잘릴 수 있음):", name)
     near = 30 * s
     keep = np.zeros(reg.shape, bool)
     for k in range(1, n):
