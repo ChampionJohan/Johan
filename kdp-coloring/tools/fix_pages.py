@@ -90,6 +90,42 @@ def clean_gray(img, lo=40, hi=200):
     img[:] = np.clip(f, 0, 255).astype(np.uint8)
 
 
+def faint_strokes(o):
+    """원본에서 흐리게(연회색) 그려진 선을 찾는다(막대·다리·모자·한복 선 등이 반쯤 사라져 보이는 곳).
+    진한 선 바로 옆 번짐은 빼고, 진한 선에서 떨어진 가늘고 긴 연회색 줄만 고른다."""
+    dark = (o < 120).astype(np.uint8)
+    faint = ((o >= 120) & (o < 248)).astype(np.uint8)
+    core = faint & (cv2.dilate(dark, np.ones((3, 3), np.uint8)) == 0)
+    dd = cv2.distanceTransform(1 - dark, cv2.DIST_L2, 3)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(core, 8)
+    far = np.bincount(lab.ravel(), weights=(dd > 4.5).ravel(), minlength=n)
+    dt = cv2.distanceTransform(core, cv2.DIST_L2, 3)
+    mx = np.zeros(n)
+    np.maximum.at(mx, lab.ravel(), dt.ravel())
+    keep = np.zeros(n, bool)
+    for k in range(1, n):
+        a, L = st[k, 4], max(st[k, 2], st[k, 3])
+        keep[k] = a >= 20 and L >= 12 and mx[k] <= 3.5 and a / L <= 7 and far[k] >= 0.5 * a
+    return keep[lab]
+
+
+def darken_faint(img, m):
+    """흐린 선을 다른 선처럼 진하고 굵게."""
+    img[m] = 0
+    ring = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    img[ring] = np.minimum(img[ring], 60)
+
+
+def thicken_thin(img, max_r=1.9):
+    """가는 선(볼·막대·다리·모자 선 등, 굵기 4px 이하)을 굵게: 화면에서 작게 보거나 인쇄할 때 끊겨 보이지 않도록."""
+    ink = (img < 140).astype(np.uint8)
+    dt = cv2.distanceTransform(ink, cv2.DIST_L2, 3)
+    local = cv2.dilate(dt, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    thin = ((ink > 0) & (local <= max_r)).astype(np.uint8)
+    grow = cv2.dilate(thin, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))) > 0
+    img[grow] = np.minimum(img[grow], 20)
+
+
 def clear_gray_fill(img):
     """색칠책에 맞지 않는 넓은 회색 칠(49쪽 김미 치마 등)을 흰색으로."""
     g = ((img > 90) & (img < 215)).astype(np.uint8)
@@ -190,7 +226,7 @@ def paste_char(img, box, x0, y0, h, flip=False, right=None, xy=None):
 PANNY = (800, 700, 1235, 1168)
 
 
-def paste_cutout(img, name, x0, y0, h):
+def paste_cutout(img, name, x0, y0, h, keep=1.0):
     """characters/cutouts/<name>.png (+ _mask) 를 높이 h 로 키워 붙인다. 윤곽 안은 흰색으로 덮음."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     c = cv2.imread(os.path.join(root, "characters", "cutouts", name + ".png"), cv2.IMREAD_GRAYSCALE)
@@ -201,6 +237,8 @@ def paste_cutout(img, name, x0, y0, h):
     clean_gray(c, 60, 190)                                   # 키운 그림 선을 또렷하게
     c = cv2.erode(c, np.ones((2, 2), np.uint8))              # 선 굵기를 그림에 맞춤
     m = cv2.resize(m, (c.shape[1], c.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+    if keep < 1.0:                                           # 아랫부분(다리)은 앞 친구 뒤에 가려지게 잘라 냄
+        c, m = c[:int(c.shape[0] * keep)], m[:int(m.shape[0] * keep)]
     H, W = c.shape
     x0, y0 = max(0, x0), max(0, y0)
     reg = img[y0:y0 + H, x0:x0 + W]
@@ -341,6 +379,19 @@ def strawberry(img, cx, cy, w=46, h=50, lw=5):
     R[:] = cv2.resize(b, (R.shape[1], R.shape[0]), interpolation=cv2.INTER_AREA)
 
 
+def fix30(img):
+    """패니: 바나와 페피 사이 뒤에서 응원(다리는 두 친구 머리 뒤로 가려짐). 페피는 둘레 선이 길과 이어져
+    자동 마스크가 안 되므로 머리·연기 모양 타원으로 앞 부분을 지정한다."""
+    keep = img.copy()
+    bana = char_mask(img, (330, 150, 650, 760), (470, 470))
+    pep = np.zeros(img.shape, np.uint8)
+    cv2.ellipse(pep, (728, 478), (100, 90), 0, 0, 360, 1, -1)
+    cv2.ellipse(pep, (737, 366), (42, 34), 0, 0, 360, 1, -1)
+    paste_cutout(img, "panny_cheer", 545, 170, 360, keep=0.74)
+    for m in (bana, pep > 0):
+        img[m] = keep[m]
+
+
 def fix18(img):
     # Panny: 치마의 별 아래쪽이 흐림 → 다시 그림 / 들어 올린 다리가 빠짐 → 다리 윗선 추가
     line(img, [(950, 815), (967, 801), (989, 812)], 5)
@@ -371,12 +422,10 @@ FIXES = {
     "41": fix41,
     "47": lambda im: (cv2.line(im, (627, 786), (673, 786), 0, 5, cv2.LINE_AA), straw(im, (650, 800), 70, w=11, erase_knob=(650, 773, 19))),
     "49": lambda im: (fix49(im), behind(im, [((850, 470, 1250, 1100), (1000, 760))],      # 패니도 함께(라미 뒤, 창가)
-                                         lambda m: paste_cutout(m, "panny_cheer", 895, 190, 440))),
+                                         lambda m: paste_cutout(m, "panny_cheer", 878, 120, 540))),
     "25": lambda im: (fix25(im), behind(im, [((430, 150, 760, 720), (560, 451)), ((760, 150, 1200, 740), (939, 487))],
                                        lambda m: paste_cutout(m, "panny_cheer", 623, 205, 420))),
-    "30": lambda im: behind(im, [((100, 300, 460, 820), (235, 541)), ((350, 180, 640, 760), (470, 470)),
-                                 ((560, 320, 840, 760), (681, 486)), ((150, 550, 600, 950), (325, 722))],
-                            lambda m: paste_cutout(m, "panny_cheer", 478, 135, 380)),
+    "30": fix30,
     "18": fix18,
     "13": lambda im: (cv2.ellipse(im, (955, 792), (38, 34), 0, 0, 360, 255, -1),   # 겹친 바나 발끝 정리
                       strawberry(im, 955, 808, w=64, h=66)),     # 패니 머리 생크림 위 딸기
@@ -395,13 +444,16 @@ def main():
         if not os.path.exists(src):
             shutil.copy2(os.path.join(pages, f"{n}.png"), src)
         im = cv2.imread(src, cv2.IMREAD_GRAYSCALE)
+        fm = faint_strokes(im)
         clean_gray(im)
         clear_gray_fill(im)
+        darken_faint(im, fm)
         if n in SWAPS and n in USE_SWAPS:
             swap_kapi(im, *SWAPS[n])
         if n in FIXES:
             FIXES[n](im)
             print("고침:", n)
+        thicken_thin(im)
         cv2.imwrite(os.path.join(pages, f"{n}.png"), im)
 
 

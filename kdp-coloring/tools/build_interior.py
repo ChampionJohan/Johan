@@ -49,13 +49,14 @@ _EN = {"카피": "Kapi", "코코": "Coco", "김미": "Kimmy", "바나": "Bana", 
 
 
 def _pick_askers():
-    """질문하는 친구를 쪽마다 돌아가며 정한다(카피만 나오지 않도록, 그 장면에 나오는 친구 중 덜 물어본 친구)."""
+    """질문하는 친구를 쪽마다 돌아가며 정한다: 그 장면에 나오는 친구(카피 포함) 중 지금까지 덜 물어본 친구.
+    → 7명이 골고루 묻는다."""
     used = {v: 0 for v in _EN.values()}
     for no in sorted(CAST):
         names = []
         for n in [x.strip() for x in CAST[no].split(",")]:
-            names += ["코코", "김미", "바나", "페피", "라미"] if n == "전원" else [n]
-        cand = [_EN[n] for n in dict.fromkeys(names) if n in _EN and n != "카피"] or ["Kapi"]
+            names += list(_EN) if n == "전원" else [n]
+        cand = [_EN[n] for n in dict.fromkeys(names) if n in _EN] or ["Kapi"]
         who = min(cand, key=lambda w: used[w])
         used[who] += 1
         ASKER[no] = who
