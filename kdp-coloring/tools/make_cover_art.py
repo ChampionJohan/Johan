@@ -25,11 +25,11 @@ BLURB = [
     "in Hollywood, camp at the Grand Canyon and more.",
 ]
 FEATURES = "COLOR  \u00b7  READ  \u00b7  ANSWER!"
-FEATURES2 = "On every page: read the story, answer Kapi's question, then color!"
+FEATURES2 = "On every page: read the story, answer a friend's question, then color!"
 BULLETS = [
     "- 50 big coloring pages with simple, bold lines",
     "- A short story on every page (the hint is inside!)",
-    "- \"Kapi Asks!\" questions about the USA to answer",
+    "- \"Friends Ask!\" questions about the USA to answer",
     "- An answer key on the last page",
     "- A USA map and flag to color",
     "- Single-sided pages: no bleed-through",
@@ -146,7 +146,7 @@ def back(book, thumbs, out, color="#BDE0FE"):
     by0 = by1 - 150
     fu = font(FONT_B, 58)
     d.text((x0, by0 - 160), "On every page: read the story,", font=fu, fill="#1E2A5A")
-    d.text((x0, by0 - 90), "answer Kapi's question, then color!", font=fu, fill="#1E2A5A")
+    d.text((x0, by0 - 90), "answer a friend's question, then color!", font=fu, fill="#1E2A5A")
     d.rounded_rectangle([x0, by0, x0 + bw, by1], 75, fill="white", outline="#E63946", width=10)
     d.text((x0 + bw / 2, by0 + 75), FEATURES, font=f1, fill="#E63946", anchor="mm")
     assert x0 + bw < W - 75 - 600, "띠가 바코드 자리와 겹칩니다"
