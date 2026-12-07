@@ -8,7 +8,7 @@ CH = {
  "패니": "Panny (pancake-stack cheerleader: strawberry whipped-cream hair above the face, big sparkly eyes, cheer skirt, star pom-poms)",
  "김미": "Kimmy (triangle rice-ball girl: big ribbon bow, pleated skirt, mary-jane shoes)",
  "바나": "Bana (banana-yellow snowman-shaped girl: small hanok roof hat with bendy straw, hanbok dress, flower shoes)",
- "찌니": "Jjinny (round white fluffy chick boy: steam puff on head, small beak, tiny wings, mismatched sneakers)",
+ "찌니": "Jjinny (round white fluffy steamed-bun boy, NOT a chick: steam puff on head, small beak, tiny wings, mismatched sneakers)",
  "라미": "Rami (a BOY: round ramen-noodle boy with thick bold eyebrows and a mischievous grin, no eyelashes, no long lashes, noodle dreadlocks, pot-lid beret, fried-egg clip, bow tie, overalls)",
  "배추": "Bechu (cabbage mascot exactly as in the second reference image: headband, taekwondo uniform with belt and round taegeuk emblem on the belly)",
 }
