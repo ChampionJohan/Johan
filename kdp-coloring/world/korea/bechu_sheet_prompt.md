@@ -80,3 +80,6 @@ I3 확정: characters/bechu_color_sheet_hi.png, bechu_line_sheet_hi.png. 선화 
 
 ## v3 (시트 업로드 참고 MAHdFtsapm8 = characters/intro.png)
 - 02A: MAHdFvGIVZc / 26A: MAHdFiniu1Q / 24: MAHdFuRL7uc
+
+## v4 (시트 첨부 + 글자·옷 금지, 1600px 정사각 내보내기)
+- 02A: MAHdFgFtjRg / 26A: MAHdFgltNY0 / 24: MAHdFlaeCSY
