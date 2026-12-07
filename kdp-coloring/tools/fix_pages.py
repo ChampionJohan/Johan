@@ -90,6 +90,13 @@ def clean_gray(img, lo=40, hi=200):
     img[:] = np.clip(f, 0, 255).astype(np.uint8)
 
 
+def clear_gray_fill(img):
+    """색칠책에 맞지 않는 넓은 회색 칠(49쪽 김미 치마 등)을 흰색으로."""
+    g = ((img > 90) & (img < 215)).astype(np.uint8)
+    g = cv2.morphologyEx(g, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+    img[cv2.dilate(g, np.ones((3, 3), np.uint8)) > 0] = 255
+
+
 def line(img, pts, lw=5):
     x0, y0 = min(p[0] for p in pts) - 20, min(p[1] for p in pts) - 20
     x1, y1 = max(p[0] for p in pts) + 20, max(p[1] for p in pts) + 20
@@ -207,6 +214,25 @@ def fix41(img):
     paste_cutout(img, "panny_cheer", 1000, 288, 385)          # 패니가 퍼레이드에 합류(응원 자세)
 
 
+def char_mask(img, region, seed, k=15):
+    """erase_char 와 같은 방법으로 캐릭터 덩어리 마스크만 구한다(전체 그림 크기)."""
+    tmp = img.copy()
+    sel = erase_char(tmp, region, seed, k)
+    m = np.zeros(img.shape, bool)
+    x0, y0 = region[:2]
+    m[y0:y0 + sel.shape[0], x0:x0 + sel.shape[1]] = sel > 0
+    return m
+
+
+def behind(img, front, paste):
+    """front=[(상자, 점)] 캐릭터들 '뒤에' 붙이기: paste 후 앞 캐릭터 부분을 원래대로 되돌린다."""
+    masks = [char_mask(img, r, sd) for r, sd in front]
+    keep = img.copy()
+    paste(img)
+    for m in masks:
+        img[m] = keep[m]
+
+
 def erase_char(img, region, seed, k=15):
     """region(x0,y0,x1,y1) 안에서 seed 점(캐릭터 얼굴 안쪽)이 속한 캐릭터 덩어리를 통째로 지운다.
     배경 흰 칸은 바깥에서 채워 구분하고, 가는 배경 선은 열기(open)로 떼어낸다."""
@@ -239,10 +265,14 @@ def paste_intro(img, name, cx, bottom, h):
     paste_char(img, box, 0, 0, h, xy=(cx, bottom))
 
 
-def swap_kapi(img, region, seed, name, hs=1.0, k=15, extra=(), after_erase=None):
+def swap_kapi(img, region, seed, name, hs=1.0, k=15, extra=(), after_erase=None, restore=()):
     """카피를 통째로 지우고 그 자리(가운데·발끝 맞춤)에 intro.png 의 다른 친구를 세운다(카피 비중 줄이기).
-    extra: 몸을 지운 뒤 지울 카피 소품 [(상자, 점)], after_erase: 지운 뒤 붙이기 전에 할 일(가려졌던 뒤 그림 잇기)."""
+    extra: 몸을 지운 뒤 지울 카피 소품 [(상자, 점)], after_erase: 지운 뒤 붙이기 전에 할 일(가려졌던 뒤 그림 잇기),
+    restore: 함께 지워진 뒤 그림(허수아비 등)을 원래대로 되돌릴 상자들(카피가 없는 곳만)."""
+    pre = img.copy()
     sel = erase_char(img, region, seed, k)
+    for x0, y0, x1, y1 in restore:
+        img[y0:y1, x0:x1] = pre[y0:y1, x0:x1]
     for r, sd in extra:                      # 몸을 지운 뒤 남은 소품(모자 등)
         erase_char(img, r, sd, 9)
     if after_erase:
@@ -250,11 +280,13 @@ def swap_kapi(img, region, seed, name, hs=1.0, k=15, extra=(), after_erase=None)
     ys, xs = np.nonzero(sel)
     x0, y0 = region[:2]
     cx, bottom, h = x0 + (xs.min() + xs.max()) / 2, y0 + ys.max() - 3, (ys.max() - ys.min()) * hs
-    if name == "Panny_cheer":
+    cut = {"Panny_cheer": "panny_cheer", "Coco": "coco_happy", "Peppy": "peppy_happy",
+           "Peppy_wow": "peppy_wow", "Bana": "bana_happy"}.get(name)
+    if cut:                                  # 표정·자세를 손본 그림(characters/cutouts)
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        c = cv2.imread(os.path.join(root, "characters", "cutouts", "panny_cheer.png"), 0)
+        c = cv2.imread(os.path.join(root, "characters", "cutouts", cut + ".png"), 0)
         w = c.shape[1] * h / c.shape[0]
-        paste_cutout(img, "panny_cheer", int(cx - w / 2), int(bottom - h), int(h))
+        paste_cutout(img, cut, int(cx - w / 2), int(bottom - h), int(h))
     else:
         paste_intro(img, name, cx, bottom, int(h))
 
@@ -267,14 +299,43 @@ SWAPS = {   # 쪽: (카피 둘레 상자, 카피 얼굴 안 한 점, 새 친구,
     "16": ((40, 460, 500, 1232), (215, 607), "Coco", 1.0),
     "23": ((30, 480, 480, 1200), (253, 670), "Bana", 0.95),
     "26": ((60, 80, 720, 1232), (329, 506), "Coco", 1.0, 15, [((60, 80, 740, 560), (379, 228))]),   # 레인저 모자도 지움
-    "27": ((60, 580, 330, 990), (205, 743), "Peppy", 0.95),
+    "27": ((55, 600, 420, 1232), (180, 800), "Peppy_wow", 0.95),   # 큰 나무를 보고 놀란 페피
     "29": ((160, 400, 670, 1180), (278, 657), "Coco", 1.0),
-    "31": ((150, 380, 660, 1210), (329, 581), "Kimmy", 0.95),
+    "31": ((150, 380, 660, 1210), (329, 581), "Kimmy", 0.95, 15,
+           [((190, 380, 620, 580), (470, 450)), ((150, 690, 640, 1215), (300, 1020))], None,
+           [(400, 100, 900, 398), (560, 398, 700, 600), (40, 250, 200, 900), (190, 300, 420, 398)]),   # 허수아비·옥수수 되살림
     "36": ((540, 520, 1050, 1232), (784, 758), "Rami", 1.0),
     "40": ((60, 440, 560, 1232), (228, 708), "Coco", 1.0),
     "43": ((100, 440, 700, 1240), (300, 700), "Coco", 1.0),
     "45": ((20, 260, 520, 1220), (240, 480), "Kimmy", 0.95),
 }
+
+
+def strawberry(img, cx, cy, w=46, h=50, lw=5):
+    """패니 머리 생크림 위 딸기(흰 바탕+윤곽+씨+꼭지 잎). (cx,cy)=딸기 가운데."""
+    K = 4
+    x0, y0 = int(cx - w), int(cy - h)
+    R = img[y0:y0 + 2 * h, x0:x0 + 2 * w]
+    b = cv2.resize(R, None, fx=K, fy=K, interpolation=cv2.INTER_CUBIC)
+    P = lambda x, y: (int((x - x0) * K), int((y - y0) * K))
+    m = np.zeros_like(b)
+    t = np.linspace(0, 2 * np.pi, 200)            # 위는 둥글고 아래는 뾰족한 딸기 모양
+    xs = cx + (w / 2) * np.sin(t) * (1 - 0.35 * (np.cos(t) < 0) * -np.cos(t))
+    ys = cy - (h / 2) * np.cos(t) * np.where(np.cos(t) > 0, 0.75, 1.15) + h * 0.05
+    pts = np.array([P(x, y) for x, y in zip(xs, ys)], np.int32)
+    cv2.fillPoly(m, [pts], 255, cv2.LINE_AA)
+    b[m > 0] = 255
+    cv2.polylines(b, [pts], True, 0, lw * K, cv2.LINE_AA)
+    for dx, dy in [(-9, -2), (8, -4), (0, 8), (-12, 12), (11, 10), (-3, 20), (5, 22)]:     # 씨
+        cv2.ellipse(b, P(cx + dx, cy + dy), (int(1.6 * K), int(3 * K)), 0, 0, 360, 0, -1, cv2.LINE_AA)
+    top = cy - h * 0.38
+    for ang in (-60, 0, 60):                       # 꼭지 잎
+        r = np.deg2rad(ang)
+        tip = (cx + 0.36 * w * np.sin(r), top - 0.3 * h * np.cos(r) + (4 if ang else 0))
+        leaf = np.array([P(cx - 8, top + 4), P(*tip), P(cx + 8, top + 4)], np.int32)
+        cv2.fillPoly(b, [leaf], 255, cv2.LINE_AA)
+        cv2.polylines(b, [leaf], True, 0, int(3.5 * K), cv2.LINE_AA)
+    R[:] = cv2.resize(b, (R.shape[1], R.shape[0]), interpolation=cv2.INTER_AREA)
 
 
 def fix18(img):
@@ -306,10 +367,19 @@ FIXES = {
     "24": lambda im: straw(im, (397, 198), 74, w=11, erase_knob=(397, 172, 22)),
     "41": fix41,
     "47": lambda im: (cv2.line(im, (627, 786), (673, 786), 0, 5, cv2.LINE_AA), straw(im, (650, 800), 70, w=11, erase_knob=(650, 773, 19))),
-    "49": fix49,
+    "49": lambda im: (fix49(im), behind(im, [((850, 470, 1250, 1100), (1000, 760))],      # 패니도 함께(라미 뒤, 창가)
+                                         lambda m: paste_cutout(m, "panny_cheer", 895, 190, 440))),
+    "25": lambda im: (fix25(im), behind(im, [((430, 150, 760, 720), (560, 451)), ((760, 150, 1200, 740), (939, 487))],
+                                       lambda m: paste_cutout(m, "panny_cheer", 623, 205, 420))),
+    "30": lambda im: behind(im, [((100, 300, 460, 820), (235, 541)), ((350, 180, 640, 760), (470, 470)),
+                                 ((560, 320, 840, 760), (681, 486)), ((150, 550, 600, 950), (325, 722))],
+                            lambda m: paste_cutout(m, "panny_cheer", 478, 135, 380)),
     "18": fix18,
+    "13": lambda im: (cv2.ellipse(im, (955, 792), (38, 34), 0, 0, 360, 255, -1),   # 겹친 바나 발끝 정리
+                      strawberry(im, 955, 808, w=64, h=66)),     # 패니 머리 생크림 위 딸기
+    "27": lambda im: [cv2.line(im, a, b, 0, 5, cv2.LINE_AA) for a, b in
+                      [((150, 762), (126, 732)), ((136, 788), (104, 778)), ((176, 746), (170, 712))]],   # 놀람 표시
     "05": fix05,
-    "25": fix25,
 }
 
 
@@ -325,6 +395,7 @@ def main():
             shutil.copy2(os.path.join(pages, f"{n}.png"), src)
         im = cv2.imread(src, cv2.IMREAD_GRAYSCALE)
         clean_gray(im)
+        clear_gray_fill(im)
         if n in SWAPS:
             swap_kapi(im, *SWAPS[n])
         if n in FIXES:
