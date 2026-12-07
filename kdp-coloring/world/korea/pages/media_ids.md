@@ -57,3 +57,11 @@
 | 48 | MAHdFry5JDM | 미리보기 (뒷모습 4명) |
 | 49 | MAHdFjLqlm8 | 미리보기 (6명) |
 | 50 | MAHdFgtOqNY | 미리보기 |
+| 33 최종 | MAHdFjXWUdU | 1600px 검수에서 이전 id가 컬러였음 → 흑백 재생성 |
+| 34 최종 | MAHdFr5Ks2Q | 〃 |
+| 36 최종 | MAHdFptZru0 | 〃 |
+| 37 최종 | MAHdFmVWxPM | 〃 |
+| 38 최종 | MAHdFhpk-L8 | 〃 |
+| 39 최종 | MAHdFlt8iY0 | 〃 |
+| 40 최종 | MAHdFrQTVpE | 〃 |
+| 41 최종 | MAHdFieYxxE | 〃 |
