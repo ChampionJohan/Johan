@@ -130,31 +130,121 @@ def draw_story_page(c, no, story, q, a):
     c.drawCentredString(TRIM / 2, MARGIN * 0.6, str(int(no)))
 
 
+FACE_BOX = {  # characters/intro.png 에서 캐릭터 한 명씩 (1264px 기준, 이름 글자 제외)
+    "Kapi": (30, 190, 312, 650), "Coco": (338, 200, 622, 650), "Kimmy": (648, 255, 902, 650),
+    "Bana": (932, 185, 1205, 650), "Jjinny": (110, 722, 402, 1160), "Rami": (468, 738, 752, 1166),
+    "Panny": (822, 758, 1112, 1166),
+}
+
+
+def _star(c, cx, cy, r, lw=1.4):
+    """색칠할 수 있는 빈 별."""
+    pts = []
+    for k in range(10):
+        ang = math.pi / 2 + k * math.pi / 5
+        rr = r if k % 2 == 0 else r * 0.45
+        pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+    path = c.beginPath()
+    path.moveTo(*pts[0])
+    for pt in pts[1:]:
+        path.lineTo(*pt)
+    path.close()
+    c.setLineWidth(lw); c.setDash()
+    c.drawPath(path, stroke=1, fill=0)
+
+
 def draw_facing_text(c, no, story, q, asker="Kapi"):
-    """마주 보는 왼쪽 쪽: 위에 이야기 상자, 아래에 질문 + 한 줄 답(기존 글상자와 같은 모양). 오른쪽 쪽은 글 없는 그림."""
-    x0, w = MARGIN + 0.25 * inch, ART - 0.5 * inch
-    pad = 0.25 * inch
-    c.setStrokeColorRGB(0, 0, 0)
-    c.setLineWidth(1.4)
+    """마주 보는 왼쪽 쪽(유아용): 점선 말풍선 이야기 + 말하는 친구 + 질문 카드(이름표·별·답 한 줄). 오른쪽은 글 없는 그림."""
+    x0, w = MARGIN + 0.15 * inch, ART - 0.3 * inch
+    pad = 0.3 * inch
+    c.setStrokeColorRGB(0, 0, 0); c.setFillColorRGB(0, 0, 0)
 
-    def box(parts, y_top=None, y_bot=None):
-        lines = [(ln, f, sz) for t, f, sz in parts for ln in wrap(t, f, sz, w - 2 * pad)]
-        h = sum(sz * 1.4 for _, _, sz in lines) + 2 * pad - lines[-1][2] * 0.4
-        yb = y_top - h if y_top is not None else y_bot
-        c.roundRect(x0, yb, w, h, 12)
-        y = yb + h - pad
-        for ln, f, sz in lines:
-            y -= sz
-            c.setFont(f, sz)
-            c.drawString(x0 + pad, y, ln)
-            if ln == "My answer:":
-                c.line(x0 + pad + stringWidth(ln, f, sz) + 6, y - 2, x0 + w - pad, y - 2)   # 답은 긴 한 줄
-            y -= sz * 0.4
-        return h
+    # ── 아래: 질문 카드 ──
+    qs = 17
+    qlines = wrap(q, "Kid-Bold", qs, w - 2 * pad)
+    qh = 0.55 * inch + len(qlines) * qs * 1.35 + 0.75 * inch + 0.35 * inch
+    qy = MARGIN + 0.1 * inch
+    c.setLineWidth(2.2); c.setDash()
+    c.roundRect(x0, qy, w, qh, 18)
+    # 이름표(알약 모양)가 카드 윗선에 걸쳐 있음
+    tag = f"{asker} Asks #{no}"
+    tw = stringWidth(tag, "Kid-Bold", 17) + 0.9 * inch
+    tx, ty, th = x0 + 0.35 * inch, qy + qh - 0.22 * inch, 0.44 * inch
+    c.setFillColorRGB(1, 1, 1)
+    c.roundRect(tx, ty, tw, th, th / 2, stroke=1, fill=1)
+    c.setFillColorRGB(0, 0, 0)
+    c.setFont("Kid-Bold", 17)
+    c.drawString(tx + 0.45 * inch, ty + 0.13 * inch, tag)
+    _star(c, tx + 0.24 * inch, ty + th / 2, 0.13 * inch)
+    _star(c, tx + tw - 0.24 * inch, ty + th / 2, 0.13 * inch)
+    # 오른쪽 위 물음표 동그라미
+    c.setLineWidth(2.2)
+    c.circle(x0 + w - 0.45 * inch, qy + qh, 0.28 * inch, stroke=1, fill=0)
+    c.setFillColorRGB(1, 1, 1)
+    c.circle(x0 + w - 0.45 * inch, qy + qh, 0.27 * inch, stroke=0, fill=1)
+    c.setFillColorRGB(0, 0, 0)
+    c.circle(x0 + w - 0.45 * inch, qy + qh, 0.28 * inch, stroke=1, fill=0)
+    c.setFont("Kid-Bold", 24)
+    c.drawCentredString(x0 + w - 0.45 * inch, qy + qh - 0.11 * inch, "?")
+    y = qy + qh - 0.55 * inch
+    c.setFont("Kid-Bold", qs)
+    for ln in qlines:
+        y -= qs
+        c.drawString(x0 + pad, y, ln)
+        y -= qs * 0.35
+    y -= 0.45 * inch
+    c.setFont("Kid-Bold", 17)
+    c.drawString(x0 + pad, y, "My answer:")
+    lx = x0 + pad + stringWidth("My answer:", "Kid-Bold", 17) + 8
+    c.setLineWidth(2.4); c.setDash(0.1, 6); c.setLineCap(1)
+    c.line(lx, y - 3, x0 + w - pad, y - 3)                 # 답 쓰는 한 줄(동글동글 점선)
+    c.setDash(); c.setLineCap(0)
+    c.setFont("Kid", 10)
+    c.drawString(x0 + pad, qy + 0.14 * inch, "(Check your answer on the last page!)")
+    q_top = qy + qh + th / 2
 
-    box([(story, "Kid-Bold", 16)], y_top=TRIM - MARGIN)
-    box([(f"{asker} Asks #{no}: {q}", "Kid-Bold", 16), ("My answer:", "Kid-Bold", 16),
-         ("(Check your answer on the last page!)", "Kid", 10)], y_bot=MARGIN)
+    # ── 가운데: 말하는 친구 ──
+    ch_h = 1.9 * inch
+    ch_bottom = q_top + 0.3 * inch
+    ch_x = x0 + 0.15 * inch
+    box = FACE_BOX.get(asker)
+    ch_w = 0
+    if box and os.path.exists(os.path.join(CHAR_DIR, "intro.png")):
+        im = _sheet_crop(box)
+        ch_w = ch_h * im.size[0] / im.size[1]
+        c.drawImage(ImageReader(im), ch_x, ch_bottom, ch_w, ch_h)
+
+    # ── 위: 점선 말풍선(이야기) — 위 여백을 두고 조금 아래로 ──
+    ss = 17
+    slines = wrap(story, "Kid-Bold", ss, w - 2 * pad)
+    while len(slines) > 5 and ss > 13:
+        ss -= 1
+        slines = wrap(story, "Kid-Bold", ss, w - 2 * pad)
+    sh = len(slines) * ss * 1.45 + 2 * pad - ss * 0.45
+    sy = ch_bottom + ch_h + 0.45 * inch
+    sy = min(sy, TRIM - MARGIN - 0.55 * inch - sh)
+    c.setLineWidth(2.2); c.setDash(7, 5)
+    c.roundRect(x0, sy, w, sh, 26)
+    # 꼬리: 친구 머리 쪽으로
+    bx = ch_x + max(ch_w, 1.2 * inch) * 0.55
+    base = [(bx, sy), (bx + 0.5 * inch, sy)]
+    tip = (bx + 0.05 * inch, sy - 0.42 * inch)
+    c.setDash(); c.setFillColorRGB(1, 1, 1); c.setStrokeColorRGB(1, 1, 1)
+    p = c.beginPath(); p.moveTo(base[0][0] + 2, sy + 2); p.lineTo(base[1][0] - 2, sy + 2); p.lineTo(*tip); p.close()
+    c.drawPath(p, stroke=0, fill=1)
+    c.setStrokeColorRGB(0, 0, 0); c.setFillColorRGB(0, 0, 0)
+    c.setDash(7, 5); c.setLineWidth(2.2)
+    c.line(base[0][0], sy, tip[0], tip[1]); c.line(base[1][0], sy, tip[0], tip[1])
+    c.setDash()
+    y = sy + sh - pad
+    c.setFont("Kid-Bold", ss)
+    for ln in slines:
+        y -= ss
+        c.drawString(x0 + pad, y, ln)
+        y -= ss * 0.45
+    # 빈 자리에 색칠할 작은 별들
+    for fx, fy, r in ((0.58, 0.6, 0.26), (0.77, 0.8, 0.18), (0.9, 0.45, 0.28), (0.72, 0.22, 0.16)):
+        _star(c, x0 + w * fx, ch_bottom + ch_h * fy, r * inch)
 
 
 def clean_lineart(path):
