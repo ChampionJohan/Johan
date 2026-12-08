@@ -4,3 +4,4 @@
 - 03 `MAHdJNhdOYc` ⚠️ 간판에 "Money Exchange" 글자 + 직원 1명 추가 → 글자 제거 재생성 필요
 - 04 `MAHdJM776g8` ✅ / 05 `MAHdJF-T39U` ✅ / 06 `MAHdJOug5rw` ⚠️ 오른쪽 국기 모양(유니언 잭 풍) 제거 확인 / 07 `MAHdJEX9EGE` ✅ / 08 `MAHdJEfruYM` ✅ / 09 `MAHdJNWTd-Q` ✅
 - 01은 아직 생성 전, 10~50 대기
+- 01 `MAHdJI1i2M0` ✅ / 10 `MAHdJNXujRo` ⚠️ 친구들이 뒷모습(얼굴 안 보임) / 11 `MAHdJDDA5lU` ✅ / 12 `MAHdJHv0PLE` ✅ / 13 `MAHdJBaDxEQ` ✅ / 14 `MAHdJDpNyZU` ✅ / 15 `MAHdJCSKl9Y` ✅
