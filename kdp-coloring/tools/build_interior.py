@@ -379,9 +379,15 @@ CHARS = [  # (파일명, 이름, 한 줄 소개) — 모든 책 공통 캐릭터
 CHAR_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "characters")
 
 
-def intro_page(c):
+def book_char(book, name):
+    """책별 전용 그림(<book>/characters/<name>)이 있으면 그것, 없으면 characters/<name>."""
+    p = os.path.join(book, "characters", name) if book else ""
+    return p if p and os.path.exists(p) else os.path.join(CHAR_DIR, name)
+
+
+def intro_page(c, book=None):
     """'Meet the Friends!' 캐릭터 소개 (윗줄 4명, 아랫줄 3명). characters/ 에 그림이 없으면 False."""
-    sheet = os.path.join(CHAR_DIR, "intro.png")  # 이름까지 그려진 한 장짜리 소개 그림이 있으면 우선 사용
+    sheet = book_char(book, "intro.png")  # 이름까지 그려진 한 장짜리 소개 그림이 있으면 우선 사용
     if os.path.exists(sheet):
         img = clean_lineart(sheet)
         c.drawImage(ImageReader(img), MARGIN, MARGIN, ART, ART)
@@ -514,11 +520,11 @@ def _heart_halfw(yu):
     return best
 
 
-def belongs_page(c):
-    heart = os.path.join(CHAR_DIR, "belongs_heart.png")  # 친구 7명 + 가운데 꽃 하트 (tools/make_belongs_heart.py)
+def belongs_page(c, book=None):
+    heart = book_char(book, "belongs_heart.png")  # 친구 7명 + 가운데 꽃 하트 (tools/make_belongs_heart.py)
     if os.path.exists(heart):
         import json
-        meta = json.load(open(os.path.join(CHAR_DIR, "belongs_heart.json")))
+        meta = json.load(open(book_char(book, "belongs_heart.json")))
         side = ART
         x0, y0 = MARGIN, MARGIN
         c.drawImage(ImageReader(clean_lineart(heart)), x0, y0, side, side)
@@ -632,13 +638,13 @@ def main():
         c.drawString(MARGIN, MARGIN + 60 - i * 13, line)
     blank()
     # 3. 소유자 페이지 (친구들 그림)
-    belongs_page(c)
+    belongs_page(c, a.book)
     blank()
     if a.single:
         blank()
         color_test(c)  # 색 테스트를 앞쪽에: 책을 받자마자 색을 시험해 볼 수 있게
         blank(); blank()
-    if intro_page(c):  # 모든 책 공통: 캐릭터 소개
+    if intro_page(c, a.book):  # 모든 책 공통: 캐릭터 소개
         blank()
         if a.single:
             blank()
