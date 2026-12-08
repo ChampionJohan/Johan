@@ -36,7 +36,7 @@ def paste_flag(im, box, lw_px=None):
     im.paste(flag, (x0 + (bw - flag.width) // 2, y0 + (bh - flag.height) // 2))
 
 
-GHOST = {1, 2, 6, 11, 12, 17, 21, 24, 30, 31, 33, 46, 48}
+GHOST = {1, 2, 6, 9, 11, 12, 17, 20, 21, 24, 27, 30, 31, 33, 46}
 
 
 def main(book="world/korea"):
@@ -57,9 +57,15 @@ def main(book="world/korea"):
         if n == 28:    # 물결 깃발 자리 → 깃대에 붙은 평평한 태극기
             paste_flag(im, (652, 92, 1312, 588))
         if n == 1:     # 바나 코 모양 정리 + 코코 팔 선 진하게
-            ImageDraw.Draw(im).rectangle([624, 1128, 662, 1163], fill='white')
             import numpy as _np
             a=_np.array(im); sub=a[560:820,760:960]; sub[sub<205]=40; im=Image.fromarray(a)
+        if n == 1:     # 바나 입 다시 그리기(고리 모양 코 제거)
+            d=ImageDraw.Draw(im); d.rectangle([584,1128,654,1190],fill='white'); d.rectangle([654,1139,668,1170],fill='white'); d.arc([590,1124,640,1170],20,160,fill='black',width=7)
+        if n == 2:     # 코코 얼굴 윤곽 진하게
+            import numpy as _np
+            a=_np.array(im); sub=a[430:720,1100:1450]; sub[sub<205]=30; im=Image.fromarray(a)
+        if n == 31:    # 카피 오른쪽 신발 코끝 선 이어주기
+            ImageDraw.Draw(im).line([(380,1282),(378,1298)], fill='black', width=5)
         if n == 31:    # 라미 눈썹 완성
             d=ImageDraw.Draw(im); d.rectangle([738,766,792,778],fill='white'); d.line([(738,781),(782,796)], fill='black', width=9)
         if n in GHOST:  # 캐릭터 속에 비치는 배경 잔선 정리

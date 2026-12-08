@@ -11,7 +11,7 @@ def disk(r):
     return x * x + y * y <= r * r
 
 
-def clean(im, open_r=2, close_r=3, max_area=0.10, boxes=None, protect=None, core=95):
+def clean(im, open_r=2, close_r=3, max_area=0.10, boxes=None, protect=None, core=150):
     """im: RGB PIL(1600px). boxes: [(x0,y0,x1,y1)] 안에서만 처리(없으면 전체).
     protect: 처리에서 뺄 상자들."""
     g = np.array(im.convert("L"))
