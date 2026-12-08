@@ -9,3 +9,5 @@
 - 23 `MAHdJKQwImI` / 24 `MAHdJJPqPfc` / 25 `MAHdJN-HToU` / 26 `MAHdJOus3Fc` / 27 `MAHdJEARG7Q` / 28 `MAHdJEcks-A` (빈 깃발 → 유니언 잭 도구로 합성 예정) / 29 `MAHdJPQVPlg` ✅
 - 30 `MAHdJN1KoDE` / 32 `MAHdJBgAcQU` / 33 `MAHdJOrXKUQ` / 34 `MAHdJB3uERQ` / 35 `MAHdJFphWm0` / 36 `MAHdJG_eQuk` ✅
 - 31 `MAHdJAkRJDs` ❌ 한국풍 무대·한복 배우, 친구들 뒷모습 → 재생성 필요(영국식 원형 목조 극장, 튜더 의상)
+- 31(재생성 ✅ 영국식 극장) `MAHdJF_XB40` (이전 `MAHdJAkRJDs` 폐기)
+- 37 `MAHdJMu3mEE` / 38 `MAHdJGueFWs` / 39 `MAHdJDvUsxI` / 40 `MAHdJIPutGo` / 41 `MAHdJD7hkwQ` / 42 `MAHdJAkOzXo` ✅ / 43 `MAHdJMl4OZc` ⚠️ 코코 포니테일 확인
