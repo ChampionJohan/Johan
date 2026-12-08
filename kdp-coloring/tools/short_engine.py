@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""Kapi World Shorts 제작 엔진 — 30초, 9:16, 영어 음성(Kokoro, 무료·오프라인·Apache-2.0) + 큰 두 줄 자막.
+저작권: 음악·효과음은 이 코드가 직접 합성한 소리뿐(기존 곡 사용 금지). 그림은 우리 오리지널 캐릭터.
+사용:
+  python3 tools/short_engine.py kapi   shorts/kapi_birth
+  python3 tools/short_engine.py friend shorts/coco   (shorts/coco/config.json 필요)
+config.json 예: {"name":"Coco","origin":"origin.png","line":"line.png","color":"color.png","kapi":"../kapi_birth/kapi_color.png",
+ "group":"../kapi_birth/group.png","hook":["Who is","Kapi's twin?"],"s1":[...],"s2":[...],"c":[...],"name_line":["I am","Coco!"],
+ "together":["Together","we grow!"],"voice":{...}} — 모든 문구는 [윗줄, 아랫줄]."""
+import json, math, os, random, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from scipy import ndimage
+
+W, H, FPS, DUR = 1080, 1920, 24, 30
+CREAM = (253, 253, 246)
+NAVY, RED, YELLOW, WHITE, GREEN = (30, 42, 90), (230, 57, 70), (255, 217, 61), (255, 255, 255), (40, 150, 90)
+FONT = os.path.join(os.path.dirname(__file__), "..", "fonts", "Fredoka-700.ttf")
+MODEL = os.environ.get("KOKORO_DIR", "/home/user/Johan/.cache_models")
+SR = 44100
+
+
+def ease(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def bounce(t):
+    t = max(0.0, min(1.0, t))
+    return 1 - abs(math.cos(t * math.pi * 2.5)) * (1 - t) ** 1.2
+
+
+# ---------------------------------------------------------------- 그림 처리
+def cover(img, zoom=1.0, pan=0.5, ty=0.5):
+    s = H / img.height * zoom
+    w, h = int(img.width * s), int(img.height * s)
+    im = img.resize((max(w, W), h), Image.LANCZOS)
+    x = int((im.width - W) * pan)
+    y = int((h - H) * ty)
+    return im.crop((x, y, x + W, y + H))
+
+
+def cutout(path, height):
+    """크림색 배경을 지운 RGBA 캐릭터(높이 height)."""
+    im = Image.open(path).convert("RGB")
+    a = np.array(im).astype(np.float32)
+    near = np.abs(a - a[4, 4]).sum(2) < 40
+    lab, _ = ndimage.label(near)
+    border = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
+    bg = ndimage.gaussian_filter(np.isin(lab, list(border)).astype(np.float32), 1.2)
+    ys, xs = np.where(bg < 0.5)
+    box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    rgba = np.dstack([a, (1 - bg) * 255]).astype(np.uint8)
+    out = Image.fromarray(rgba, "RGBA").crop(box)
+    return out.resize((int(out.width * height / out.height), height), Image.LANCZOS)
+
+
+def line_layer(path, box):
+    la = Image.open(path).convert("L")
+    a = np.array(la)
+    ys, xs = np.where(a < 128)
+    la = la.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)).resize(box, Image.LANCZOS)
+    return np.array(la).astype(np.float32) / 255
+
+
+def page_bg():
+    im = Image.new("RGB", (W, H), CREAM)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([50, 150, W - 50, H - 150], 50, fill=WHITE, outline=(200, 190, 170), width=6)
+    for y in range(240, H - 200, 90):
+        d.ellipse([34, y, 62, y + 28], fill=(210, 200, 180))
+    return im
+
+
+def paste_rgba(base, spr, x, y):
+    base.paste(spr, (int(x), int(y)), spr)
+
+
+# ---------------------------------------------------------------- 자막 (두 줄, 큼)
+CAP_SIZE = 116            # 모든 자막 동일 크기(전문가 규칙). 줄이 넘치면 문구를 줄인다.
+
+
+def caption(im, lines, t, t0, t1, color=YELLOW, size=None, y=250):
+    """lines=[윗줄, 아랫줄]. 모든 자막 크기 동일(CAP_SIZE) + 반투명 판. t0~t1 사이만 표시."""
+    size = CAP_SIZE
+    if not (t0 <= t < t1):
+        return
+    u = ease((t - t0) / 0.3)
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    fonts = []
+    for s in lines:
+        f = ImageFont.truetype(FONT, size)
+        if d.textlength(s, font=f) > W - 120:
+            raise ValueError(f"자막이 너무 깁니다(줄여 주세요): {s!r}")
+        fonts.append(f)
+    lh = int(size * 1.12)
+    top = y - lh // 2 + int((1 - u) * -50)
+    bw = max(d.textlength(s, font=f) for s, f in zip(lines, fonts)) + 90
+    d.rounded_rectangle([W / 2 - bw / 2, top - 30, W / 2 + bw / 2, top + lh * len(lines) + 10], 50, fill=(0, 0, 40, int(120 * u)))
+    for i, (s, f) in enumerate(zip(lines, fonts)):
+        d.text((W // 2, top + lh // 2 + i * lh), s, font=f, fill=color + (int(255 * u),), anchor="mm",
+               stroke_width=10, stroke_fill=NAVY + (int(255 * u),))
+    im.paste(Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"))
+
+
+def star(d, cx, cy, r, fill):
+    pts = []
+    for i in range(10):
+        a = -math.pi / 2 + i * math.pi / 5
+        rr = r if i % 2 == 0 else r * 0.45
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=fill)
+
+
+def pencil(d, x, y, ang=0.5, s=1.0):
+    L, Wd = 220 * s, 38 * s
+    ca, sa = math.cos(ang), math.sin(ang)
+    P = lambda u, v: (x + u * ca - v * sa, y + u * sa + v * ca)
+    d.polygon([P(0, 0), P(60 * s, -Wd / 2), P(60 * s, Wd / 2)], fill=(240, 205, 160), outline=NAVY)
+    d.polygon([P(0, 0), P(18 * s, -Wd / 6), P(18 * s, Wd / 6)], fill=(60, 60, 60))
+    d.polygon([P(60 * s, -Wd / 2), P(L, -Wd / 2), P(L, Wd / 2), P(60 * s, Wd / 2)], fill=YELLOW, outline=NAVY)
+    d.polygon([P(L, -Wd / 2), P(L + 40 * s, -Wd / 2), P(L + 40 * s, Wd / 2), P(L, Wd / 2)], fill=(240, 120, 140), outline=NAVY)
+
+
+# ---------------------------------------------------------------- 오디오 (직접 합성 + Kokoro 음성)
+class Mix:
+    def __init__(self):
+        self.a = np.zeros(SR * DUR, np.float32)
+        self.rng = np.random.default_rng(7)
+        self.kokoro = None
+
+    def add(self, t0, *sigs, g=1.0):
+        m = max(len(x) for x in sigs)
+        sig = sum(np.pad(x, (0, m - len(x))) for x in sigs)
+        i = int(t0 * SR)
+        sig = sig[: max(0, len(self.a) - i)]
+        self.a[i:i + len(sig)] += sig * g
+
+    def tone(self, f, d, g=0.4, dec=3.0):
+        t = np.arange(int(d * SR)) / SR
+        return np.sin(2 * np.pi * f * t) * np.exp(-t * dec) * g * (1 - np.exp(-t * 80))
+
+    def pad(self, t0, notes, d, g=0.05):
+        t = np.arange(int(d * SR)) / SR
+        env = np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.8)
+        self.add(t0, *[np.sin(2 * np.pi * f * t) * env * g for f in notes])
+
+    def scratch(self, t0, n=8, gap=0.38):
+        for k in range(n):
+            m = int(0.3 * SR)
+            nz = np.convolve(self.rng.standard_normal(m).astype(np.float32), np.ones(6) / 6, "same") * np.hanning(m) * 0.12
+            self.add(t0 + k * gap, nz)
+
+    def click(self, t0):
+        m = int(0.06 * SR)
+        self.add(t0, self.rng.standard_normal(m).astype(np.float32) * np.hanning(m) * 0.5)
+        self.add(t0 + 0.07, self.tone(1800, 0.06, 0.25, 40))
+
+    def sparkle(self, t0, notes=(523, 659, 784, 1047, 1319, 1568), gap=0.4):
+        for k, f in enumerate(notes):
+            self.add(t0 + k * gap, self.tone(f, 0.6, 0.22, 4))
+
+    def voice(self, t0, text, voice="af_heart", speed=0.92):
+        if self.kokoro is None:
+            from kokoro_onnx import Kokoro
+            self.kokoro = Kokoro(f"{MODEL}/m.onnx", f"{MODEL}/v.bin")
+        s, sr = self.kokoro.create(text, voice=voice, speed=speed, lang="en-us")
+        n = int(len(s) * SR / sr)
+        s = np.interp(np.linspace(0, len(s) - 1, n), np.arange(len(s)), s).astype(np.float32)
+        self.add(t0, s, g=1.0)
+        return len(s) / SR
+
+    def save(self, path):
+        a = np.clip(self.a, -1, 1)
+        with wave.open(path, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((a * 30000).astype(np.int16).tobytes())
+
+
+def writer(out, wav):
+    return subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                             "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
+                             "-c:a", "aac", "-b:a", "128k", "-shortest", out], stdin=subprocess.PIPE)
+
+
+def end_card(im, t, t0):
+    u = ease((t - t0) / 0.3)
+    im = Image.blend(im, Image.new("RGB", (W, H), (20, 25, 70)), 0.88 * u)
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(FONT, 118)
+    d.text((W // 2, 800), "Kapi's World Trip", font=f, fill=YELLOW, anchor="mm", stroke_width=6, stroke_fill=WHITE)
+    f2 = ImageFont.truetype(FONT, 84)
+    d.text((W // 2, 980), "Friends. World. Stars.", font=f2, fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=NAVY)
+    return im
+
+
+# ---------------------------------------------------------------- 카피 편 (실제 카피바라 → 그림책 카피)
+def make_kapi(folder):
+    cap_img = Image.open(f"{folder}/scene_capybara.png").convert("RGB")
+    gal_img = Image.open(f"{folder}/scene_galaxy.png").convert("RGB")
+    box = (760, 1170)
+    pos = (160, 500)
+    line = line_layer(f"{folder}/kapi_line.png", box)
+    color = cutout(f"{folder}/kapi_color.png", box[1])
+    bg = page_bg()
+    bgn = np.array(bg).astype(np.float32)
+    h, w = line.shape
+    page_line = bgn[pos[1]:pos[1] + h, pos[0]:pos[0] + w] * line[..., None]
+    col_on_page = Image.new("RGB", (W, H))
+    col_on_page.paste(bg)
+    cx = pos[0] + (w - color.width) // 2
+    # 컬러 캐릭터를 선화 위치에 맞춘 레이어(RGB, 종이 위)
+    layer = Image.new("RGB", (w, h), (255, 255, 255))
+    layer.paste(color, ((w - color.width) // 2, 0), color)
+    layer = np.array(layer).astype(np.float32)
+
+    m = Mix()
+    m.pad(0, [262, 330, 392], 9.5); m.pad(9.5, [220, 262, 330], 5.5); m.pad(15, [175, 220, 262], 4.8)
+    m.pad(19.8, [262, 330, 392, 523], 4.5); m.pad(24.3, [294, 370, 440, 587], 5.7)
+    V = [(0.5, "The calmest animal on Earth."), (3.8, "Everyone rests on his back."), (7.2, "But he dreams of the world."),
+         (10.6, "Too far for a capybara?"), (14.8, "A pencil draws his wish."), (18.3, "But no color yet."),
+         (22.3, "I am Kapi!"), (24.8, "Friends. The world."), (27.0, "And one day… the stars!")]
+    for t0, s in V:
+        m.voice(t0, s)
+    m.scratch(15.0); m.sparkle(19.9); m.click(22.0)
+    wav = f"{folder}/_a.wav"
+    m.save(wav)
+    out = f"{folder}/kapi_origin_30s_en.mp4"
+    p = writer(out, wav)
+    yy = np.arange(h)[:, None]
+    xx = np.arange(w)[None, :]
+    wob = np.sin(xx / 38.0) * 22
+    for fi in range(FPS * DUR):
+        t = fi / FPS
+        if t < 14.6:
+            im = cover(cap_img, 1.12 + 0.10 * (t / 14.6), 0.5 - 0.12 * math.sin(t / 14.6 * math.pi), 0.55)
+            dusk = ease((t - 7.0) / 6.0)
+            if dusk > 0:
+                im = ImageEnhance.Brightness(im).enhance(1 - 0.45 * dusk)
+                im = Image.blend(im, Image.new("RGB", (W, H), (60, 70, 140)), 0.28 * dusk)
+            caption(im, ["The calmest", "animal on Earth"], t, 0.4, 3.5, YELLOW)
+            caption(im, ["Everyone rests", "on his back"], t, 3.7, 7.0, WHITE)
+            caption(im, ["But he dreams", "of the world"], t, 7.2, 10.4, WHITE)
+            caption(im, ["Too far for", "a capybara?"], t, 10.6, 14.6, (255, 150, 160))
+        elif t < 19.8:
+            cv = bgn.copy()
+            prog = ease((t - 15.0) / 3.0)
+            front = prog * (h + 120) - 60
+            vis = ((yy + wob * 0.6) < front).astype(np.float32)
+            cv[pos[1]:pos[1] + h, pos[0]:pos[0] + w] = np.where(vis[..., None] > 0, page_line, cv[pos[1]:pos[1] + h, pos[0]:pos[0] + w])
+            im = Image.fromarray(cv.astype(np.uint8))
+            fade = ease((t - 14.6) / 0.5)
+            if fade < 1:
+                prev = ImageEnhance.Brightness(cover(cap_img, 1.22, 0.38, 0.55)).enhance(0.55)
+                im = Image.blend(prev, im, fade)
+            d = ImageDraw.Draw(im)
+            if t < 18.2:
+                pencil(d, pos[0] + 200 + 300 * math.sin(t * 6), pos[1] + int(front) + 30, 0.6)
+                caption(im, ["A pencil draws", "his wish"], t, 14.7, 18.2, YELLOW, y=250)
+            else:
+                caption(im, ["But no", "color yet"], t, 18.2, 19.8, RED)
+        elif t < 24.3:
+            cv = bgn.copy()
+            cprog = ease((t - 19.9) / 2.0)
+            front = h - (cprog * (h + 100) - 20)
+            mask = (yy > front + wob * 0.8).astype(np.float32)
+            if t < 22.0:
+                cv[pos[1]:pos[1] + h, pos[0]:pos[0] + w] = page_line * (1 - mask[..., None]) + layer * mask[..., None]
+                im = Image.fromarray(cv.astype(np.uint8))
+                d = ImageDraw.Draw(im)
+                if cprog < 1 and 0 < front < h + 50:
+                    for k in range(7):
+                        star(d, pos[0] + 60 + k * 110 + 20 * math.sin(t * 5 + k), pos[1] + front + 15 * math.sin(t * 7 + k * 2),
+                             24 + 8 * math.sin(t * 9 + k), YELLOW)
+                caption(im, ["Color!", ""] if False else ["Color gives", "him life"], t, 19.9, 22.0, (150, 255, 190))
+            else:
+                s = 1 + 0.05 * math.sin((t - 22.0) * 9) * math.exp(-(t - 22.0) * 0.5)
+                im = bg.copy()
+                spr = color.resize((int(color.width * s), int(color.height * s)), Image.LANCZOS)
+                paste_rgba(im, spr, pos[0] + w // 2 - spr.width // 2, pos[1] + h - spr.height)
+                if t < 22.2:
+                    im = Image.blend(im, Image.new("RGB", (W, H), WHITE), 1 - (t - 22.0) / 0.2)
+                caption(im, ["I am", "Kapi!"], t, 22.3, 24.3, YELLOW)
+        else:
+            tt = t - 24.3
+            im = cover(gal_img, 1.30 - 0.18 * ease(tt / 5.7), 0.30, 0.62 - 0.1 * ease(tt / 5.7))
+            if t < 24.9:
+                im = Image.blend(bg.copy(), im, ease((t - 24.3) / 0.6))
+            caption(im, ["Friends.", "The world."], t, 24.8, 26.9, YELLOW)
+            caption(im, ["And one day…", "the stars!"], t, 27.0, 28.8, YELLOW)
+            if t >= 28.8:
+                im = end_card(im, t, 28.8)
+        p.stdin.write(np.array(im.convert("RGB")).tobytes())
+    p.stdin.close(); p.wait(); os.remove(wav)
+    print("완료:", out)
+
+
+# ---------------------------------------------------------------- 친구 편 (코코~로스티)
+def make_friend(folder):
+    cfg = json.load(open(f"{folder}/config.json"))
+    base = os.path.dirname(os.path.abspath(f"{folder}/config.json"))
+    P = lambda k: os.path.join(base, cfg[k])
+    origin = Image.open(P("origin")).convert("RGB")
+    group = Image.open(P("group")).convert("RGB")
+    box = (760, 1170)
+    pos = (160, 500)
+    line = line_layer(P("line"), box)
+    fr = cutout(P("color"), box[1])
+    kp = cutout(P("kapi"), 900)
+    bg = page_bg()
+    bgn = np.array(bg).astype(np.float32)
+    h, w = line.shape
+    page_line = bgn[pos[1]:pos[1] + h, pos[0]:pos[0] + w] * line[..., None]
+    layer = Image.new("RGB", (w, h), (255, 255, 255))
+    layer.paste(fr, ((w - fr.width) // 2, 0), fr)
+    layer = np.array(layer).astype(np.float32)
+    name = cfg["name"]
+    T = cfg["t"]       # 타이밍 사전
+    m = Mix()
+    m.pad(0, [262, 330, 392], 9.8, 0.045); m.pad(9.8, [220, 262, 330], 7.6, 0.045)
+    m.pad(17.4, [262, 330, 392, 523], 5.0, 0.05); m.pad(22.4, [294, 370, 440, 587], 7.6, 0.045)
+    for key in ("hook", "s1", "s2", "c", "appear", "name", "together", "group"):
+        m.voice(T[key], " ".join(cfg["v"][key]) if isinstance(cfg["v"][key], list) else cfg["v"][key])
+    m.click(T["click"]); m.scratch(T["click"] + 0.5, 8); m.sparkle(T["color"])
+    wav = f"{folder}/_a.wav"
+    m.save(wav)
+    out = f"{folder}/{name.lower()}_birth_30s_en.mp4"
+    p = writer(out, wav)
+    yy = np.arange(h)[:, None]
+    xx = np.arange(w)[None, :]
+    wob = np.sin(xx / 38.0) * 22
+    random.seed(1)
+    for fi in range(FPS * DUR):
+        t = fi / FPS
+        if t < T["click"]:                                  # 후크 → 셋업 → 갈등(어두워지고 카피가 다가옴)
+            im = cover(origin, 1.08 + 0.10 * (t / T["click"]), 0.5, 0.55)
+            dusk = ease((t - T["c"]) / 2.5)
+            if dusk > 0:
+                im = ImageEnhance.Brightness(im).enhance(1 - 0.35 * dusk)
+            for k, (a, b) in (("hook", (T["hook"], T["s1"])), ("s1", (T["s1"], T["s2"])), ("s2", (T["s2"], T["c"]))):
+                caption(im, cfg["cap"][k], t, a, b - 0.1, cfg["col"].get(k, YELLOW) if isinstance(cfg.get("col"), dict) else YELLOW)
+            caption(im, cfg["cap"]["c"], t, T["c"], T["click"], (255, 150, 160))
+            if t > T["c"] + 0.6:                            # 카피가 걸어 들어옴
+                u = ease((t - T["c"] - 0.6) / 1.6)
+                bob = int(12 * math.sin(t * 8))
+                paste_rgba(im, kp.resize((int(kp.width * 0.55), int(kp.height * 0.55)), Image.LANCZOS),
+                           W - 20 - 430 * u, H - 160 - int(kp.height * 0.55) + bob)
+        elif t < T["color"]:                                # 찰칵 → 선화로 친구 등장
+            cv = bgn.copy()
+            prog = ease((t - T["click"] - 0.3) / 3.0)
+            front = prog * (h + 120) - 60
+            vis = ((yy + wob * 0.6) < front).astype(np.float32)
+            cv[pos[1]:pos[1] + h, pos[0]:pos[0] + w] = np.where(vis[..., None] > 0, page_line, cv[pos[1]:pos[1] + h, pos[0]:pos[0] + w])
+            im = Image.fromarray(cv.astype(np.uint8))
+            d = ImageDraw.Draw(im)
+            if prog < 1:
+                pencil(d, pos[0] + 200 + 300 * math.sin(t * 6), pos[1] + int(front) + 30, 0.6)
+            caption(im, cfg["cap"]["appear"], t, T["click"] + 0.3, T["color"], YELLOW)
+            if t < T["click"] + 0.25:
+                im = Image.blend(im, Image.new("RGB", (W, H), WHITE), 1 - (t - T["click"]) / 0.25)
+        elif t < T["together"]:                             # 색칠 → 이름
+            cprog = ease((t - T["color"]) / 2.0)
+            if t < T["color"] + 2.2:
+                front = h - (cprog * (h + 100) - 20)
+                mask = (yy > front + wob * 0.8).astype(np.float32)
+                cv = bgn.copy()
+                cv[pos[1]:pos[1] + h, pos[0]:pos[0] + w] = page_line * (1 - mask[..., None]) + layer * mask[..., None]
+                im = Image.fromarray(cv.astype(np.uint8))
+                d = ImageDraw.Draw(im)
+                if cprog < 1 and 0 < front < h + 50:
+                    for k in range(7):
+                        star(d, pos[0] + 60 + k * 110 + 20 * math.sin(t * 5 + k), pos[1] + front + 15 * math.sin(t * 7 + k * 2),
+                             24 + 8 * math.sin(t * 9 + k), YELLOW)
+            else:
+                s = 1 + 0.05 * math.sin((t - T["name"]) * 9) * math.exp(-max(0, t - T["name"]) * 0.5)
+                im = bg.copy()
+                spr = fr.resize((int(fr.width * s), int(fr.height * s)), Image.LANCZOS)
+                paste_rgba(im, spr, pos[0] + w // 2 - spr.width // 2, pos[1] + h - spr.height)
+            caption(im, cfg["cap"]["name"], t, T["name"], T["together"], YELLOW)
+        elif t < T["group"]:                                # 카피와 함께 (믿음)
+            im = bg.copy()
+            b1 = 1 + 0.03 * math.sin((t - T["together"]) * 6)
+            s1 = fr.resize((int(fr.width * 0.78 * b1), int(fr.height * 0.78 * b1)), Image.LANCZOS)
+            s2 = kp.resize((int(kp.width * 0.78), int(kp.height * 0.78)), Image.LANCZOS)
+            paste_rgba(im, s2, 90, 1700 - s2.height - int(8 * math.sin(t * 7)))
+            paste_rgba(im, s1, W - 90 - s1.width, 1700 - s1.height - int(8 * math.sin(t * 7 + 1)))
+            d = ImageDraw.Draw(im)
+            for k in range(4):
+                star(d, 540 + 200 * math.cos(t * 2 + k * 1.6), 1050 + 120 * math.sin(t * 2.4 + k * 1.6), 22, YELLOW)
+            caption(im, cfg["cap"]["together"], t, T["together"], T["group"], (150, 255, 190))
+        else:                                               # 모두 함께 → 엔딩 카드
+            tt = t - T["group"]
+            im = cover(group, 1.15 - 0.10 * ease(tt / 3.0), 0.5, 0.5)
+            if tt < 0.5:
+                im = Image.blend(bg.copy(), im, ease(tt / 0.5))
+            caption(im, cfg["cap"]["group"], t, T["group"] + 0.2, T["end"], YELLOW)
+            if t >= T["end"]:
+                im = end_card(im, t, T["end"])
+        p.stdin.write(np.array(im.convert("RGB")).tobytes())
+    p.stdin.close(); p.wait(); os.remove(wav)
+    print("완료:", out)
+
+
+if __name__ == "__main__":
+    kind, folder = sys.argv[1], sys.argv[2]
+    {"kapi": make_kapi, "friend": make_friend}[kind](folder)
