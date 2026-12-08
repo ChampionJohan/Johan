@@ -69,7 +69,7 @@ def make_audio(path):
         add(22.4 + k * 0.16, tone(f, 0.5, 0.35, 4))
     for k, f in enumerate([523, 784, 1047, 1568, 2093]):                    # 우주로! 반짝
         add(25.0 + k * 0.5, tone(f, 0.9, 0.22, 3))
-    add(28.4, tone(1047, 0.8, 0.35, 4), tone(1319, 0.8, 0.3, 4), tone(1568, 0.8, 0.25, 4))
+    add(28.8, tone(1047, 0.8, 0.35, 4), tone(1319, 0.8, 0.3, 4), tone(1568, 0.8, 0.25, 4))
     a = np.clip(a, -1, 1)
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
@@ -171,14 +171,14 @@ def main():
             im = cover(gal_img, zoom, 0.30, 0.62 - 0.1 * ease(tt / 5.7))
             if t < 24.9:
                 im = Image.blend(Image.fromarray(bg.astype(np.uint8)), im, ease((t - 24.3) / 0.6))
-            cap(im, "Let's find friends", 230, 96, YELLOW, 25.0, 26.9, t)
-            cap(im, "all around the world…", 360, 84, WHITE, 25.8, 27.2, t)
-            cap(im, "and beyond the stars!", 230, 100, YELLOW, 27.2, 28.6, t)
-            if t >= 28.6:                                   # 엔딩 카드: 인사말 없이 바로 끝
-                u = ease((t - 28.6) / 0.3)
+            cap(im, "Let's travel the world,", 230, 96, YELLOW, 24.9, 27.3, t)
+            cap(im, "find friends and learn together!", 360, 74, WHITE, 25.7, 27.3, t)
+            cap(im, "And someday… even the stars!", 230, 92, YELLOW, 27.3, 28.8, t)
+            if t >= 28.8:                                   # 엔딩 카드: 인사말 없이 바로 끝
+                u = ease((t - 28.8) / 0.3)
                 im = Image.blend(im, Image.new("RGB", (W, H), (20, 25, 70)), 0.85 * u)
                 text(im, "Kapi's World Trip", 820, 118, YELLOW, stroke=WHITE, sw=6)
-                text(im, "Next: Coco!", 1000, 100, (255, 190, 200), sw=6)
+                text(im, "Friends. World. Stars.", 1000, 74, WHITE, stroke=NAVY, sw=5)
         p.stdin.write(np.array(im.convert("RGB")).tobytes())
     p.stdin.close()
     p.wait()
