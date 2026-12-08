@@ -16,3 +16,4 @@
 ## 재생성 (2차) — 이전 번호는 폐기
 - 03 `MAHdJNBrF2o` / 06 `MAHdJLkAGLs` / 10 `MAHdJBjfDoE` / 27 `MAHdJO0XAnQ` (라켓 1개씩) / 38 `MAHdJPB4uiI` (연주자 얼굴 추가) / 43 `MAHdJBiK4Ek` (코코 포니테일)
 - 남은 것: 28 유니언 잭 합성
+- 31 최종(배우 얼굴 있음) MAHdJadUXto; 최종 ID 표는 ids.json
