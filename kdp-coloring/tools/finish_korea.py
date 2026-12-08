@@ -47,7 +47,9 @@ def main(book="world/korea"):
         if n == 47:    # 안내판 속 비행기 그림 지우기
             ImageDraw.Draw(im).rectangle([1325, 268, 1515, 382], fill="white")
         if n == 24:    # 벽 간판 → 태극기
-            paste_flag(im, (350, 80, 1258, 372))
+            paste_flag(im, (430, 50, 1170, 420))
+        if n == 25:    # 체육관 벽 빈 현수막 → 태극기
+            paste_flag(im, (270, 40, 1330, 390))
         if n == 28:    # 물결 깃발 자리 → 깃대에 붙은 평평한 태극기
             paste_flag(im, (652, 92, 1312, 588))
         frame(im).save(os.path.join(outdir, name))
