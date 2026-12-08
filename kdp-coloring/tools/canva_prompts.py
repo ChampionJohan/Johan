@@ -10,11 +10,12 @@ CH = {
  "바나": "Bana (banana-yellow snowman-shaped girl: small hanok roof hat with bendy straw, hanbok dress, flower shoes)",
  "찌니": "Jjinny (round white fluffy steamed-bun boy, NOT a chick: steam puff on head, small beak, tiny wings, mismatched sneakers)",
  "라미": "Rami (a BOY: round ramen-noodle boy with thick bold eyebrows and a mischievous grin, no eyelashes, no long lashes, noodle dreadlocks, pot-lid beret, fried-egg clip, bow tie, overalls)",
+ "로스티": "Roasty (girl whose head is a slice of roast beef with concentric rings, wavy blonde hair, rosemary sprig, tartan pleated skirt with bow, children Mary Jane shoes, holding a gravy boat; exactly as in the reference sheet)",
  "배추": "Bechu (cabbage mascot exactly as in the second reference image: headband, taekwondo uniform with belt and round taegeuk emblem on the belly)",
 }
 HEAD = ("Black and white coloring book page, same art style as the first reference image (the friends sheet). "
  "Draw these EXACT {n} characters, no others, each exactly as on the sheet: {chars}. "
- "Everyone keeps the normal sheet outfit; NO taekwondo uniforms except Bechu. Capybara faces: round head, small rounded-square nose, Y-shaped mouth, no swollen cheeks. "
+ "Everyone keeps the normal sheet outfit. Capybara faces: round head, small rounded-square nose, Y-shaped mouth, no swollen cheeks. "
  "Thick bold clean outlines, large simple shapes, simple background with at most 5 big objects, no shading, no gray, no color fill, pure white background, square composition, rounded rectangle border frame. "
  "ABSOLUTELY NO text, letters, numbers or flags with symbols anywhere: signs and banners are plain blank shapes. Belts, skirts, shoes outlines only with empty white interiors, no solid black fills. "
  "Round mitten hands, both shoes visible, all characters fully inside the frame with faces visible, props never cover faces.\nScene: {scene}.")
