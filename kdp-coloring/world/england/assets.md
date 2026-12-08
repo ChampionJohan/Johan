@@ -11,3 +11,5 @@
 - 31 `MAHdJAkRJDs` ❌ 한국풍 무대·한복 배우, 친구들 뒷모습 → 재생성 필요(영국식 원형 목조 극장, 튜더 의상)
 - 31(재생성 ✅ 영국식 극장) `MAHdJF_XB40` (이전 `MAHdJAkRJDs` 폐기)
 - 37 `MAHdJMu3mEE` / 38 `MAHdJGueFWs` / 39 `MAHdJDvUsxI` / 40 `MAHdJIPutGo` / 41 `MAHdJD7hkwQ` / 42 `MAHdJAkOzXo` ✅ / 43 `MAHdJMl4OZc` ⚠️ 코코 포니테일 확인
+- 44 `MAHdJEAZLy0` / 45 `MAHdJBIqb48` / 46 `MAHdJOqLqSk` / 47 `MAHdJP8tpFY` (역 승강장) / 48 `MAHdJHGPj_M` / 49 `MAHdJP45uao` (유로스타 풍 기차) / 50 `MAHdJIsHZYA` ✅
+## 50장 1차 생성 완료. 다시 만들 장: 03(글자·직원), 06(국기 모양), 10(뒷모습), 43(코코 확인), 28(빈 깃발에 유니언 잭 합성)
