@@ -67,7 +67,13 @@ def main(book="world/korea"):
         if n == 31:    # 카피 오른쪽 신발 코끝 선 이어주기
             ImageDraw.Draw(im).line([(380,1282),(378,1298)], fill='black', width=5)
         if n == 31:    # 라미 눈썹 완성
-            d=ImageDraw.Draw(im); d.rectangle([738,766,792,778],fill='white'); d.line([(738,781),(782,796)], fill='black', width=9)
+            d=ImageDraw.Draw(im); d.rectangle([730,760,796,792],fill='white'); d.line([(741,784),(783,797)], fill='black', width=10); [d.ellipse([x-5,y-5,x+5,y+5],fill='black') for x,y in ((741,784),(783,797))]
+        if n == 31:    # 카피 들린 신발의 옅은 바깥선을 진하게(정리 전에)
+            import numpy as _np
+            a=_np.array(im); sub=a[1080:1260,60:300]; sub[sub<205]=30; im=Image.fromarray(a)
+        if n == 31:    # 들린 신발: 바깥 밑창선 이어 그리고 몸통 속 바닥선 조각 지우기
+            d=ImageDraw.Draw(im); d.rectangle([210,1128,254,1141],fill='white')
+            d.line([(115,1213),(123,1227),(140,1234),(160,1236)], fill='black', width=6, joint='curve')
         if n in GHOST:  # 캐릭터 속에 비치는 배경 잔선 정리
             im, _ = clean_ghost.clean(im)
         frame(im).save(os.path.join(outdir, name))
