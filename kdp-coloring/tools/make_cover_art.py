@@ -12,6 +12,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 BADGE_LEFT = False
+NO_BADGE = False
 W, H = 2588, 2625
 BLEED = 38            # 0.125"
 SAFE = BLEED + 75     # 재단선 안쪽 0.25"
@@ -60,6 +61,9 @@ def front(art, title, subtitle, out, lettered=False):
     inner = W - 2 * SAFE
     ft = fit_text(d, title, FONT_B, inner if not BADGE_LEFT else int(inner * 0.84), 260)
     outlined(d, ((W // 2) if not BADGE_LEFT else SAFE + 20 + int(d.textlength(title, font=ft) / 2), SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
+    if NO_BADGE:                     # 국가명이 그림 속 간판에 이미 들어간 경우
+        img.save(out, dpi=(300, 300))
+        return
     # 국가 배지
     fs = font(FONT_B, 130)
     tw = d.textlength(subtitle, font=fs)
@@ -165,9 +169,12 @@ def main():
     ap.add_argument("--lettered", action="store_true", help="제목이 그림 안에 그려진 표지")
     ap.add_argument("--thumbs", nargs="*", default=["13", "14", "27", "05"])
     ap.add_argument("--badge-left", action="store_true")
+    ap.add_argument("--no-badge", action="store_true")
     a = ap.parse_args()
     global BADGE_LEFT
     BADGE_LEFT = a.badge_left
+    global NO_BADGE
+    NO_BADGE = a.no_badge
     cdir = os.path.join(a.book, "cover")
     os.makedirs(cdir, exist_ok=True)
     front(os.path.join(a.book, a.art), a.title, a.subtitle, os.path.join(cdir, "front.png"), a.lettered)
