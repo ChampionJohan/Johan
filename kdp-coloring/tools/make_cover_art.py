@@ -65,7 +65,7 @@ def front(art, title, subtitle, out, lettered=False):
     bx0, by0 = W // 2 - tw / 2 - 70, SAFE + 360
     d.rounded_rectangle([bx0, by0, W - bx0, by0 + 190], 95, fill="#E63946", outline="white", width=12)
     d.text((W // 2, by0 + 95), subtitle, font=fs, fill="white", anchor="mm")
-    band(img, d, out)
+    img.save(out, dpi=(300, 300))   # 하단 띠 없음
 
 
 def band(img, d, out):

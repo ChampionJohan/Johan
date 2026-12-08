@@ -431,6 +431,41 @@ def guest_page(c, book):
     return True
 
 
+def yut_page(c, book):
+    """윷놀이 설명 쪽: <book>/yut.txt 가 있을 때만 (나라별 보너스 쪽)."""
+    if not os.path.exists(os.path.join(book, "yut.txt")):
+        return False
+    centered(c, "How to Play Yutnori", TRIM - MARGIN - 0.45 * inch, 28, "Kid-Bold")
+    centered(c, "Toss the four wooden sticks! How they land tells you how many spaces to move.", TRIM - MARGIN - 0.85 * inch, 11)
+    rows = [("Do", "1 space", 1, "One stick lands flat-side up!"),
+            ("Gae", "2 spaces", 2, "Two sticks land flat-side up!"),
+            ("Geol", "3 spaces", 3, "Three sticks land flat-side up!"),
+            ("Yut", "4 spaces + toss again!", 4, "All four sticks land flat-side up!"),
+            ("Mo", "5 spaces + toss again!", 0, "All four sticks land round-side up!")]
+    y = TRIM - MARGIN - 1.7 * inch
+    x0 = MARGIN + 0.1 * inch
+    for name, move, flat, desc in rows:
+        c.setFont("Kid-Bold", 20)
+        c.drawString(x0, y + 0.2 * inch, name)
+        c.setFont("Kid", 12)
+        c.drawString(x0, y - 0.02 * inch, move)
+        for k in range(4):
+            cx = x0 + 2.3 * inch + k * 0.62 * inch
+            c.setLineWidth(2.5)
+            if k < flat:
+                c.setFillColorRGB(1, 1, 1)
+            else:
+                c.setFillColorRGB(0.15, 0.15, 0.15)
+            c.roundRect(cx, y - 0.1 * inch, 0.34 * inch, 0.62 * inch, 0.12 * inch, fill=1, stroke=1)
+        c.setFillColorRGB(0, 0, 0)
+        c.setFont("Kid", 12)
+        c.drawString(x0 + 5.0 * inch, y + 0.12 * inch, desc)
+        y -= 1.05 * inch
+    c.setFont("Kid", 11)
+    centered(c, "White stick = flat side up.  Dark stick = round side up.", MARGIN + 0.35 * inch, 11)
+    return True
+
+
 def answer_key(c, items, blank):
     """책 뒤 정답 쪽: 아이가 'My answer' 칸에 쓴 답을 맞춰 보는 곳 (2단)."""
     top = TRIM - MARGIN - 0.75 * inch
@@ -608,6 +643,10 @@ def main():
         if a.single:
             blank()
     if guest_page(c, a.book):  # 나라별 특별 게스트 소개 (guest.txt 가 있을 때)
+        blank()
+        if a.single:
+            blank()
+    if yut_page(c, a.book):  # 윷놀이 방법 보너스 쪽 (yut.txt 있을 때)
         blank()
         if a.single:
             blank()
