@@ -11,6 +11,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+BADGE_LEFT = False
 W, H = 2588, 2625
 BLEED = 38            # 0.125"
 SAFE = BLEED + 75     # 재단선 안쪽 0.25"
@@ -57,14 +58,15 @@ def front(art, title, subtitle, out, lettered=False):
     if lettered:  # 제목이 그림에 이미 그려진 경우: 재단 때 잘리지 않도록 안전선 안에 넣는다
         return framed(art, out)
     inner = W - 2 * SAFE
-    ft = fit_text(d, title, FONT_B, inner, 260)
-    outlined(d, (W // 2, SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
+    ft = fit_text(d, title, FONT_B, inner if not BADGE_LEFT else int(inner * 0.84), 260)
+    outlined(d, ((W // 2) if not BADGE_LEFT else SAFE + 20 + int(d.textlength(title, font=ft) / 2), SAFE + 190), title, ft, "#FFD93D", "#1E2A5A", 18)
     # 국가 배지
     fs = font(FONT_B, 130)
     tw = d.textlength(subtitle, font=fs)
-    bx0, by0 = W // 2 - tw / 2 - 70, SAFE + 360
-    d.rounded_rectangle([bx0, by0, W - bx0, by0 + 190], 95, fill="#E63946", outline="white", width=12)
-    d.text((W // 2, by0 + 95), subtitle, font=fs, fill="white", anchor="mm")
+    cx = W // 2 if not BADGE_LEFT else SAFE + 60 + tw / 2 + 70     # 가운데 인물 얼굴을 가리지 않게 왼쪽 정렬 옵션
+    bx0, by0 = cx - tw / 2 - 70, SAFE + 360
+    d.rounded_rectangle([bx0, by0, cx + tw / 2 + 70, by0 + 190], 95, fill="#E63946", outline="white", width=12)
+    d.text((cx, by0 + 95), subtitle, font=fs, fill="white", anchor="mm")
     img.save(out, dpi=(300, 300))   # 하단 띠 없음
 
 
@@ -162,7 +164,10 @@ def main():
     ap.add_argument("--subtitle", default="USA")
     ap.add_argument("--lettered", action="store_true", help="제목이 그림 안에 그려진 표지")
     ap.add_argument("--thumbs", nargs="*", default=["13", "14", "27", "05"])
+    ap.add_argument("--badge-left", action="store_true")
     a = ap.parse_args()
+    global BADGE_LEFT
+    BADGE_LEFT = a.badge_left
     cdir = os.path.join(a.book, "cover")
     os.makedirs(cdir, exist_ok=True)
     front(os.path.join(a.book, a.art), a.title, a.subtitle, os.path.join(cdir, "front.png"), a.lettered)
