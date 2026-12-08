@@ -46,6 +46,8 @@ def main(book="world/korea"):
         im = Image.open(src).convert("RGB").resize((1600, 1600), Image.LANCZOS)
         if n == 47:    # 안내판 속 비행기 그림 지우기
             ImageDraw.Draw(im).rectangle([1325, 268, 1515, 382], fill="white")
+        if n == 2:     # 안내판 속 비행기·가방 그림 지우기
+            d=ImageDraw.Draw(im); d.rectangle([1115,85,1308,230],fill='white'); d.rectangle([1325,85,1490,230],fill='white')
         if n == 24:    # 벽 간판 → 태극기
             paste_flag(im, (430, 50, 1170, 420))
         if n == 25:    # 체육관 벽 빈 현수막 → 태극기
