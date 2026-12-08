@@ -9,6 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image, ImageDraw
 from draw_taegeukgi import draw_flag
+import clean_ghost
 
 BAND, INSET, RADIUS, LW = 46, 22, 40, 9
 
@@ -35,6 +36,9 @@ def paste_flag(im, box, lw_px=None):
     im.paste(flag, (x0 + (bw - flag.width) // 2, y0 + (bh - flag.height) // 2))
 
 
+GHOST = {1, 2, 6, 11, 12, 17, 21, 24, 30, 31, 33, 46, 48}
+
+
 def main(book="world/korea"):
     pages = os.path.join(book, "pages")
     outdir = pages
@@ -52,6 +56,14 @@ def main(book="world/korea"):
             paste_flag(im, (430, 50, 1170, 420))
         if n == 28:    # 물결 깃발 자리 → 깃대에 붙은 평평한 태극기
             paste_flag(im, (652, 92, 1312, 588))
+        if n == 1:     # 바나 코 모양 정리 + 코코 팔 선 진하게
+            ImageDraw.Draw(im).rectangle([624, 1128, 662, 1163], fill='white')
+            import numpy as _np
+            a=_np.array(im); sub=a[560:820,760:960]; sub[sub<205]=40; im=Image.fromarray(a)
+        if n == 31:    # 라미 눈썹 완성
+            d=ImageDraw.Draw(im); d.rectangle([738,766,792,778],fill='white'); d.line([(738,781),(782,796)], fill='black', width=9)
+        if n in GHOST:  # 캐릭터 속에 비치는 배경 잔선 정리
+            im, _ = clean_ghost.clean(im)
         frame(im).save(os.path.join(outdir, name))
     print("done", outdir)
 
