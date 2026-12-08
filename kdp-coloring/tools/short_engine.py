@@ -9,7 +9,7 @@ config.json 예: {"name":"Coco","origin":"origin.png","line":"line.png","color":
  "together":["Together","we grow!"],"voice":{...}} — 모든 문구는 [윗줄, 아랫줄]."""
 import json, math, os, random, subprocess, sys, wave
 import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFont
 from scipy import ndimage
 
 W, H, FPS, DUR = 1080, 1920, 24, 30
@@ -151,19 +151,27 @@ class Mix:
         env = np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.8)
         self.add(t0, *[np.sin(2 * np.pi * f * t) * env * g for f in notes])
 
-    def music(self, dur=30.0, g=0.16):
+    MOODS = {   # 영상마다 다른 음악: (bpm, 코드 진행, 멜로디 패턴, 음색 감쇠)
+        "lullaby": (66, [0, 5, 3, 4], [[0, 2, 4, 2], [2, 4, 5, 4], [4, 5, 4, 2], [2, 1, 0, 0]], 3.2),
+        "happy": (104, [0, 4, 5, 3], [[0, 2, 4, 5], [4, 2, 4, 2], [5, 4, 2, 0], [2, 4, 2, 0]], 4.5),
+        "adventure": (116, [5, 3, 0, 4], [[4, 5, 4, 2], [5, 5, 4, 2], [4, 2, 4, 5], [4, 2, 1, 0]], 5.0),
+        "dreamy": (80, [3, 0, 4, 5], [[2, 4, 2, 0], [4, 5, 4, 2], [5, 4, 2, 4], [2, 0, 0, 0]], 2.4),
+    }
+
+    def music(self, dur=30.0, g=0.16, mood="lullaby", shift=0):
         """잔잔한 오르골 자장가(자작 코드 진행 C-Am-F-G 아르페지오 + 부드러운 패드 + 에코). 저작권 없음."""
-        bpm = 66; beat = 60 / bpm
-        chords = [([261.6, 329.6, 392.0], 523.3), ([220.0, 261.6, 329.6], 440.0),
-                  ([174.6, 220.0, 261.6], 440.0), ([196.0, 246.9, 293.7], 392.0)]
-        mel = [[0, 2, 4, 2], [2, 4, 5, 4], [4, 5, 4, 2], [2, 1, 0, 0]]
-        scale = [523.3, 587.3, 659.3, 698.5, 783.99, 880.0]
+        bpm, prog, mel, dec = self.MOODS[mood]; beat = 60 / bpm
+        k = 2 ** (shift / 12)
+        base = {0: ([261.6, 329.6, 392.0], 523.3), 5: ([220.0, 261.6, 329.6], 440.0), 3: ([174.6, 220.0, 261.6], 440.0),
+                4: ([196.0, 246.9, 293.7], 392.0)}
+        chords = [([f * k for f in base[c][0]], base[c][1] * k) for c in prog]
+        scale = [f * k for f in (523.3, 587.3, 659.3, 698.5, 783.99, 880.0)]
         out = np.zeros(int(dur * SR), np.float32)
 
         def bell(f, d, a):
             t = np.arange(int(d * SR)) / SR
             w = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) + 0.12 * np.sin(2 * np.pi * 3 * f * t)
-            return (w * np.exp(-t * 3.2) * np.minimum(1, t / 0.01) * a).astype(np.float32)
+            return (w * np.exp(-t * dec) * np.minimum(1, t / 0.01) * a).astype(np.float32)
 
         bar = 0; t0 = 0.0
         while t0 < dur:
@@ -196,11 +204,17 @@ class Mix:
         self.add(t0, self.rng.standard_normal(m).astype(np.float32) * np.hanning(m) * 0.5)
         self.add(t0 + 0.07, self.tone(1800, 0.06, 0.25, 40))
 
+    def whoosh(self, t0, d=1.0, g=0.35):
+        n = int(d * SR); nz = self.rng.standard_normal(n).astype(np.float32)
+        k = np.convolve(nz, np.ones(40) / 40, "same")                 # 낮은 쪽 위주의 바람 소리
+        env = np.sin(np.linspace(0, np.pi, n)) ** 2
+        self.add(t0, k * env * g)
+
     def sparkle(self, t0, notes=(523, 659, 784, 1047, 1319, 1568), gap=0.4):
         for k, f in enumerate(notes):
             self.add(t0 + k * gap, self.tone(f, 0.6, 0.22, 4))
 
-    def voice(self, t0, text, voice="af_bella", speed=0.95, kid=1.25):
+    def voice(self, t0, text, voice="af_heart", speed=0.95, kid=1.0):
         """kid>1: 음높이·음색을 올려 어린이 목소리처럼 만든다(생성 속도를 낮춰 두었다가 빠르게 재생 → 길이는 그대로)."""
         if self.kokoro is None:
             from kokoro_onnx import Kokoro
@@ -224,14 +238,14 @@ def writer(out, wav):
                              "-c:a", "aac", "-b:a", "128k", "-shortest", out], stdin=subprocess.PIPE)
 
 
-def end_card(im, t, t0):
+def end_card(im, t, t0, sub="Friends. World. Stars.", title="Kapi's World Trip"):
     u = ease((t - t0) / 0.3)
     im = Image.blend(im, Image.new("RGB", (W, H), (20, 25, 70)), 0.88 * u)
     d = ImageDraw.Draw(im)
     f = ImageFont.truetype(FONT, 118)
-    d.text((W // 2, 800), "Kapi's World Trip", font=f, fill=YELLOW, anchor="mm", stroke_width=6, stroke_fill=WHITE)
+    d.text((W // 2, 800), title, font=f, fill=YELLOW, anchor="mm", stroke_width=6, stroke_fill=WHITE)
     f2 = ImageFont.truetype(FONT, 84)
-    d.text((W // 2, 980), "Friends. World. Stars.", font=f2, fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=NAVY)
+    d.text((W // 2, 980), sub, font=f2, fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=NAVY)
     return im
 
 
@@ -440,6 +454,57 @@ def make_friend(folder):
     print("완료:", out)
 
 
+# ---------------------------------------------------------------- 여행 편 (뽀로로식: 그 나라의 작은 사건 → 함께 해결)
+def make_travel(folder):
+    cfg = json.load(open(f"{folder}/config.json"))
+    base = os.path.dirname(os.path.abspath(f"{folder}/config.json"))
+    sc = cfg["scenes"]
+    imgs = [Image.open(os.path.join(base, x["img"])).convert("RGB") for x in sc]
+    m = Mix()
+    mu = cfg.get("music", {})
+    m.music(mood=mu.get("mood", "happy"), shift=mu.get("shift", 0))
+    for x in sc:
+        m.voice(x["t0"] + 0.35, x["v"])
+        if x.get("sfx") == "whoosh":
+            m.whoosh(x["t0"] - 0.1)
+        if x.get("sfx") == "sparkle":
+            m.sparkle(x["t0"] + 0.3)
+    wav = f"{folder}/_a.wav"
+    m.save(wav)
+    out = f"{folder}/{cfg['name']}_travel_30s_en.mp4"
+    p = writer(out, wav)
+    end = cfg["end"]
+    XF = 0.45
+    random.seed(3)
+    def frame(i, t):
+        x = sc[i]
+        u = (t - x["t0"]) / (x["t1"] - x["t0"])
+        fx = x.get("fx", "zoom_in")
+        z, pan, ty = 1.06, 0.5, 0.5
+        if fx == "zoom_in": z = 1.04 + 0.12 * u
+        elif fx == "zoom_out": z = 1.16 - 0.12 * u
+        elif fx == "pan_left": z = 1.14; pan = 0.85 - 0.7 * u
+        elif fx == "pan_right": z = 1.14; pan = 0.15 + 0.7 * u
+        elif fx == "shake": z = 1.10 + 0.04 * u
+        im = cover(imgs[i], z, pan, ty)
+        if fx == "shake" and u < 0.4:
+            dx, dy = int(14 * math.sin(t * 55)), int(10 * math.cos(t * 47))
+            im = ImageChops.offset(im, dx, dy)
+        caption(im, x["cap"], t, x["t0"] + 0.15, x["t1"] - 0.1, YELLOW if i % 2 == 0 else (255, 190, 215), y=x.get("cy", 250))
+        return im
+    for fi in range(FPS * DUR):
+        t = fi / FPS
+        i = max(k for k, x in enumerate(sc) if x["t0"] <= t) if t >= sc[0]["t0"] else 0
+        im = frame(i, t)
+        if i > 0 and t < sc[i]["t0"] + XF:                       # 장면 전환: 교차 페이드
+            im = Image.blend(frame(i - 1, t), im, ease((t - sc[i]["t0"]) / XF))
+        if t >= end:
+            im = end_card(im, t, end, cfg.get("sub", "Friends. World. Stars."), cfg.get("title", "Kapi's World Trip"))
+        p.stdin.write(np.array(im.convert("RGB")).tobytes())
+    p.stdin.close(); p.wait(); os.remove(wav)
+    print("완료:", out)
+
+
 if __name__ == "__main__":
     kind, folder = sys.argv[1], sys.argv[2]
-    {"kapi": make_kapi, "friend": make_friend}[kind](folder)
+    {"kapi": make_kapi, "friend": make_friend, "travel": make_travel}[kind](folder)

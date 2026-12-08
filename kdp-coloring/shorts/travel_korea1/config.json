@@ -1,0 +1,71 @@
+{
+ "name": "korea1",
+ "scenes": [
+  {
+   "img": "s1.png",
+   "cap": [
+    "A picnic by",
+    "the Han River."
+   ],
+   "v": "A picnic by the Han River, in Korea.",
+   "fx": "zoom_in",
+   "t0": 0,
+   "t1": 6.3
+  },
+  {
+   "img": "s2.png",
+   "cap": [
+    "Whoosh!",
+    "The kimbap flies!"
+   ],
+   "v": "Whoosh! The kimbap flies away!",
+   "fx": "shake",
+   "sfx": "whoosh",
+   "t0": 6.3,
+   "t1": 12.3,
+   "cy": 1640
+  },
+  {
+   "img": "s3.png",
+   "cap": [
+    "Let's chase it",
+    "together!"
+   ],
+   "v": "Let's chase it together!",
+   "fx": "pan_right",
+   "t0": 12.3,
+   "t1": 18.4,
+   "cy": 1640
+  },
+  {
+   "img": "s4.png",
+   "cap": [
+    "Jump! Stretch!",
+    "Catch it!"
+   ],
+   "v": "Jump! Stretch! Catch it!",
+   "fx": "zoom_out",
+   "t0": 18.4,
+   "t1": 24.4,
+   "cy": 1640
+  },
+  {
+   "img": "s5.png",
+   "cap": [
+    "Sharing is",
+    "the best!"
+   ],
+   "v": "Sharing is the best part!",
+   "fx": "zoom_in",
+   "sfx": "sparkle",
+   "t0": 24.4,
+   "t1": 28.8
+  }
+ ],
+ "end": 28.8,
+ "sub": "Korea",
+ "music": {
+  "mood": "happy",
+  "shift": 0
+ }
+}
