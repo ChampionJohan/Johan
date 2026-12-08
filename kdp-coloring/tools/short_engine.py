@@ -158,7 +158,7 @@ class Mix:
         "dreamy": (80, [3, 0, 4, 5], [[2, 4, 2, 0], [4, 5, 4, 2], [5, 4, 2, 4], [2, 0, 0, 0]], 2.4),
     }
 
-    def music(self, dur=30.0, g=0.16, mood="lullaby", shift=0):
+    def music(self, dur=30.0, g=0.16, mood="lullaby", shift=0, t0_start=0.0):
         """잔잔한 오르골 자장가(자작 코드 진행 C-Am-F-G 아르페지오 + 부드러운 패드 + 에코). 저작권 없음."""
         bpm, prog, mel, dec = self.MOODS[mood]; beat = 60 / bpm
         k = 2 ** (shift / 12)
@@ -191,7 +191,7 @@ class Mix:
         for dly, fb in ((0.38, 0.35), (0.61, 0.22)):             # 에코(공간감)
             n = int(dly * SR); e = out.copy(); e[n:] += out[:-n] * fb; out = e
         fade = np.minimum(1, np.arange(len(out)) / (1.5 * SR)) * np.minimum(1, (len(out) - np.arange(len(out))) / (2.0 * SR))
-        self.add(0, out * fade * g)
+        self.add(t0_start, out * fade * g)
 
     def scratch(self, t0, n=8, gap=0.38):
         for k in range(n):
@@ -203,6 +203,89 @@ class Mix:
         m = int(0.06 * SR)
         self.add(t0, self.rng.standard_normal(m).astype(np.float32) * np.hanning(m) * 0.5)
         self.add(t0 + 0.07, self.tone(1800, 0.06, 0.25, 40))
+
+    # ---- 액션 음악·효과음 ----------------------------------------------------
+    def _noise(self, d):
+        return self.rng.standard_normal(int(d * SR)).astype(np.float32)
+
+    def kick(self, t0, g=0.9):
+        t = np.arange(int(0.22 * SR)) / SR
+        f = 45 + 95 * np.exp(-t * 28)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        self.add(t0, (np.sin(ph) * np.exp(-t * 11) * g).astype(np.float32))
+
+    def snare(self, t0, g=0.45):
+        n = self._noise(0.18); n = n - np.convolve(n, np.ones(8) / 8, "same")      # 고음 위주 잡음
+        t = np.arange(len(n)) / SR
+        self.add(t0, (n * np.exp(-t * 22) * g + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30) * g * 0.6).astype(np.float32))
+
+    def hat(self, t0, g=0.14, d=0.05):
+        n = self._noise(d); n = n - np.convolve(n, np.ones(4) / 4, "same")
+        self.add(t0, (n * np.exp(-np.arange(len(n)) / SR * 90) * g).astype(np.float32))
+
+    def bass(self, t0, f, d=0.22, g=0.5):
+        t = np.arange(int(d * SR)) / SR
+        w = sum(np.sin(2 * np.pi * f * h * t) / h for h in (1, 2, 3, 4))
+        self.add(t0, (w * np.exp(-t * 7) * np.minimum(1, t / 0.004) * g * 0.45).astype(np.float32))
+
+    def pluck(self, t0, f, d=0.3, g=0.2):
+        t = np.arange(int(d * SR)) / SR
+        w = sum(np.sin(2 * np.pi * f * h * t) / h for h in range(1, 7))
+        self.add(t0, (w * np.exp(-t * 12) * np.minimum(1, t / 0.003) * g * 0.35).astype(np.float32))
+
+    def boom(self, t0, g=1.0):
+        t = np.arange(int(1.4 * SR)) / SR
+        f = 38 + 60 * np.exp(-t * 6)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        n = self._noise(1.4); n = np.convolve(n, np.ones(30) / 30, "same")
+        self.add(t0, (np.sin(ph) * np.exp(-t * 2.8) * g * 0.9 + n * np.exp(-t * 6) * g * 0.7).astype(np.float32))
+
+    def riser(self, t0, d=1.6, g=0.5):
+        n = int(d * SR); t = np.arange(n) / SR
+        nz = self._noise(d); k = max(2, int(60 - 52 * 1))
+        nz = nz - np.convolve(nz, np.ones(24) / 24, "same") * 0.9
+        f = 200 + 1500 * (t / d) ** 2
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR)
+        env = (t / d) ** 2.2
+        self.add(t0, ((nz * 0.5 + tone * 0.35) * env * g).astype(np.float32))
+
+    def action_music(self, cuts, resolve, dur=30.0):
+        """긴장감 있는 액션 음악: 에이마이너 126bpm. cuts=장면 전환 시각(붐+라이저), resolve=해결 시각(드럼 멈추고 밝은 화음)."""
+        bpm = 126; beat = 60 / bpm
+        roots = [55.0, 43.65, 49.0, 41.2]            # A F G E
+        arps = [[220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7], [164.8, 207.7, 246.9]]
+        t = 0.0; bar = 0
+        first = cuts[0] if cuts else 5.0
+        while t < resolve - 0.01:
+            inten = min(1.0, 0.45 + 0.55 * t / max(1.0, resolve))
+            r = roots[bar % 4]; ar = arps[bar % 4]
+            for b in range(4):
+                tb = t + b * beat
+                if tb >= resolve: break
+                if tb < first - 0.2:                                  # 도입: 심장 박동 + 낮은 드론
+                    if b in (0, 2): self.kick(tb, 0.35)
+                    self.bass(tb, r * 2, 0.9, 0.18)
+                    if b % 2 == 0: self.pluck(tb + beat / 2, ar[(b // 2) % 3] * 2, 0.4, 0.07)
+                    continue
+                self.kick(tb, 0.75 * inten + 0.15)
+                if b in (1, 3): self.snare(tb, 0.35 * inten)
+                for h in range(2):
+                    self.hat(tb + h * beat / 2, 0.1 * inten, 0.05)
+                self.hat(tb + beat * 0.25, 0.05 * inten, 0.03); self.hat(tb + beat * 0.75, 0.05 * inten, 0.03)
+                self.bass(tb, r, beat * 0.45, 0.45 * inten + 0.1); self.bass(tb + beat / 2, r * 2, beat * 0.4, 0.3 * inten)
+                for q in range(4):                                       # 16분 아르페지오
+                    self.pluck(tb + q * beat / 4, ar[(b + q) % 3] * (2 if q % 2 else 1), 0.2, 0.18 * inten)
+            t += 4 * beat; bar += 1
+        for c in cuts:
+            self.boom(c, 0.9); self.riser(c - 1.5, 1.5, 0.45); self.whoosh(c - 0.05, 0.9, 0.5)
+        # 해결: 밝은 화음 + 반짝이 + 오르골
+        self.boom(resolve, 0.8)
+        t = np.arange(int(5.5 * SR)) / SR
+        env = np.minimum(1, t / 0.15) * np.minimum(1, (5.5 - t) / 1.5)
+        pad = sum(np.sin(2 * np.pi * f * t) for f in (261.6, 329.6, 392.0, 523.3)) * env * 0.07
+        self.add(resolve + 0.1, pad.astype(np.float32))
+        self.sparkle(resolve + 0.2, (784, 988, 1175, 1568, 1976, 2349), 0.22)
+        self.music(dur=dur - resolve - 1.0, g=0.12, mood="happy", shift=0, t0_start=resolve + 1.0)
 
     def whoosh(self, t0, d=1.0, g=0.35):
         n = int(d * SR); nz = self.rng.standard_normal(n).astype(np.float32)
@@ -225,8 +308,11 @@ class Mix:
         self.add(t0, s, g=1.0)
         return len(s) / SR
 
-    def save(self, path):
-        a = self.a / max(1.0, float(np.abs(self.a).max()) / 0.9)     # 클리핑 방지
+    def save(self, path, drive=1.0):
+        a = self.a
+        if drive > 1:                                                # 소프트 리미터: 평균 음량을 키우고 피크는 눌러 줌
+            a = np.tanh(a * drive) / np.tanh(drive)
+        a = a / max(1.0, float(np.abs(a).max()) / 0.9)     # 클리핑 방지
         with wave.open(path, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((a * 30000).astype(np.int16).tobytes())
@@ -505,6 +591,89 @@ def make_travel(folder):
     print("완료:", out)
 
 
+# ---------------------------------------------------------------- 액션 편 (음성·자막 없이 움직임과 소리만)
+def make_action(cfg_path):
+    cfg = json.load(open(cfg_path))
+    base = os.path.dirname(os.path.abspath(cfg_path))
+    sc = cfg["scenes"]
+    imgs = {x["img"]: Image.open(os.path.join(base, x["img"])).convert("RGB") for x in sc}
+    cuts = [x["t0"] for x in sc[1:] if x.get("boom", True)]
+    m = Mix()
+    m.action_music(cuts, cfg["resolve"])
+    wav = os.path.join(base, "_a.wav")
+    m.save(wav, drive=3.0)
+    out = os.path.join(base, cfg["name"] + ".mp4")
+    p = writer(out, wav)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    rad = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+    vmask = np.clip((rad - 0.55) / 0.9, 0, 1) ** 1.6
+    cache = {}
+
+    def crop(img, z, pan, ty, dx, dy):
+        key = (id(img), round(z, 3))
+        if key not in cache:
+            if len(cache) > 6: cache.clear()
+            s_ = H / img.height * z
+            cache[key] = img.resize((max(W, int(img.width * s_)), int(img.height * s_)), Image.BILINEAR)
+        im = cache[key]
+        x = int(np.clip((im.width - W) * pan + dx, 0, im.width - W))
+        y = int(np.clip((im.height - H) * ty + dy, 0, im.height - H))
+        return im.crop((x, y, x + W, y + H))
+
+    def lines_overlay(t, alpha=0.5):
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        rr = random.Random(int(t * 12))
+        for _ in range(46):
+            a = rr.uniform(0, 2 * math.pi); w_ = rr.uniform(0.008, 0.03)
+            r0 = rr.uniform(780, 980); r1 = 1500
+            cx, cy = W / 2, H / 2
+            d.polygon([(cx + r0 * math.cos(a - w_), cy + r0 * math.sin(a - w_)), (cx + r1 * math.cos(a), cy + r1 * math.sin(a)),
+                       (cx + r0 * math.cos(a + w_), cy + r0 * math.sin(a + w_))], fill=(255, 255, 255, int(255 * alpha)))
+        return ov
+
+    def frame(i, t):
+        x = sc[i]
+        u = np.clip((t - x["t0"]) / (x["t1"] - x["t0"]), 0, 1)
+        e = ease(u) if x.get("ease", True) else u
+        z = x["z0"] + (x["z1"] - x["z0"]) * e
+        pan = x["p0"] + (x["p1"] - x["p0"]) * e
+        ty = x.get("y0", 0.5) + (x.get("y1", x.get("y0", 0.5)) - x.get("y0", 0.5)) * e
+        sk = x.get("sk", 0) * math.exp(-(t - x["t0"]) * x.get("skd", 2.5))
+        dx = int(sk * math.sin(t * 61)); dy = int(sk * 0.7 * math.cos(t * 53))
+        im = crop(imgs[x["img"]], z, pan, ty, dx, dy)
+        arr = np.array(im).astype(np.float32)
+        v = x.get("vig", 0.0) * (1 + 0.15 * math.sin(t * 9))
+        if v > 0:
+            arr *= (1 - v * vmask)[..., None]
+        if x.get("tint"):
+            arr = arr * np.array(x["tint"], np.float32)
+        im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+        if x.get("lines"):
+            im = Image.alpha_composite(im.convert("RGBA"), lines_overlay(t, x["lines"])).convert("RGB")
+        if x.get("stars"):
+            d = ImageDraw.Draw(im); rr = random.Random(7)
+            for k in range(14):
+                sx = rr.uniform(60, W - 60); sp = rr.uniform(0.15, 0.4); ph = rr.uniform(0, 6)
+                star(d, sx + 25 * math.sin(t * 2 + ph), ((rr.uniform(0, H) + t * sp * 400) % (H + 80)) - 40, 10 + 8 * math.sin(t * 6 + k), (255, 245, 170))
+        return im
+
+    for fi in range(FPS * DUR):
+        t = fi / FPS
+        i = max(k for k, x in enumerate(sc) if x["t0"] <= t)
+        im = frame(i, t)
+        x = sc[i]
+        if i > 0 and t < x["t0"] + 0.2 and x.get("fade", False):
+            im = Image.blend(frame(i - 1, t), im, (t - x["t0"]) / 0.2)
+        fl = x.get("flash", 0)
+        if fl and t - x["t0"] < 0.22:
+            im = Image.blend(im, Image.new("RGB", (W, H), WHITE), fl * (1 - (t - x["t0"]) / 0.22))
+        if t > DUR - 0.8:
+            im = Image.blend(im, Image.new("RGB", (W, H), (255, 250, 240)), ease((t - (DUR - 0.8)) / 0.8) * 0.0)
+        p.stdin.write(np.array(im).tobytes())
+    p.stdin.close(); p.wait(); os.remove(wav)
+    print("완료:", out)
+
+
 if __name__ == "__main__":
     kind, folder = sys.argv[1], sys.argv[2]
-    {"kapi": make_kapi, "friend": make_friend, "travel": make_travel}[kind](folder)
+    {"kapi": make_kapi, "friend": make_friend, "travel": make_travel, "action": make_action}[kind](folder)
