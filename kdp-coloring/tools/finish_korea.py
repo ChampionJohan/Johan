@@ -50,8 +50,6 @@ def main(book="world/korea"):
             d=ImageDraw.Draw(im); d.rectangle([1115,85,1308,230],fill='white'); d.rectangle([1325,85,1490,230],fill='white')
         if n == 24:    # 벽 간판 → 태극기
             paste_flag(im, (430, 50, 1170, 420))
-        if n == 25:    # 체육관 벽 빈 현수막 → 태극기
-            paste_flag(im, (270, 40, 1330, 390))
         if n == 28:    # 물결 깃발 자리 → 깃대에 붙은 평평한 태극기
             paste_flag(im, (652, 92, 1312, 588))
         frame(im).save(os.path.join(outdir, name))
