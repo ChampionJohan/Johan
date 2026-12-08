@@ -38,6 +38,24 @@ BULLETS = [
 ]
 
 
+BLURB_EN = [
+    "A Storybook Coloring Book",
+    "",
+    "Kapi the capybara, his twin sister Coco and their snack",
+    "friends fly to England, where roast-beef girl Roasty joins",
+    "the fun! Ride a red double-decker bus, meet Big Ben,",
+    "enjoy afternoon tea, then take a train to France.",
+]
+BULLETS_EN = [
+    "- 50 big coloring pages with simple, bold lines",
+    "- A short story on every page (the hint is inside!)",
+    "- \"Friends Ask!\" questions about England to answer",
+    "- An answer key on the last page",
+    "- A Union Jack flag page to color",
+    "- Single-sided pages: no bleed-through",
+]
+
+
 def font(path, size):
     return ImageFont.truetype(path, size)
 
@@ -105,6 +123,9 @@ def framed(art, out):
 
 
 def back(book, thumbs, out, color="#BDE0FE"):
+    global BLURB, BULLETS
+    if "england" in book:
+        BLURB, BULLETS = BLURB_EN, BULLETS_EN
     img = Image.new("RGB", (W, H), color)
     d = ImageDraw.Draw(img)
     x0 = SAFE + 40
