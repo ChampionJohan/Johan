@@ -6,13 +6,18 @@ import re
 import sys
 
 EN = {"카피": "Kapi", "코코": "Coco", "패니": "Panny", "김미": "Kimmy", "바나": "Bana", "찌니": "Jjinny", "라미": "Rami", "배추": "Bechu"}
+EN_ENGLAND = {"카피": "Kapi", "코코": "Coco", "김미": "Kimmy", "바나": "Bana", "찌니": "Jjinny", "라미": "Rami", "로스티": "Roasty"}
 CAMEO = {"호떡 할아버지": "Hotteok"}
 FULL = set(EN)                                   # 8명
 STOP = {"what", "which", "who", "how", "do", "does", "did", "is", "are", "the", "a", "an", "of", "in", "on", "to", "we", "you", "it", "its", "for", "and", "from", "by", "with", "many", "people", "koreans"}
 
 
 def main():
+    global EN, FULL
     book = sys.argv[1]
+    if "england" in book:
+        EN = EN_ENGLAND
+        FULL = set(EN)
     errs, warns, rows = [], [], []
     for line in open(f"{book}/scenes.md", encoding="utf-8"):
         c = [x.strip() for x in line.strip().strip("|").split("|")]
