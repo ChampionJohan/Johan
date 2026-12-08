@@ -1,0 +1,65 @@
+{
+ "name": "Coco",
+ "origin": "origin.png",
+ "line": "line_clean.png",
+ "color": "color.png",
+ "kapi": "../kapi_birth/kapi_color.png",
+ "group": "group.png",
+ "t": {
+  "hook": 0.3,
+  "s1": 3.4,
+  "s2": 6.6,
+  "c": 9.8,
+  "click": 13.0,
+  "appear": 13.4,
+  "color": 17.6,
+  "name": 20.0,
+  "together": 22.6,
+  "group": 25.6,
+  "end": 28.6
+ },
+ "v": {
+  "hook": "Two tiny sunrises.",
+  "s1": "Baby twins, side by side.",
+  "s2": "One is shy. One is brave.",
+  "c": "Then Kapi arrives.",
+  "appear": "Kapi draws a new star!",
+  "name": "Meet Coco!",
+  "together": "Brave hearts, calm hearts.",
+  "group": "Friends grow together!"
+ },
+ "cap": {
+  "hook": [
+   "Two tiny",
+   "sunrises."
+  ],
+  "s1": [
+   "Baby twins,",
+   "side by side."
+  ],
+  "s2": [
+   "One is shy.",
+   "One is brave."
+  ],
+  "c": [
+   "Then Kapi",
+   "arrives."
+  ],
+  "appear": [
+   "Kapi draws",
+   "a new star!"
+  ],
+  "name": [
+   "Meet",
+   "Coco!"
+  ],
+  "together": [
+   "Brave hearts,",
+   "calm hearts."
+  ],
+  "group": [
+   "Friends grow",
+   "together!"
+  ]
+ }
+}

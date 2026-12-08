@@ -15,7 +15,7 @@ from scipy import ndimage
 W, H, FPS, DUR = 1080, 1920, 24, 30
 CREAM = (253, 253, 246)
 NAVY, RED, YELLOW, WHITE, GREEN = (30, 42, 90), (230, 57, 70), (255, 217, 61), (255, 255, 255), (40, 150, 90)
-FONT = os.path.join(os.path.dirname(__file__), "..", "fonts", "Fredoka-700.ttf")
+FONT = os.path.join(os.path.dirname(__file__), "..", "fonts", "Jua.ttf")
 MODEL = os.environ.get("KOKORO_DIR", "/home/user/Johan/.cache_models")
 SR = 44100
 
@@ -56,11 +56,16 @@ def cutout(path, height):
 
 
 def line_layer(path, box):
+    """선화를 비율 유지로 box 높이에 맞추고 가운데 정렬(색 캐릭터와 모양이 어긋나지 않게)."""
     la = Image.open(path).convert("L")
     a = np.array(la)
     ys, xs = np.where(a < 128)
-    la = la.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)).resize(box, Image.LANCZOS)
-    return np.array(la).astype(np.float32) / 255
+    la = la.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    sc = min(box[0] / la.width, box[1] / la.height)
+    la = la.resize((int(la.width * sc), int(la.height * sc)), Image.LANCZOS)
+    cv = Image.new("L", box, 255)
+    cv.paste(la, ((box[0] - la.width) // 2, box[1] - la.height))
+    return np.array(cv).astype(np.float32) / 255
 
 
 def page_bg():
@@ -77,7 +82,7 @@ def paste_rgba(base, spr, x, y):
 
 
 # ---------------------------------------------------------------- 자막 (두 줄, 큼)
-CAP_SIZE = 116            # 모든 자막 동일 크기(전문가 규칙). 줄이 넘치면 문구를 줄인다.
+CAP_SIZE = 128            # 모든 자막 동일 크기(전문가 규칙). 줄이 넘치면 문구를 줄인다.
 
 
 def caption(im, lines, t, t0, t1, color=YELLOW, size=None, y=250):
@@ -146,6 +151,40 @@ class Mix:
         env = np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.8)
         self.add(t0, *[np.sin(2 * np.pi * f * t) * env * g for f in notes])
 
+    def music(self, dur=30.0, g=0.16):
+        """잔잔한 오르골 자장가(자작 코드 진행 C-Am-F-G 아르페지오 + 부드러운 패드 + 에코). 저작권 없음."""
+        bpm = 66; beat = 60 / bpm
+        chords = [([261.6, 329.6, 392.0], 523.3), ([220.0, 261.6, 329.6], 440.0),
+                  ([174.6, 220.0, 261.6], 440.0), ([196.0, 246.9, 293.7], 392.0)]
+        mel = [[0, 2, 4, 2], [2, 4, 5, 4], [4, 5, 4, 2], [2, 1, 0, 0]]
+        scale = [523.3, 587.3, 659.3, 698.5, 783.99, 880.0]
+        out = np.zeros(int(dur * SR), np.float32)
+
+        def bell(f, d, a):
+            t = np.arange(int(d * SR)) / SR
+            w = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) + 0.12 * np.sin(2 * np.pi * 3 * f * t)
+            return (w * np.exp(-t * 3.2) * np.minimum(1, t / 0.01) * a).astype(np.float32)
+
+        bar = 0; t0 = 0.0
+        while t0 < dur:
+            ch, top = chords[bar % 4]
+            for k in range(8):                                   # 8분음표 아르페지오
+                f = ch[[0, 1, 2, 1][k % 4]]
+                b = bell(f, 1.6, 0.5); i = int((t0 + k * beat / 2) * SR)
+                seg = out[i:i + len(b)]; seg += b[:len(seg)]
+            for k, n in enumerate(mel[bar % 4]):                 # 멜로디(느린 4분음표)
+                b = bell(scale[n], 2.2, 0.55); i = int((t0 + k * beat) * SR)
+                seg = out[i:i + len(b)]; seg += b[:len(seg)]
+            tt = np.arange(int(4 * beat * SR)) / SR              # 낮은 패드
+            env = np.minimum(1, tt / 0.6) * np.minimum(1, (4 * beat - tt) / 0.6)
+            pad = sum(np.sin(2 * np.pi * f / 2 * tt) for f in ch) * env * 0.12
+            i = int(t0 * SR); seg = out[i:i + len(pad)]; seg += pad[:len(seg)].astype(np.float32)
+            t0 += 4 * beat; bar += 1
+        for dly, fb in ((0.38, 0.35), (0.61, 0.22)):             # 에코(공간감)
+            n = int(dly * SR); e = out.copy(); e[n:] += out[:-n] * fb; out = e
+        fade = np.minimum(1, np.arange(len(out)) / (1.5 * SR)) * np.minimum(1, (len(out) - np.arange(len(out))) / (2.0 * SR))
+        self.add(0, out * fade * g)
+
     def scratch(self, t0, n=8, gap=0.38):
         for k in range(n):
             m = int(0.3 * SR)
@@ -161,18 +200,19 @@ class Mix:
         for k, f in enumerate(notes):
             self.add(t0 + k * gap, self.tone(f, 0.6, 0.22, 4))
 
-    def voice(self, t0, text, voice="af_heart", speed=0.92):
+    def voice(self, t0, text, voice="af_bella", speed=0.95, kid=1.25):
+        """kid>1: 음높이·음색을 올려 어린이 목소리처럼 만든다(생성 속도를 낮춰 두었다가 빠르게 재생 → 길이는 그대로)."""
         if self.kokoro is None:
             from kokoro_onnx import Kokoro
             self.kokoro = Kokoro(f"{MODEL}/m.onnx", f"{MODEL}/v.bin")
-        s, sr = self.kokoro.create(text, voice=voice, speed=speed, lang="en-us")
-        n = int(len(s) * SR / sr)
+        s, sr = self.kokoro.create(text, voice=voice, speed=speed / kid, lang="en-us")
+        n = int(len(s) * SR / sr / kid)
         s = np.interp(np.linspace(0, len(s) - 1, n), np.arange(len(s)), s).astype(np.float32)
         self.add(t0, s, g=1.0)
         return len(s) / SR
 
     def save(self, path):
-        a = np.clip(self.a, -1, 1)
+        a = self.a / max(1.0, float(np.abs(self.a).max()) / 0.9)     # 클리핑 방지
         with wave.open(path, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((a * 30000).astype(np.int16).tobytes())
@@ -216,8 +256,7 @@ def make_kapi(folder):
     layer = np.array(layer).astype(np.float32)
 
     m = Mix()
-    m.pad(0, [262, 330, 392], 9.5); m.pad(9.5, [220, 262, 330], 5.5); m.pad(15, [175, 220, 262], 4.8)
-    m.pad(19.8, [262, 330, 392, 523], 4.5); m.pad(24.3, [294, 370, 440, 587], 5.7)
+    m.music()
     V = [(0.5, "The calmest animal on Earth."), (3.8, "Everyone rests on his back."), (7.2, "But he dreams of the world."),
          (10.6, "Too far for a capybara?"), (14.8, "A pencil draws his wish."), (18.3, "But no color yet."),
          (22.3, "I am Kapi!"), (24.8, "Friends. The world."), (27.0, "And one day… the stars!")]
@@ -318,8 +357,7 @@ def make_friend(folder):
     name = cfg["name"]
     T = cfg["t"]       # 타이밍 사전
     m = Mix()
-    m.pad(0, [262, 330, 392], 9.8, 0.045); m.pad(9.8, [220, 262, 330], 7.6, 0.045)
-    m.pad(17.4, [262, 330, 392, 523], 5.0, 0.05); m.pad(22.4, [294, 370, 440, 587], 7.6, 0.045)
+    m.music()
     for key in ("hook", "s1", "s2", "c", "appear", "name", "together", "group"):
         m.voice(T[key], " ".join(cfg["v"][key]) if isinstance(cfg["v"][key], list) else cfg["v"][key])
     m.click(T["click"]); m.scratch(T["click"] + 0.5, 8); m.sparkle(T["color"])
