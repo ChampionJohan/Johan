@@ -1,5 +1,4 @@
 # 고해상도 변환 진행 (장당 1디자인 → export png, 1080px)
-완료·저장: 01~23 (pages/hi_single/NN.png)
-진행중(create-design job_id): 24 6e66ad16-18bd-44b5-854a-849cd9cc8260, 25 adf841b6-1098-4743-a3d3-ab37494372b8, 26 6c3e9d5c-4b10-4994-bd46-73cb917571cd, 27 4c6ae334-9f6d-41b8-a479-6d0860a7d835, 28 cb42f545-5cb0-4676-b4ff-bc46d6e875c9, 29 e593e195-5d14-4d28-bc2c-2df9bd984bcb, 30 212b99dd-ada4-478f-b13a-30c9cf002757, 31 2bf2844a-69a5-4cc3-afac-b02f84f9b918, 32 beec55bd-fa84-41d8-be3b-1800662f4ba5, 33 f8b33e90-b48a-43da-a12d-ed7af6def670, 34 8b404fa8-a989-471a-bdf8-2c3a775ff3f8
-남은: 35~50 (원본 ID는 ids.json)
-※ 한 디자인에 여러 장을 넣으면 같은 그림이 반복됨 → 반드시 장당 1디자인.
+완료·저장: 01~34 (pages/hi_single/NN.png)
+진행중(create-design job_id; 완료되면 export): 35 730b05a3-18d8-4d21-bc0e-ddabc2733dd1, 36 1569391d-e192-462b-9a30-5420cdafa14b, 37 6ac413a8-6397-4569-8be8-548c17332b4c, 38 f9b3a488-b582-4890-a356-ae5ccebf2516, 39 568c9cd4-618f-4598-aade-c508e672250d, 40 35d8e1f0-b04b-44d8-8f9d-bdfce64da316, 41 ac2db5d1-e0b2-4c05-be63-6f835b1c978d, 42 7e99e4dd-698b-4ccc-adc0-27a4e6fb1d2e, 43 74562913-b4e1-4139-aa54-b627bf0435c2, 44 8a4e1242-f95d-4dea-bd10-7788d976f165, 45 0d537967-1a5a-4d78-894f-6efcc3f3add6
+남은: 46~50 (원본 ID는 ids.json)
