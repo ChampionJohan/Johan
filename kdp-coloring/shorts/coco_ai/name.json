@@ -1,0 +1,23 @@
+{
+ "base": "base.mp4",
+ "out": "coco_birth_ai_30s_name.mp4",
+ "music_gain": 0.85,
+ "lines": [
+  {
+   "t": [
+    26.0,
+    29.2
+   ],
+   "text": [
+    "I am Coco!"
+   ],
+   "say": "I am Coco!",
+   "who": "Coco",
+   "color": [
+    255,
+    170,
+    210
+   ]
+  }
+ ]
+}

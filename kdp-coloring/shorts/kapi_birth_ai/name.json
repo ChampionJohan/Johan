@@ -1,0 +1,23 @@
+{
+ "base": "kapi_base_30s.mp4",
+ "out": "kapi_birth_v3_30s_name.mp4",
+ "music_gain": 0.85,
+ "lines": [
+  {
+   "t": [
+    26.0,
+    29.2
+   ],
+   "text": [
+    "I am Kapi!"
+   ],
+   "say": "I am Kapi!",
+   "who": "Kapi",
+   "color": [
+    255,
+    150,
+    160
+   ]
+  }
+ ]
+}
