@@ -11,6 +11,22 @@ from short_engine import W, H, FPS, FONT, NAVY, YELLOW, Mix, caption, ease
 from PIL import Image, ImageDraw, ImageFont
 
 
+# 캐릭터별 목소리 개성: voice(음색) / speed(말 속도: 낮을수록 느림) / pitch(음높이 배율: >1 높음, <1 낮음; ±10% 이내로 자연스럽게)
+PROFILES = {
+    "Narrator": ("af_heart", 0.95, 1.00),
+    "Kapi": ("am_liam", 0.80, 0.97),      # 느긋, 약간 낮음
+    "Coco": ("af_nova", 1.08, 1.08),      # 씩씩, 빠르고 높음
+    "Kimmy": ("af_sky", 0.88, 1.05),      # 수줍, 조금 느리고 높음
+    "Bana": ("af_jessica", 0.92, 0.94),   # 다정한 언니, 차분하고 낮음
+    "Jjinny": ("am_adam", 1.00, 0.95),    # 통통, 둥글고 낮음
+    "Rami": ("am_puck", 1.18, 1.10),      # 장난꾸러기, 빠르고 높음
+    "Panny": ("af_heart", 1.02, 1.10),    # 응원 요정, 밝고 높음
+    "Bechu": ("bm_fable", 1.00, 0.90),    # 태권 수련생, 또박또박 저음
+    "Roasty": ("bf_emma", 0.85, 0.95),    # 세련된 안주인, 느리고 우아
+}
+VOICE_TO_WHO = {"af_heart": "Narrator", "am_liam": "Kapi", "af_nova": "Coco", "af_sky": "Kimmy", "af_jessica": "Bana"}
+
+
 def pill(im, text, y, fill, fg=(255, 255, 255), size=56):
     d = ImageDraw.Draw(im, "RGBA")
     f = ImageFont.truetype(FONT, size)
@@ -52,7 +68,11 @@ def main(cfg_path):
     m = Mix()
     for ln in cfg["lines"]:
         if ln.get("say"):
-            m.voice(ln["t"][0], ln["say"], voice=ln.get("voice", "af_heart"), speed=ln.get("speed", 0.95))
+            who = ln.get("who") or VOICE_TO_WHO.get(ln.get("voice", "af_heart"), "Narrator")
+            v, sp, pt = PROFILES[who]
+            d = m.voice(ln["t"][0], ln["say"], voice=v, speed=sp, kid=pt)
+            if d > ln["t"][1] - ln["t"][0] + 0.3:
+                print("WARN voice longer than caption:", ln["say"], round(d, 2))
     wav = out + ".voice.wav"
     m.save(wav)
     rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", base, "-vf", f"scale=-2:{H},crop={W}:{H},fps={FPS}",
