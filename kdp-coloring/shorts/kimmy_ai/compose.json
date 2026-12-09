@@ -1,0 +1,10 @@
+{"base":"base.mp4","out":"kimmy_birth_ai_30s.mp4","title":["Kimmy is","Born!"],"badge":"The Shy Guide - Ep.2","title_t":[0.2,3.2],
+ "music_gain":0.45,"subscribe_t":27.8,
+ "lines":[
+  {"t":[3.6,6.8],"text":["A shy light","hides."],"say":"A shy light hides.","voice":"af_heart"},
+  {"t":[7.4,10.6],"text":["Come out,","please!"],"say":"Come out, please!","voice":"af_nova","color":[255,170,210]},
+  {"t":[11.0,14.0],"text":["Sparkles","gather!"],"say":"Sparkles gather!","voice":"af_heart"},
+  {"t":[15.0,18.2],"text":["A guide","is drawn!"],"say":"A guide is drawn!","voice":"af_heart"},
+  {"t":[19.2,22.4],"text":["Um... I am","Kimmy."],"say":"Um... I am Kimmy.","voice":"af_sky","color":[255,190,200]},
+  {"t":[22.8,25.8],"text":["Welcome,","Kimmy!"],"say":"Welcome, Kimmy!","voice":"am_liam","color":[255,150,160]},
+  {"t":[26.2,29.2],"text":["Follow","me!"],"say":"Follow me!","voice":"af_sky","color":[255,190,200]}]}
