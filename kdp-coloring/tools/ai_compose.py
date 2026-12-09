@@ -13,16 +13,16 @@ from PIL import Image, ImageDraw, ImageFont
 
 # 캐릭터별 목소리 개성: voice(음색) / speed(말 속도: 낮을수록 느림) / pitch(음높이 배율: >1 높음, <1 낮음; ±10% 이내로 자연스럽게)
 PROFILES = {
-    "Narrator": ("af_heart", 0.95, 1.00),
-    "Kapi": ("am_liam", 0.80, 0.97),      # 느긋, 약간 낮음
-    "Coco": ("af_nova", 1.08, 1.08),      # 씩씩, 빠르고 높음
-    "Kimmy": ("af_sky", 0.88, 1.05),      # 수줍, 조금 느리고 높음
-    "Bana": ("af_jessica", 0.92, 0.94),   # 다정한 언니, 차분하고 낮음
-    "Jjinny": ("am_adam", 1.00, 0.95),    # 통통, 둥글고 낮음
-    "Rami": ("am_puck", 1.18, 1.10),      # 장난꾸러기, 빠르고 높음
-    "Panny": ("af_heart", 1.02, 1.10),    # 응원 요정, 밝고 높음
-    "Bechu": ("bm_fable", 1.00, 0.90),    # 태권 수련생, 또박또박 저음
-    "Roasty": ("bf_emma", 0.85, 0.95),    # 세련된 안주인, 느리고 우아
+    "Narrator": ("af_heart", 1.00, 1.00),
+    "Kapi": ("am_liam", 1.00, 0.97),      # 가장 여유로운 보통 속도, 약간 낮음
+    "Coco": ("af_nova", 1.12, 1.08),      # 씩씩, 빠르고 높음
+    "Kimmy": ("af_sky", 1.00, 1.05),      # 수줍, 보통 속도·조금 높음
+    "Bana": ("af_jessica", 1.07, 0.94),   # 다정한 언니, 약간 빠르고 낮음
+    "Jjinny": ("am_adam", 1.02, 0.95),    # 통통, 보통 속도·낮음
+    "Rami": ("am_puck", 1.22, 1.10),      # 장난꾸러기, 매우 빠르고 높음
+    "Panny": ("af_heart", 1.08, 1.10),    # 응원 요정, 빠르고 높음
+    "Bechu": ("bm_fable", 1.05, 1.00),    # 태권 수련생, 또박또박·음높이 보통
+    "Roasty": ("bf_emma", 1.00, 0.95),    # 세련된 안주인, 보통 속도·우아
 }
 VOICE_TO_WHO = {"af_heart": "Narrator", "am_liam": "Kapi", "af_nova": "Coco", "af_sky": "Kimmy", "af_jessica": "Bana"}
 
