@@ -36,7 +36,7 @@ def subscribe(im, t, t0):
     u = ease(min(1, (t - t0) / 0.4))
     d = ImageDraw.Draw(im, "RGBA")
     f = ImageFont.truetype(FONT, 70)
-    x0, y0 = W / 2 - 300, 1620 + (1 - u) * 200
+    x0, y0 = W / 2 - 300, 1730 + (1 - u) * 200
     d.rounded_rectangle([x0, y0, x0 + 480, y0 + 120], 18, fill=(255, 255, 255, 255))
     d.text((x0 + 240, y0 + 60), "SUBSCRIBE", font=f, fill=(220, 20, 30), anchor="mm")
     d.rounded_rectangle([x0 + 480, y0, x0 + 600, y0 + 120], 18, fill=(220, 20, 30, 255))
