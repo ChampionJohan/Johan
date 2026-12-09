@@ -85,6 +85,20 @@ def paste_rgba(base, spr, x, y):
 CAP_SIZE = 128            # 모든 자막 동일 크기(전문가 규칙). 줄이 넘치면 문구를 줄인다.
 
 
+def _kern_text(d, cx, cy, s, f, fill, stroke_w, stroke_fill, size):
+    """"Jj"처럼 Jua 글꼴에서 벌어지는 글자쌍을 붙여서 그린다(가운데 정렬)."""
+    pull = -int(size * 0.17)
+    xs, x = [], 0.0
+    for i, ch in enumerate(s):
+        xs.append(x)
+        x += d.textlength(ch, font=f)
+        if s[i:i + 2] == "Jj":
+            x += pull
+    x0 = cx - x / 2
+    for ch, xx in zip(s, xs):
+        d.text((x0 + xx, cy), ch, font=f, fill=fill, anchor="lm", stroke_width=stroke_w, stroke_fill=stroke_fill)
+
+
 def caption(im, lines, t, t0, t1, color=YELLOW, size=None, y=250):
     """lines=[윗줄, 아랫줄]. 모든 자막 크기 동일(CAP_SIZE) + 반투명 판. t0~t1 사이만 표시."""
     size = CAP_SIZE
@@ -104,6 +118,9 @@ def caption(im, lines, t, t0, t1, color=YELLOW, size=None, y=250):
     bw = max(d.textlength(s, font=f) for s, f in zip(lines, fonts)) + 90
     d.rounded_rectangle([W / 2 - bw / 2, top - 30, W / 2 + bw / 2, top + lh * len(lines) + 10], 50, fill=(0, 0, 40, int(120 * u)))
     for i, (s, f) in enumerate(zip(lines, fonts)):
+        if "Jj" in s:
+            _kern_text(d, W // 2, top + lh // 2 + i * lh, s, f, color + (int(255 * u),), 10, NAVY + (int(255 * u),), size)
+            continue
         d.text((W // 2, top + lh // 2 + i * lh), s, font=f, fill=color + (int(255 * u),), anchor="mm",
                stroke_width=10, stroke_fill=NAVY + (int(255 * u),))
     im.paste(Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"))
