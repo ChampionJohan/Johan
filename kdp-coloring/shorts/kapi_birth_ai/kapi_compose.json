@@ -1,10 +1,120 @@
-{"base":"kapi_base_30s.mp4","out":"kapi_birth_v3_30s.mp4","title":["Kapi is","Born!"],"badge":"Origin - Ep.0","title_t":[0.2,3.2],
- "music_gain":0.45,"subscribe_t":27.8,
- "lines":[
-  {"t":[3.4,5.8],"text":["Everyone loves","a capybara."],"say":"Everyone loves a capybara.","voice":"af_heart"},
-  {"t":[6.0,8.6],"text":["But he has","a dream."],"say":"But he has a dream.","voice":"af_heart"},
-  {"t":[8.8,12.2],"text":["The world.","New friends."],"say":"The whole world. And new friends.","voice":"af_heart"},
-  {"t":[14.9,17.6],"text":["I am Kapi!"],"say":"I am Kapi!","voice":"am_liam","color":[255,150,160]},
-  {"t":[19.0,22.6],"text":["First stop:","the world!"],"say":"First stop, the whole world!","voice":"am_liam","color":[255,150,160]},
-  {"t":[23.0,26.0],"text":["Friends are","waiting!"],"say":"Friends are waiting for me!","voice":"am_liam","color":[255,150,160]},
-  {"t":[26.2,29.4],"text":["And someday...","the stars!"],"say":"And someday, the stars!","voice":"am_liam","color":[255,150,160]}]}
+{
+ "base": "kapi_base_30s.mp4",
+ "out": "kapi_birth_v3_30s.mp4",
+ "title": [
+  "Kapi is",
+  "Born!"
+ ],
+ "badge": "Origin - Ep.0",
+ "title_t": [
+  0.15,
+  1.9
+ ],
+ "music_gain": 0.45,
+ "subscribe_t": 27.8,
+ "lines": [
+  {
+   "t": [
+    3.4,
+    5.8
+   ],
+   "text": [
+    "Everyone loves",
+    "a capybara."
+   ],
+   "say": "Everyone loves a capybara.",
+   "voice": "af_heart"
+  },
+  {
+   "t": [
+    6.0,
+    8.6
+   ],
+   "text": [
+    "But he has",
+    "a dream."
+   ],
+   "say": "But he has a dream.",
+   "voice": "af_heart"
+  },
+  {
+   "t": [
+    8.8,
+    12.2
+   ],
+   "text": [
+    "The world.",
+    "New friends."
+   ],
+   "say": "The whole world. And new friends.",
+   "voice": "af_heart"
+  },
+  {
+   "t": [
+    14.9,
+    17.6
+   ],
+   "text": [
+    "I am Kapi!"
+   ],
+   "say": "I am Kapi!",
+   "voice": "am_liam",
+   "color": [
+    255,
+    150,
+    160
+   ]
+  },
+  {
+   "t": [
+    19.0,
+    22.6
+   ],
+   "text": [
+    "First stop:",
+    "the world!"
+   ],
+   "say": "First stop, the whole world!",
+   "voice": "am_liam",
+   "color": [
+    255,
+    150,
+    160
+   ]
+  },
+  {
+   "t": [
+    23.0,
+    26.0
+   ],
+   "text": [
+    "Friends are",
+    "waiting!"
+   ],
+   "say": "Friends are waiting for me!",
+   "voice": "am_liam",
+   "color": [
+    255,
+    150,
+    160
+   ]
+  },
+  {
+   "t": [
+    26.2,
+    29.4
+   ],
+   "text": [
+    "And someday...",
+    "the stars!"
+   ],
+   "say": "And someday, the stars!",
+   "voice": "am_liam",
+   "color": [
+    255,
+    150,
+    160
+   ]
+  }
+ ]
+}
