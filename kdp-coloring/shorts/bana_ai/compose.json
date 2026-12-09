@@ -1,0 +1,10 @@
+{"base":"base.mp4","out":"bana_birth_ai_30s.mp4","title":["Bana is","Born!"],"badge":"The Big Sister - Ep.3","title_t":[0.2,3.2],
+ "music_gain":0.45,"subscribe_t":27.8,
+ "lines":[
+  {"t":[3.6,6.8],"text":["A drop of","milk falls!"],"say":"A drop of milk falls!","voice":"af_heart"},
+  {"t":[7.4,10.6],"text":["It is","glowing!"],"say":"It is glowing!","voice":"af_sky","color":[255,190,200]},
+  {"t":[11.0,14.0],"text":["A roof","for a hat?"],"say":"A roof for a hat?","voice":"af_heart"},
+  {"t":[15.0,18.2],"text":["A big sister","is drawn!"],"say":"A big sister is drawn!","voice":"af_heart"},
+  {"t":[19.2,22.4],"text":["I am Bana!"],"say":"I am Bana!","voice":"af_jessica","color":[255,230,120]},
+  {"t":[22.8,25.8],"text":["Group hug!"],"say":"Group hug!","voice":"af_jessica","color":[255,230,120]},
+  {"t":[26.2,29.2],"text":["Who is","next?"],"say":"Who is next?","voice":"am_liam","color":[255,150,160]}]}
