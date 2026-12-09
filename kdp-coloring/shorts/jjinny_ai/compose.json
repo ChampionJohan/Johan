@@ -1,0 +1,10 @@
+{"base":"base.mp4","out":"jjinny_birth_ai_30s.mp4","title":["Jjinny is","Born!"],"badge":"The Baby Bun - Ep.4","title_t":[0.2,3.2],
+ "music_gain":0.45,"subscribe_t":27.8,
+ "lines":[
+  {"t":[3.6,6.8],"text":["A warm light","lands!"],"say":"A warm light lands!","who":"Narrator"},
+  {"t":[7.4,10.6],"text":["Something","is hopping!"],"say":"Something is hopping!","who":"Bana","color":[255,230,120]},
+  {"t":[11.0,14.2],"text":["Open it,","open it!"],"say":"Open it, open it!","who":"Coco","color":[255,170,210]},
+  {"t":[15.0,18.2],"text":["A baby bun","is born!"],"say":"A baby bun is born!","who":"Narrator"},
+  {"t":[19.2,22.4],"text":["I am Jjinny!"],"say":"I am Jjinny! Peep, peep!","who":"Jjinny","color":[150,200,255]},
+  {"t":[22.8,25.8],"text":["Warm and","bouncy!"],"say":"Warm and bouncy!","who":"Kimmy","color":[255,190,200]},
+  {"t":[26.2,29.2],"text":["Who is","next?"],"say":"Who is next?","who":"Kapi","color":[255,150,160]}]}
