@@ -19,15 +19,15 @@ def pill(im, text, y, fill, fg=(255, 255, 255), size=56):
     d.text((W // 2, y), text, font=f, fill=fg, anchor="mm")
 
 
-def title(im, lines, t, t0, t1, y=330):
+def title(im, lines, t, t0, t1, y=170):
     if not (t0 <= t < t1):
         return
     u = ease(min(1, (t - t0) / 0.35)) * ease(min(1, (t1 - t) / 0.3))
     d = ImageDraw.Draw(im, "RGBA")
-    f = ImageFont.truetype(FONT, 190)
+    f = ImageFont.truetype(FONT, 140)
     for i, s in enumerate(lines):
-        d.text((W // 2, y + i * 200 - int((1 - u) * 60)), s, font=f, fill=YELLOW + (int(255 * u),), anchor="mm",
-               stroke_width=14, stroke_fill=NAVY + (int(255 * u),))
+        d.text((W // 2, y + i * 150 - int((1 - u) * 60)), s, font=f, fill=YELLOW + (int(255 * u),), anchor="mm",
+               stroke_width=11, stroke_fill=NAVY + (int(255 * u),))
 
 
 def subscribe(im, t, t0):
@@ -72,7 +72,7 @@ def main(cfg_path):
         if cfg.get("title"):
             title(im, cfg["title"], t, *cfg["title_t"])
         if cfg.get("badge") and cfg["title_t"][0] <= t < cfg["title_t"][1]:
-            pill(im, cfg["badge"], 330 + 200 * len(cfg["title"]) - 40, (60, 35, 20, 230))
+            pill(im, cfg["badge"], 500, (60, 35, 20, 230), size=46)
         for ln in cfg["lines"]:
             caption(im, ln["text"], t, ln["t"][0], ln["t"][1], tuple(ln.get("color", YELLOW)), y=ln.get("y", 1480))
         if cfg.get("subscribe_t") is not None:
