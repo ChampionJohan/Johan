@@ -63,10 +63,14 @@ def subscribe(im, t, t0):
 def main(cfg_path):
     cfg = json.load(open(cfg_path))
     base = os.path.join(os.path.dirname(cfg_path), cfg["base"])
-    out = os.path.join(os.path.dirname(cfg_path), cfg["out"])
+    out = os.path.join(os.path.dirname(cfg_path), cfg["out"].replace(".mp4", "_novoice.mp4") if cfg.get("novoice") else cfg["out"])
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", base]))
     m = Mix()
+    nv = cfg.get("novoice", False)   # True: 목소리 없이 자막+효과음(반짝임)+원본 자연음·음악만
     for ln in cfg["lines"]:
+        if nv:
+            m.sparkle(ln["t"][0], notes=(1047, 1319, 1568), gap=0.12)
+            continue
         if ln.get("say"):
             who = ln.get("who") or VOICE_TO_WHO.get(ln.get("voice", "af_heart"), "Narrator")
             v, sp, pt = PROFILES[who]
@@ -79,7 +83,7 @@ def main(cfg_path):
                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     wr = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                            "-i", "-", "-i", base, "-i", wav, "-filter_complex",
-                           f"[1:a]volume={cfg.get('music_gain', 0.5)}[m];[2:a]volume=1.6[v];[m][v]amix=inputs=2:duration=first:normalize=0[a]",
+                           f"[1:a]volume={0.95 if nv else cfg.get('music_gain', 0.5)}[m];[2:a]volume=1.6[v];[m][v]amix=inputs=2:duration=first:normalize=0[a]",
                            "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-c:a", "aac",
                            "-shortest", out], stdin=subprocess.PIPE)
     n = 0

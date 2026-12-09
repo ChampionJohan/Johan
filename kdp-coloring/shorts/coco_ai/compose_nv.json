@@ -1,0 +1,121 @@
+{
+ "base": "base.mp4",
+ "out": "coco_birth_ai_30s.mp4",
+ "title": [
+  "Coco is",
+  "Born!"
+ ],
+ "badge": "Kapi's Twin - Ep.1",
+ "title_t": [
+  0.2,
+  3.2
+ ],
+ "music_gain": 0.45,
+ "subscribe_t": 27.8,
+ "lines": [
+  {
+   "t": [
+    3.6,
+    6.8
+   ],
+   "text": [
+    "Kapi takes",
+    "a photo."
+   ],
+   "say": "Kapi takes a photo.",
+   "voice": "af_heart"
+  },
+  {
+   "t": [
+    7.6,
+    10.6
+   ],
+   "text": [
+    "What is",
+    "that?"
+   ],
+   "say": "What is that?",
+   "voice": "am_liam",
+   "color": [
+    255,
+    150,
+    160
+   ]
+  },
+  {
+   "t": [
+    11.2,
+    14.2
+   ],
+   "text": [
+    "His shadow",
+    "wakes up!"
+   ],
+   "say": "His shadow wakes up!",
+   "voice": "af_heart"
+  },
+  {
+   "t": [
+    15.0,
+    18.2
+   ],
+   "text": [
+    "A twin",
+    "is drawn!"
+   ],
+   "say": "A twin is drawn!",
+   "voice": "af_heart"
+  },
+  {
+   "t": [
+    19.0,
+    21.8
+   ],
+   "text": [
+    "I am Coco!"
+   ],
+   "say": "I am Coco!",
+   "voice": "af_nova",
+   "color": [
+    255,
+    170,
+    210
+   ]
+  },
+  {
+   "t": [
+    22.8,
+    25.8
+   ],
+   "text": [
+    "My twin",
+    "sister!"
+   ],
+   "say": "My twin sister!",
+   "voice": "am_liam",
+   "color": [
+    255,
+    150,
+    160
+   ]
+  },
+  {
+   "t": [
+    26.2,
+    29.2
+   ],
+   "text": [
+    "Who is",
+    "next?"
+   ],
+   "say": "Who is next?",
+   "voice": "af_nova",
+   "color": [
+    255,
+    170,
+    210
+   ]
+  }
+ ],
+ "novoice": true
+}
