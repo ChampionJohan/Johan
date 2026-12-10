@@ -167,22 +167,35 @@ def fetch_hn(since_ts, queries):
             "author": hit.get("author") or "",
         })
 
-    # 한 번에 받을 수 있는 건수에 상한이 있다. 일주일 치를 한 장으로 달라고 하면
-    # 조용히 잘린 채 돌아온다 — 주간으로 바꾼 첫 수집에서 일주일인데 54건만 와서
-    # 알았다. 그래서 페이지를 넘겨 가며 받는다.
-    base = "https://hn.algolia.com/api/v1/search_by_date"
+    date_base = "https://hn.algolia.com/api/v1/search_by_date"
+    rank_base = "https://hn.algolia.com/api/v1/search"
+
+    # 먼저 그 주에 **먹힌** Show HN 을 가져온다. 이쪽은 추천 수를 반영한 순위라
+    # 사람들이 몰린 글이 앞에 온다. 날짜순만 받던 때는 "가장 최근 500건"이 와서,
+    # 아직 아무 반응도 없는 갓 올라온 글만 쌓이고 정작 그 주에 터진 글을 놓쳤다.
+    for page in range(2):
+        res = get_json(f"{rank_base}?tags=show_hn&numericFilters=created_at_i>{since_ts}"
+                       f"&hitsPerPage=100&page={page}")
+        for hit in res.get("hits", []):
+            add(hit, "Show HN")
+        if page + 1 >= res.get("nbPages", 1):
+            break
+        time.sleep(0.4)          # 공개 API 에 대한 최소한의 예의
+
+    # 그다음 날짜순으로 넓게 훑는다. 반응이 아직 없더라도 조건에 맞는 글이 있을 수
+    # 있어서다. 한 장에 담기는 건수에 상한이 있으니 페이지를 넘겨 가며 받는다.
     for page in range(5):
-        res = get_json(f"{base}?tags=show_hn&numericFilters=created_at_i>{since_ts}"
+        res = get_json(f"{date_base}?tags=show_hn&numericFilters=created_at_i>{since_ts}"
                        f"&hitsPerPage=100&page={page}")
         hits = res.get("hits", [])
         for hit in hits:
             add(hit, "Show HN")
         if page + 1 >= res.get("nbPages", 1) or not hits:
             break
-        time.sleep(0.4)          # 공개 API 에 대한 최소한의 예의
+        time.sleep(0.4)
 
     for q in queries:
-        url = (f"{base}?query={urllib.parse.quote(q)}"
+        url = (f"{date_base}?query={urllib.parse.quote(q)}"
                f"&tags=story&numericFilters=created_at_i>{since_ts}&hitsPerPage=50")
         for hit in get_json(url).get("hits", []):
             add(hit, f"HN:{q}")
