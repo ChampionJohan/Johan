@@ -8,10 +8,13 @@ import kapi_theme as kt
 from short_engine import Mix, SR
 
 folder, out = sys.argv[1], sys.argv[2]
-clips = [os.path.join(folder, "c%02d.mp4" % i) for i in range(1, 13)]
+SONG_DIR = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "music", "songs")
+ORDER = ["c01", "c02", "n1", "n8", "c03", "n2", "c04", "c05", "n3", "c06", "n4", "c07", "n5", "c08", "c09", "c10", "n6", "c11", "n7", "c12"]
+clips = [os.path.join(folder, n + ".mp4") for n in ORDER]
+N = len(clips)
 XF = 0.4
 durs = [float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", c])) for c in clips]
-starts = [sum(durs[:i]) - i * XF for i in range(12)]
+starts = [sum(durs[:i]) - i * XF for i in range(N)]
 total = starts[-1] + durs[-1]
 print("total", round(total, 1))
 
@@ -20,11 +23,11 @@ inp = []
 for c in clips:
     inp += ["-i", c]
 fc = []
-for i in range(12):
+for i in range(N):
     fc.append(f"[{i}:v]scale=1920:1080:flags=lanczos,fps=24,setsar=1,format=yuv420p[v{i}]")
     fc.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=stereo[a{i}]")
 cur = "v0"; acur = "a0"
-for i in range(1, 12):
+for i in range(1, N):
     off = starts[i]
     fc.append(f"[{cur}][v{i}]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]"); cur = f"x{i}"
     fc.append(f"[{acur}][a{i}]acrossfade=d={XF}:c1=tri:c2=tri[b{i}]"); acur = f"b{i}"
@@ -37,6 +40,13 @@ theme = kt.render("/tmp/_theme.wav") if not os.path.exists("/tmp/_theme.wav") el
 with wave.open("/tmp/_theme.wav") as w:
     th = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 30000
 BAR = kt.BAR
+
+
+def song(name, t0=0.0, t1=None):
+    """tools/kapi_songs.py 가 만든 노래 wav (SONG_DIR 안)에서 [t0,t1) 초 구간"""
+    with wave.open(os.path.join(SONG_DIR, name + ".wav")) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 30000
+    return x[int(t0 * SR): int((t1 if t1 else len(x) / SR) * SR)]
 
 
 def sl(b0, b1):
@@ -57,7 +67,7 @@ def fit(x, dur):
 
 
 def seg_time(i0, i1):          # 클립 i0부터 i1 직전까지의 길이(초)
-    return starts[i1] - starts[i0] if i1 < 12 else total - starts[i0]
+    return starts[i1] - starts[i0] if i1 < N else total - starts[i0]
 
 
 music = np.zeros(int((total + 2) * SR), np.float32)
@@ -67,24 +77,33 @@ def put(t0, x, g=1.0):
     i = int(t0 * SR); music[i:i + len(x)] += x[: len(music) - i] * g
 
 
-put(starts[0], fit(sl(0, 12), starts[2] - starts[0] + 8))                 # 인트로+벌스 (클립 1-2)
-put(starts[2] + 8, fit(sl(12, 20), 15.5))                                  # 후렴
-put(starts[3] + 8.5, fit(sl(20, 24), 7.7))                                 # 브리지 (경기장 전)
-put(starts[3] + 16, fit(sl(24, 32), starts[5] - starts[3] - 16 + 1))       # 마지막 후렴 (경기장~촬영장)
-put(starts[5], fit(soft(seg_time(5, 6), "lullaby", 0.45), seg_time(5, 6)))     # 협곡: 잔잔
-put(starts[6], fit(sl(12, 20), seg_time(6, 7) + 1))                         # 간헐천: 후렴으로 스펙터클
-put(starts[7], fit(soft(seg_time(7, 8), "dreamy", 0.4), seg_time(7, 8)))       # 안개
-put(starts[8], fit(soft(seg_time(8, 10), "lullaby", 0.5), seg_time(8, 10)))    # 둥지 발견~선물
-put(starts[10], fit(sl(24, 34), seg_time(10, 11) + 2))                      # 로켓: 주제곡 피날레
-put(starts[11], fit(soft(seg_time(11, 12), "happy", 0.4), seg_time(11, 12)))   # 엔딩 해변
+S = starts
+put(S[0], fit(sl(0, 12), 24))                                   # 인트로+벌스
+put(S[1] + 9, fit(sl(12, 20), S[2] - S[1] - 9 + 0.5))                            # 후렴 (택시~타임스스퀘어)
+put(S[2], fit(song("chase"), S[4] - S[2] + 1))                  # 타임스스퀘어·푸드카트: 추격 노래 "Follow That Bird!"
+put(S[4], fit(sl(4, 12), 15.5))                                 # 피자 가게: 벌스
+put(S[5], fit(song("paddle", 0, 15.5), S[6] - S[5] + 1))       # 보트: "Paddle Paddle Splash!"
+put(S[6], fit(sl(20, 24), 7.7)); put(S[6] + 8, fit(sl(24, 32), 15.5))   # 경기장: 브리지+마지막 후렴
+put(S[7], fit(sl(12, 20), 15.5))                                # 촬영장
+put(S[8], fit(song("chase", 8, 24), seg_time(8, 9) + 1))       # 롤러코스터: 추격 노래 후렴
+put(S[9], fit(soft(seg_time(9, 10), "lullaby", 0.45), seg_time(9, 10)))     # 협곡 다리: 잔잔
+put(S[10], fit(song("paddle", 8, 24), seg_time(10, 11) + 1))   # 래프팅: 패들 노래
+put(S[11], fit(sl(24, 32), seg_time(11, 12) + 1))              # 간헐천 발사
+put(S[12], fit(soft(seg_time(12, 13), "dreamy", 0.4), seg_time(12, 13)))   # 삼나무 숲
+put(S[13], fit(soft(seg_time(13, 14), "dreamy", 0.4), seg_time(13, 14)))   # 안개
+put(S[14], fit(soft(seg_time(14, 16), "lullaby", 0.5), seg_time(14, 16)))  # 둥지 발견~선물
+put(S[16], fit(song("sleepy", 0, 16), seg_time(16, 17) + 1))   # 자장가: "Sleepy Little Star"
+put(S[17], fit(sl(24, 34), seg_time(17, 18) + 2))              # 로켓: 피날레
+put(S[18], fit(song("friends", 0, 36), seg_time(18, N) + 1))   # 첫 비행~엔딩: "Friends Are the Best!"
 # 3) 최소 대사 (화면에 보이는 인물만)
 m = Mix(); m.a = np.zeros(int((total + 2) * SR), np.float32)
-LINES = [(starts[0] + 10.0, "My star!", "Panny"), (starts[0] + 13.4, "Follow that bird!", "Kapi"),
-         (starts[3] + 13.6, "Touchdown?", "Kapi"), (starts[5] + 11.6, "Thank you, Kapi.", "Kimmy"),
-         (starts[9] + 3.2, "It's yours.", "Panny"), (starts[10] + 11.0, "Thank you!", "Panny"),
-         (starts[11] + 2.0, "Friends are the best.", "Kapi")]
+LINES = [(S[0] + 10.0, "My star!", "Panny"), (S[0] + 13.4, "Follow that bird!", "Kapi"),
+         (S[2] + 12.0, "There it is!", "Rami"),
+         (S[6] + 13.6, "Touchdown?", "Kapi"), (S[9] + 11.6, "Thank you, Kapi.", "Kimmy"),
+         (S[15] + 3.2, "It's yours.", "Panny"), (S[18] + 6.5, "You can do it!", "Kapi"),
+         (S[17] + 11.0, "Thank you!", "Panny"), (S[19] + 2.0, "Friends are the best.", "Kapi")]
 for t0, text, who in LINES:
-    v, sp, pt = {"Kapi": ("am_liam", 1.0, 1.0), "Panny": ("af_heart", 1.08, 1.10), "Kimmy": ("af_sky", 1.0, 1.07)}[who]
+    v, sp, pt = {"Kapi": ("am_liam", 1.0, 1.0), "Panny": ("af_heart", 1.08, 1.10), "Kimmy": ("af_sky", 1.0, 1.07), "Rami": ("am_puck", 1.10, 1.12)}[who]
     m.voice(t0, text, voice=v, speed=sp, kid=pt)
 voice = m.a[: len(music)]
 

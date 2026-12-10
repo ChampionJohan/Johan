@@ -36,3 +36,10 @@
 - 쇼츠는 세로(9:16), 롱폼은 가로(16:9). **나레이션 없이** 주인공들이 서로 짧게 말하는 대사(말풍선 + 캐릭터별 목소리)로만 이야기한다 — `tools/story_engine.py`, 대본 `longform/<나라>/script.json`.
 - **캐릭터 탄생 쇼츠 구조(고정)**: 시리즈(shorts/series/00~07)와 같은 구조 — 그림책풍 AI 영상(`shorts/<이름>_ai/base.mp4`) + 마지막 `I am <이름>!` 한 줄(주인공만 말함, name.json). 평면 카툰 `shorts/<이름>/…_birth_30s_en.mp4` 는 이 구조가 아니므로 사용자에게 보내지 않는다. 배추: `shorts/series/08_Bechu.mp4`, 로스티: `shorts/series/09_Roasty.mp4`. 제작법: 같은 그림체 기준 그림 3~4장(`shorts/<이름>_ai/st`)을 Canva 이미지로 만들어 7명 확인 → 15초 영상 2편(뒷편은 앞편 마지막 프레임을 참조로 올려 이어 붙임) → ai_compose. 처음만 7명, 이후 2~3명씩 다른 동작, 손 흔들기·눈 변화 금지.
 - 새 작업 전에 이 파일과 shorts/series, 사용자가 올린 영상을 먼저 보고 같은 구조·같은 말투로 만든다.
+
+## 롱폼 에피소드 (뽀로로식) — 사용자 결정 (2026-12)
+- 롱폼은 그림책을 따르지 않고 **나라에서 벌어지는 사건 에피소드**(움직이는 영상). **약 5분 = 15초 클립 20개**. 대사는 최소(말풍선 아님, 목소리 한두 줄), 효과음 + **여러 곡의 자작 노래**(단순 반복·신남·따라 부르기 쉬운 후크).
+- 클립: Canva `create-video` h3max 16:9 15초, 클립마다 기준 그림(style=MAHdVaLNXXw 7명) + 주요 캐릭터 그림. 영상 자체 음악은 none. 사람 모습(심판·선수·관중) 금지.
+- 새끼 갈매기는 **기준 그림 MAHdWa7Bb-g**(갈색 얼룩 솜털, 노란 부리 붉은 점)를 매 클립에 붙인다(안 붙이면 펭귄처럼 나옴).
+- 음악: 주제곡 `tools/kapi_theme.py`, 장면별 노래 `tools/kapi_songs.py`(chase/paddle/sleepy/friends → music/songs). 조립 `tools/make_episode.py <클립폴더> OUT.mp4` (클립 순서·음악 배치는 파일 안 ORDER·put 목록).
+- 미국편 계획: `longform/usa/episode_plan.md`, 클립은 git 제외(longform/usa/ep/*.mp4).
