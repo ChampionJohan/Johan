@@ -202,14 +202,14 @@ for n in range(1, NP + 1):
     d.ellipse([30, 15, 130, 115], fill=RED, outline=(255, 255, 255), width=5)
     d.text((80, 66), str(n), font=F(700, 52), fill=(255, 255, 255), anchor='mm')
     d.text((165, 65), EN.get(n, f'Scene {n}'), font=F(700, 62), fill=(255, 255, 255), anchor='lm')
-    art = Image.open(f'{cg}/{n:02d}_color.png').convert('RGB').resize((1240, 1240))
-    im.paste(art, (80, 160)); d.rounded_rectangle([80, 160, 1320, 1400], 26, outline=INK, width=5)
+    art = Image.open(f'{cg}/{n:02d}_color.png').convert('RGB').resize((1180, 1180))
+    im.paste(art, (110, 160)); d.rounded_rectangle([110, 160, 1290, 1340], 26, outline=INK, width=5)
     pal = palette(n, 6)
-    d.text((80, 1428), 'Colors to use', font=F(600, 34), fill=RED)
+    d.text((80, 1362), 'Colors to use', font=F(600, 34), fill=RED)
     gap = (W - 160 - 6 * 190) // 5 if len(pal) > 1 else 0
     x = 80
     for c in pal:
-        chip(d, x, 1470, c, cname(c), w=190, h=70); x += 190 + max(gap, 8)
+        chip(d, x, 1404, c, cname(c), w=190, h=70); x += 190 + max(gap, 8)
     save(im, f'p{10+n:03d}_scene{n:02d}', f'Scene {n}: {EN.get(n, "")}')
 
 # ---------- 마지막 ----------
