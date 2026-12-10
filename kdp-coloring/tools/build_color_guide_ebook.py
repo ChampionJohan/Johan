@@ -97,6 +97,7 @@ def save(img, name, alt):
     pages.append((name, alt))
 
 # ---------- 표지 (1600x2560) ----------
+import os
 cw, ch = 1600, 2560
 cov = Image.new('RGB', (cw, ch), (255, 236, 190))
 d = ImageDraw.Draw(cov)
@@ -113,6 +114,8 @@ center(d, 2215, f'All 50 scenes  •  Color swatches  •  Ages 8–14', F(500, 
 center(d, 2370, 'Kapi · Coco · Kimmy · Bana · Jjinny · Rami · Panny', F(600, 54), NAVY, cw)
 center(d, 2450, 'A companion e-book for the Kapi\'s World Trip coloring book', F(500, 38), INK, cw)
 cov.save(f'{out}/cover.jpg', quality=92)
+import shutil
+if os.path.exists(f'{cg}/cover_guide.jpg'): shutil.copy(f'{cg}/cover_guide.jpg', f'{out}/cover.jpg')  # tools/make_color_guide_cover.py 로 만든 전용 표지
 
 # ---------- 제목 / 사용법 / 캐릭터 색 ----------
 def textpage(title, body_lines, name, alt):
