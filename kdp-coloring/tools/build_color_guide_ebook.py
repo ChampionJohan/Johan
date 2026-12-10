@@ -33,7 +33,9 @@ def cname(rgb):
 
 def palette(n, k=6):
     img = np.array(Image.open(f'{cg}/{n:02d}_color.png').convert('RGB'))
-    line = np.array(Image.open(f'{base}/pages/{n:02d}.png').convert('L')) < 140
+    lp = f'{cg}/line/{n:02d}.png'
+    if not os.path.exists(lp): lp = f'{base}/pages/{n:02d}.png'
+    line = np.array(Image.open(lp).convert('L').resize((img.shape[1], img.shape[0]))) < 140
     px = img[~line].reshape(-1, 3)
     q = (px // 24) * 24 + 12
     keys, cnt = np.unique(q, axis=0, return_counts=True)
@@ -88,12 +90,20 @@ EN = {1:'Flying to America',2:'Welcome at the Airport',3:'Statue of Liberty',4:'
  29:'Surfing Beach',30:'Route 66',31:'Corn Maze',32:'Christmas Carols',33:'Thanksgiving Dinner',34:'Fireworks Night',35:'Christmas Tree',36:'Yellow School Bus',
  37:'Milkshake Diner',38:'Maple Syrup',39:'Space Center',40:'Washington Monument',41:'Jazz Parade',42:'Apple Pie',43:'Bald Eagle',44:'Manatee',
  45:'Souvenir Shop',46:'Postcard to Korea',47:'Sunset Beach',48:'Goodbye at the Airport',49:'Next Stop: Korea',50:'Dreaming of Korea'}
+EN_KO = {1:'Flying to Korea',2:'Bechu Meets Us at Incheon',3:'The Money Exchange',4:'Learning to Bow',5:'Riding the Subway',6:'Gyeongbokgung Palace',7:'Trying on Hanbok',8:'Royal Guard Ceremony',9:'Bukchon Hanok Village',10:'Namsan Cable Car',11:'Ramen Picnic by the Han River',12:'Christmas Tree Street',13:'Christmas Presents',14:'King Sejong and Hangul',15:'Making Kimchi',16:'Bibimbap',17:'Korean Table and Thanks',18:'Spoons and Chopsticks',19:'Tteokbokki Cart',20:'Kimbap Picnic',21:'Hotteok Shop',22:'Patbingsu',23:'Korean BBQ',24:'Taekwondo Gym',25:'Breaking Boards',26:'Taekwondo Show',27:'Follow the Kick',28:'Taegukgi Flag',29:'Yut Game',30:'Kite Flying',31:'Mask Dance',32:'Bullet Train to Gyeongju',33:'Cheomseongdae',34:'Temple on the Hill',35:'Dawn Prayer',36:'Sandcastle Beach',37:'Colorful Hillside Village',38:'Fish Market',39:'Bridge Fireworks',40:'Taiyaki by the Sea',41:'Flying to Jeju',42:'Stone Grandpa Statue',43:'Sea Diver Grandma',44:'Tangerine Orchard',45:'Hiking Hallasan',46:'Sunrise Rock',47:'Airport Goodbye',48:'Waving Banners',49:'Next Stop: England',50:'Dreaming of London'}
+if country == 'Korea': EN = EN_KO
 NP = 50
+ART = 26 if country == 'Korea' else 5
+NEXT = {'USA': 'Korea', 'Korea': 'England'}.get(country, 'the next country')
+FRIENDS = 'Kapi · Coco · Kimmy · Bana · Jjinny · Rami · Panny' + (' · Bechu' if country == 'Korea' else '')
 
 pages = []  # (filename, alt)
 def save(img, name, alt):
     p = f'{pgdir}/{name}.jpg'
-    img.convert('RGB').save(p, quality=90, optimize=True)
+    img = img.convert('RGB')
+    sc = float(os.environ.get('SCALE', '1'))
+    if sc != 1: img = img.resize((int(W * sc), int(H * sc)), Image.LANCZOS)
+    img.save(p, quality=int(os.environ.get('JQ', '90')), optimize=True)
     pages.append((name, alt))
 
 # ---------- 표지 (1600x2560) ----------
@@ -105,13 +115,13 @@ d.rectangle([0, 0, cw, 520], fill=(40, 90, 160))
 center(d, 70, "Kapi's World Trip", F(700, 150), (255, 255, 255), cw)
 center(d, 250, f'{country} Color Guide', F(700, 120), (255, 214, 80), cw)
 center(d, 400, 'See exactly which colors to use on every page!', F(500, 52), (255, 255, 255), cw)
-art = Image.open(f'{cg}/05_color.png').convert('RGB').resize((1440, 1440))
+art = Image.open(f'{cg}/{ART:02d}_color.png').convert('RGB').resize((1440, 1440))
 cov.paste(art, (80, 600))
 d.rounded_rectangle([80, 600, 1520, 2040], 30, outline=INK, width=8)
 d.rounded_rectangle([200, 2110, 1400, 2290], 40, fill=RED, outline=INK, width=6)
 center(d, 2140, 'Full-color guide to the coloring book', F(600, 58), (255, 255, 255), cw)
 center(d, 2215, f'All 50 scenes  •  Color swatches  •  Ages 8–14', F(500, 44), (255, 240, 220), cw)
-center(d, 2370, 'Kapi · Coco · Kimmy · Bana · Jjinny · Rami · Panny', F(600, 54), NAVY, cw)
+center(d, 2370, FRIENDS, F(600, 54 if country != 'Korea' else 46), NAVY, cw)
 center(d, 2450, 'A companion e-book for the Kapi\'s World Trip coloring book', F(500, 38), INK, cw)
 cov.save(f'{out}/cover.jpg', quality=92)
 import shutil
@@ -136,7 +146,7 @@ im = Image.new('RGB', (W, H), CREAM); d = ImageDraw.Draw(im)
 d.rectangle([0, 0, W, 1600], fill=(255, 236, 190))
 center(d, 120, "Kapi's World Trip", F(700, 150), NAVY)
 center(d, 300, f'{country} Color Guide', F(700, 130), RED)
-a2 = Image.open(f'{cg}/05_color.png').convert('RGB').resize((1000, 1000))
+a2 = Image.open(f'{cg}/{ART:02d}_color.png').convert('RGB').resize((1000, 1000))
 im.paste(a2, (200, 480)); d.rounded_rectangle([200, 480, 1200, 1480], 24, outline=INK, width=6)
 center(d, 1510, 'A companion to the Kapi\'s World Trip coloring book', F(500, 40), INK)
 save(im, 'p000_title', 'Title page')
@@ -163,18 +173,25 @@ CHARS = [
  ('Rami', [('Noodle curls', (250, 215, 110)), ('Beret', (250, 215, 60)), ('Egg pin', (255, 255, 255)), ('Overalls', (60, 120, 200)), ('Sleeves', (250, 225, 110)), ('Sneakers', (60, 120, 200))]),
  ('Panny', [('Pancake', (245, 190, 80)), ('Cream', (255, 255, 255)), ('Strawberry', (225, 50, 60)), ('Outfit', (255, 255, 255)), ('Trim & skirt', (60, 120, 210)), ('Pom-poms', (250, 215, 60))]),
 ]
-for pi, grp in enumerate([CHARS[:4], CHARS[4:]]):
+BECHU = ('Bechu', [('Face', (235, 235, 140)), ('Headband', (255, 255, 255)), ('Left leaf', (150, 205, 100)), ('Right leaf', (240, 105, 50)), ('Uniform', (255, 255, 255)), ('Belt', (35, 35, 35)), ('Sneakers', (225, 55, 60))])
+if country == 'Korea':
+    CHARS.append(BECHU); GROUPS = [CHARS[:4], CHARS[4:]]
+else:
+    GROUPS = [CHARS[:4], CHARS[4:]]
+for pi, grp in enumerate(GROUPS):
     im = Image.new('RGB', (W, H), CREAM); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 170], fill=NAVY)
     center(d, 30, 'Meet the Friends — Their Colors', F(700, 90), (255, 255, 255))
     y = 210
     rh = 340 if len(grp) == 4 else 420
+    if len(grp) == 4 and country == 'Korea' and pi == 1: rh = 340
     for nm, cols in grp:
         d.rounded_rectangle([60, y, W - 60, y + rh - 20], 28, fill=(255, 255, 255), outline=INK, width=4)
         d.text((100, y + 28), nm, font=F(700, 64), fill=RED)
         x = 100
         for lab, c in cols:
-            chip(d, x, y + 130, c, lab, w=185, h=100); x += 205
+            cw_ = 185 if len(cols) <= 6 else 160
+            chip(d, x, y + 130, c, lab, w=cw_, h=100); x += cw_ + 20
         y += rh
     save(im, f'p00{2+pi}_friends', 'Character color guide')
 
@@ -198,8 +215,8 @@ for n in range(1, NP + 1):
 # ---------- 마지막 ----------
 textpage('Thank you!', [
  ('p', f"We hope this guide helped you color the {country} adventure. Thank you for traveling with Kapi and friends!"),
- ('h', 'Next stop: Korea'),
- ('p', "Kapi, Coco, Kimmy, Bana, Jjinny, Rami and Panny are packing their bags for Korea. Look for Kapi's World Trip: Korea and its color guide!"),
+ ('h', f'Next stop: {NEXT}'),
+ ('p', f"Kapi and friends are packing their bags for {NEXT}. Look for the next book in the Kapi's World Trip series and its color guide!"),
  ('h', 'Share your pages'),
  ('p', 'Finished a page? Show a grown-up, hang it on the wall, or send it to a friend. Every colorful page makes the world trip brighter.'),
 ], 'p999_end', 'Thank you')

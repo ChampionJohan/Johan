@@ -2,6 +2,8 @@
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
 w, country = sys.argv[1], sys.argv[2]
+pg = int(sys.argv[3]) if len(sys.argv) > 3 else 11
+names = sys.argv[4] if len(sys.argv) > 4 else 'Kapi · Coco · Kimmy · Bana · Jjinny · Rami · Panny'
 root='/home/user/Johan/kdp-coloring/'
 art_p=root+w+'/cover/art_final.png'; cg=root+w+'/color_guide/'
 def F(wt,sz): return ImageFont.truetype(f'{root}fonts/Fredoka-{wt}.ttf' if wt in(500,600,700) else f'{root}fonts/Fredoka-700.ttf',sz)
@@ -22,7 +24,7 @@ d.rounded_rectangle([170,1740,1430,1850],45,fill=RED,outline=INK,width=6)
 center(1752,'NOT a coloring book — a color reference',F(600,54),(255,255,255))
 # 전/후 비교
 x0,y0,s=210,1900,300
-line=Image.open(f'{root}{w}/pages/11.png').convert('RGB').resize((s,s)); col=Image.open(cg+'11_color.png').convert('RGB').resize((s,s))
+line=Image.open(f'{root}{w}/color_guide/line/{pg:02d}.png' if os.path.exists(f'{root}{w}/color_guide/line/{pg:02d}.png') else f'{root}{w}/pages/{pg:02d}.png').convert('RGB').resize((s,s)); col=Image.open(cg+f'{pg:02d}_color.png').convert('RGB').resize((s,s))
 im.paste(line,(x0,y0)); im.paste(col,(x0+s+190,y0))
 for xx in (x0,x0+s+190): d.rounded_rectangle([xx,y0,xx+s,y0+s],18,outline=INK,width=5)
 ax=x0+s+25; d.polygon([(ax,y0+120),(ax+110,y0+120),(ax+110,y0+85),(ax+160,y0+150),(ax+110,y0+215),(ax+110,y0+180),(ax,y0+180)],fill=RED,outline=INK)
@@ -39,5 +41,5 @@ d.text((x0+2*s+235,y0+225),'+ names & hex codes',font=F(500,34),fill=INK)
 yy=2250
 for i,t in enumerate(bul):
     d.ellipse([330,yy+i*70+14,370,yy+i*70+54],fill=YEL,outline=INK,width=5); d.text((395,yy+i*70),t,font=F(600,52),fill=INK)
-center(2480,"Kapi · Coco · Kimmy · Bana · Jjinny · Rami · Panny     Ages 8–14",F(600,40),NAVY)
+center(2480,names+"     Ages 8–14",F(600,40),NAVY)
 im.save(cg+'cover_guide.jpg',quality=92); print('ok')
