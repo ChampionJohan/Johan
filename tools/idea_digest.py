@@ -458,7 +458,19 @@ def render(items, notes, today, top_n, window_hours=168):
     # 그래서 후보를 넉넉히 잡아 실제 반응을 받아 온 뒤, 둘을 더해 다시 줄을 세운다.
     # 전부 받으면 호출이 과하니 조건 점수 상위 몇 십 건만 본다. 그 아래는 어차피
     # 반응이 좋아도 조건이 너무 안 맞는다.
-    pool = scored[:max(top_n * 3, 36)]
+    # 후보를 조건 점수로만 뽑으면 고치려던 편향이 그대로 남는다. 추천이 아무리 많아도
+    # 조건 점수가 낮으면 후보에 못 들고, 후보에 못 들면 반응을 받아 오지 않으니 영영
+    # 올라올 수 없다. 그래서 두 갈래로 뽑아 합친다: 조건 점수 상위, 그리고 수집 당시
+    # 추천 수 상위.
+    by_cond = scored[:max(top_n * 3, 36)]
+    by_pop = sorted(scored, key=lambda x: -(x.get("points") or 0))[:20]
+    pool, seen_ids = [], set()
+    for s_ in by_cond + by_pop:
+        k = s_.get("discuss") or s_.get("title")
+        if k in seen_ids:
+            continue
+        seen_ids.add(k)
+        pool.append(s_)
     for s_ in pool:
         m = re.search(r"item\?id=(\d+)", s_.get("discuss") or "")
         s_["hn"] = hn_discussion(m.group(1)) if m else None
@@ -477,6 +489,10 @@ def render(items, notes, today, top_n, window_hours=168):
     L.append("")
     L.append(f"- 수집 {len(items)}건 → 중복 제거 후 {len(scored)}건 → {PICK_CUTOFF}점 이상 {cleared}건")
     L.append(f"- 기간: 최근 {window_hours}시간")
+    best = max((p_ for p_ in pool if p_.get("hn")), key=lambda x: x["hn"]["points"], default=None)
+    if best:
+        L.append(f"- 이번 주 최고 반응: ↑{best['hn']['points']} · 댓글 {best['hn']['n_comments']} "
+                 f"— {best['title'][:60]}")
     L.append(f"- 소스: {' · '.join(notes)}")
     L.append("")
     L.append("| 조건 | 배점 |")
