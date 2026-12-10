@@ -43,3 +43,5 @@
 - 새끼 갈매기는 **기준 그림 MAHdWa7Bb-g**(갈색 얼룩 솜털, 노란 부리 붉은 점)를 매 클립에 붙인다(안 붙이면 펭귄처럼 나옴).
 - 음악: 주제곡 `tools/kapi_theme.py`, 장면별 노래 `tools/kapi_songs.py`(chase/paddle/sleepy/friends → music/songs). 조립 `tools/make_episode.py <클립폴더> OUT.mp4` (클립 순서·음악 배치는 파일 안 ORDER·put 목록).
 - 미국편 계획: `longform/usa/episode_plan.md`, 클립은 git 제외(longform/usa/ep/*.mp4).
+- 찌니 신발: **한쪽 빨강, 다른 쪽 파랑**(사용자 지정). 새로 만드는 클립·그림부터 반영. 기존 미국편 클립은 아직 반영 안 됨(확인 필요).
+- 영상 생성(create-video)은 한 번에 하나씩 요청한다(동시 요청은 승인창이 취소됨).
