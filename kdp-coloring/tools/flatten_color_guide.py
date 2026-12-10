@@ -3,10 +3,11 @@
 import os, sys, numpy as np
 from PIL import Image
 from scipy.ndimage import label, distance_transform_edt, binary_dilation, binary_erosion, find_objects
-base='/home/user/Johan/kdp-coloring/world/usa/'
+base='/home/user/Johan/kdp-coloring/world/'+os.environ.get('WORLD','usa')+'/'
 for n in sys.argv[1:]:
     raw=np.array(Image.open(f'{base}color_guide/raw/{n}_raw.png').convert('RGB').resize((1264,1264)))
-    line=np.array(Image.open(f'{base}pages/{n}.png').convert('L'))
+    lp=f'{base}color_guide/line/{n}.png'
+    line=np.array(Image.open(lp if os.path.exists(lp) else f'{base}pages/{n}.png').convert('L'))
     L=line<140
     import os
     Lt=binary_dilation(L,iterations=int(os.environ.get("DIL","1")))
