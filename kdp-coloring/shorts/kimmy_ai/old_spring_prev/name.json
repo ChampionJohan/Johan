@@ -1,0 +1,23 @@
+{
+ "base": "base.mp4",
+ "out": "kimmy_birth_ai_30s_name.mp4",
+ "music_gain": 0.85,
+ "lines": [
+  {
+   "t": [
+    26.0,
+    29.2
+   ],
+   "text": [
+    "I am Kimmy!"
+   ],
+   "say": "I am Kimmy!",
+   "who": "Kimmy",
+   "color": [
+    255,
+    190,
+    200
+   ]
+  }
+ ]
+}
