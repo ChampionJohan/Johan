@@ -21,11 +21,11 @@ TAG = {"Kapi": (190, 105, 45), "Coco": (232, 98, 150), "Kimmy": (222, 80, 105), 
 
 def kb(img, t, dur, k):
     """Ken Burns: 천천히 확대/이동 (장면마다 방향이 달라짐)."""
-    u = t / max(dur, 0.1)
+    u = min(max(t / max(dur, 0.1), 0.0), 1.0)
     z = 1.0 + 0.07 * (u if k % 2 == 0 else 1 - u)
     cw, ch = W / z, H / z
     px = [0.5, 0.35, 0.65, 0.5][k % 4]; py = [0.5, 0.45, 0.55, 0.4][(k // 2) % 4]
-    x = (W - cw) * (px + 0.1 * (u - 0.5)); y = (H - ch) * py
+    x = min(max((W - cw) * (px + 0.1 * (u - 0.5)), 0), W - cw); y = min(max((H - ch) * py, 0), H - ch)
     return img.resize((W, H), Image.BILINEAR, box=(x, y, x + cw, y + ch))
 
 
