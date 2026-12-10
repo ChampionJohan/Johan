@@ -173,16 +173,16 @@
   "id": "movie",
   "lines": [
    {
-    "who": "Rami",
+    "who": "Kapi",
     "text": "Lights, camera, action!"
    },
    {
-    "who": "Jjinny",
+    "who": "Kimmy",
     "text": "Oops. Foggy lens."
    },
    {
-    "who": "Coco",
-    "text": "That's your steam, Jjinny!"
+    "who": "Bana",
+    "text": "That's only the camera's steam!"
    }
   ]
  },
