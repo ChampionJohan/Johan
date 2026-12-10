@@ -1,0 +1,308 @@
+[
+ {
+  "id": "hook",
+  "lines": [
+   {
+    "who": "Panny",
+    "text": "My star! It flew away!"
+   },
+   {
+    "who": "Kapi",
+    "text": "Don't worry. We'll find it!"
+   },
+   {
+    "who": "Coco",
+    "text": "Five clues. Let's go!"
+   }
+  ]
+ },
+ {
+  "id": "airport",
+  "lines": [
+   {
+    "who": "Kimmy",
+    "text": "Kapi! We're finally here!"
+   },
+   {
+    "who": "Kapi",
+    "text": "Welcome to America!"
+   },
+   {
+    "who": "Jjinny",
+    "text": "Wow! Everything is so big!"
+   }
+  ]
+ },
+ {
+  "id": "liberty",
+  "lines": [
+   {
+    "who": "Panny",
+    "text": "Look! A star on the torch!"
+   },
+   {
+    "who": "Bana",
+    "text": "It's only the sunlight."
+   },
+   {
+    "who": "Kapi",
+    "text": "Clue one: follow the wind."
+   }
+  ]
+ },
+ {
+  "id": "taxi",
+  "lines": [
+   {
+    "who": "Rami",
+    "text": "A yellow taxi! Beep beep!"
+   },
+   {
+    "who": "Coco",
+    "text": "Why is it yellow?"
+   },
+   {
+    "who": "Kapi",
+    "text": "So everyone can see it far away!"
+   }
+  ]
+ },
+ {
+  "id": "pizza",
+  "lines": [
+   {
+    "who": "Rami",
+    "text": "Fold it! Like this!"
+   },
+   {
+    "who": "Jjinny",
+    "text": "Hot, hot, hot!"
+   },
+   {
+    "who": "Panny",
+    "text": "No star under here..."
+   }
+  ]
+ },
+ {
+  "id": "stadium",
+  "lines": [
+   {
+    "who": "Panny",
+    "text": "Is my star in here?"
+   },
+   {
+    "who": "Kapi",
+    "text": "It's game day, Panny!"
+   },
+   {
+    "who": "Coco",
+    "text": "Let's cheer together!"
+   }
+  ]
+ },
+ {
+  "id": "touchdown",
+  "lines": [
+   {
+    "who": "Kapi",
+    "text": "Touchdown!"
+   },
+   {
+    "who": "Rami",
+    "text": "That's six points!"
+   },
+   {
+    "who": "Bana",
+    "text": "Kapi, you're so fast!"
+   }
+  ]
+ },
+ {
+  "id": "band",
+  "lines": [
+   {
+    "who": "Bana",
+    "text": "Music! Let's dance!"
+   },
+   {
+    "who": "Rami",
+    "text": "There's a star on that flag!"
+   },
+   {
+    "who": "Panny",
+    "text": "Clue two! Next stop, Washington!"
+   }
+  ]
+ },
+ {
+  "id": "eggs",
+  "lines": [
+   {
+    "who": "Jjinny",
+    "text": "Race you, Rami!"
+   },
+   {
+    "who": "Rami",
+    "text": "My egg is faster!"
+   },
+   {
+    "who": "Panny",
+    "text": "A star! Oh... only a sticker."
+   }
+  ]
+ },
+ {
+  "id": "capitol",
+  "lines": [
+   {
+    "who": "Bana",
+    "text": "One, two, three... so many steps!"
+   },
+   {
+    "who": "Kimmy",
+    "text": "Clue three is up there!"
+   },
+   {
+    "who": "Kapi",
+    "text": "Let's climb together."
+   }
+  ]
+ },
+ {
+  "id": "movie",
+  "lines": [
+   {
+    "who": "Rami",
+    "text": "Lights, camera, action!"
+   },
+   {
+    "who": "Jjinny",
+    "text": "Oops. Foggy lens."
+   },
+   {
+    "who": "Coco",
+    "text": "That's your steam, Jjinny!"
+   }
+  ]
+ },
+ {
+  "id": "canyon",
+  "lines": [
+   {
+    "who": "Coco",
+    "text": "It's so deep!"
+   },
+   {
+    "who": "Kimmy",
+    "text": "I'm a little scared."
+   },
+   {
+    "who": "Kapi",
+    "text": "Hold my hand. Clue four is near."
+   }
+  ]
+ },
+ {
+  "id": "geyser",
+  "lines": [
+   {
+    "who": "Jjinny",
+    "text": "Whoa! Hot water jumps!"
+   },
+   {
+    "who": "Panny",
+    "text": "Look! A star sparkle!"
+   },
+   {
+    "who": "Kapi",
+    "text": "That's only the mist."
+   }
+  ]
+ },
+ {
+  "id": "bridge",
+  "lines": [
+   {
+    "who": "Bana",
+    "text": "I can't see anything."
+   },
+   {
+    "who": "Rami",
+    "text": "Follow my flashlight!"
+   },
+   {
+    "who": "Panny",
+    "text": "Found it! A red clue ribbon!"
+   }
+  ]
+ },
+ {
+  "id": "dinner",
+  "lines": [
+   {
+    "who": "Kimmy",
+    "text": "Thank you for the clues, everyone."
+   },
+   {
+    "who": "Coco",
+    "text": "We have all five now!"
+   },
+   {
+    "who": "Kapi",
+    "text": "Let's put them together."
+   }
+  ]
+ },
+ {
+  "id": "jazz",
+  "lines": [
+   {
+    "who": "Rami",
+    "text": "Boom, boom, boom!"
+   },
+   {
+    "who": "Bana",
+    "text": "The clue shows a rocket!"
+   },
+   {
+    "who": "Panny",
+    "text": "The space center! Hurry!"
+   }
+  ]
+ },
+ {
+  "id": "rocket",
+  "lines": [
+   {
+    "who": "Kapi",
+    "text": "Your star is on the rocket!"
+   },
+   {
+    "who": "Jjinny",
+    "text": "Three, two, one...!"
+   },
+   {
+    "who": "Panny",
+    "text": "My star! It came back!"
+   }
+  ]
+ },
+ {
+  "id": "beach",
+  "lines": [
+   {
+    "who": "Panny",
+    "text": "Thank you, my friends."
+   },
+   {
+    "who": "Kapi",
+    "text": "Friends always find the stars."
+   },
+   {
+    "who": "Kimmy",
+    "text": "Next stop... Korea!"
+   }
+  ]
+ }
+]
