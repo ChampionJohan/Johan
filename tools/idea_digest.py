@@ -21,6 +21,7 @@ X 는 사람이 직접 보는 쪽이 낫고, 그 목록은 ideas/README.md 에 �
 import argparse
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -376,6 +377,22 @@ def dedupe(items):
     return out
 
 
+MAX_TRACTION = 25
+
+
+def traction_score(hn):
+    """반응을 0~25 점으로 환산한다.
+
+    조건 점수와 더해 쓰려고 만든 것이라 눈금을 같은 25 점으로 맞췄다. 로그를 쓰는
+    이유는 ↑5 와 ↑50 의 차이가 ↑200 과 ↑250 의 차이보다 훨씬 크기 때문이다.
+    댓글을 점수보다 가볍게 둔 건, 댓글은 논쟁이 붙어도 늘어나서다.
+    """
+    if not hn:
+        return 0
+    p, c = max(hn.get("points") or 0, 0), max(hn.get("n_comments") or 0, 0)
+    return min(MAX_TRACTION, int(6 * math.log10(p + 1) + 4 * math.log10(c + 1)))
+
+
 def hn_discussion(object_id, want=3):
     """HN 글의 최신 점수·댓글 수와 윗댓글 몇 개를 가져온다.
 
@@ -419,25 +436,31 @@ def render(items, notes, today, top_n, window_hours=168):
         money, money_label = extract_money(" ".join([it.get("title", ""), it.get("text", "")]))
         scored.append({**it, "total": total, "parts": parts, "money": money, "money_label": money_label})
     scored.sort(key=lambda x: (-x["total"], -x["points"]))
-    # 컷오프는 관문이 아니라 표시다. 처음에는 40점 미만을 전부 접어 버렸는데, 조건이
-    # 까다로워 통과가 0건인 날에는 근거를 한 줄도 못 보게 됐다. 지금은 늘 상위 몇 건의
-    # 채점 근거를 펴 두고, 컷오프는 "조건 통과" 표시로만 쓴다.
-    top = scored[:top_n]
     cleared = sum(1 for s in scored if s["total"] >= PICK_CUTOFF)
 
-    # 상위 몇 건만 토론을 받아 온다. 전부 받으면 호출이 과하고, 아래쪽은 어차피
-    # 제목만 훑고 넘어가는 자리다.
-    for s_ in top:
+    # 조건 점수만으로 줄을 세우면 아무도 안 본 글이 맨 위에 온다. 실제로 한 주는
+    # 상위 세 건이 전부 ↑1~3, 댓글 0 이었고, 진짜 토론이 붙은 글은 점수에 밀려
+    # 4·5위에 있었다. 조건에 가까운 것과 먹힌 것은 다른 얘기다.
+    #
+    # 그래서 후보를 넉넉히 잡아 실제 반응을 받아 온 뒤, 둘을 더해 다시 줄을 세운다.
+    # 전부 받으면 호출이 과하니 조건 점수 상위 몇 십 건만 본다. 그 아래는 어차피
+    # 반응이 좋아도 조건이 너무 안 맞는다.
+    pool = scored[:max(top_n * 3, 36)]
+    for s_ in pool:
         m = re.search(r"item\?id=(\d+)", s_.get("discuss") or "")
         s_["hn"] = hn_discussion(m.group(1)) if m else None
+        s_["traction"] = traction_score(s_["hn"])
         if m:
-            time.sleep(0.3)
+            time.sleep(0.25)
+    pool.sort(key=lambda x: (-(x["total"] + x["traction"]), -x["total"]))
+    top = pool[:top_n]
 
     L = []
     L.append(f"# 이번 주 아이디어 다이제스트 — {today}")
     L.append("")
-    L.append("혼자 만들어 파는 사람들의 **최근 일주일** 글 가운데, 네 가지 조건에 가까운 순서로 추렸다.")
-    L.append("점수는 참고용이고, 판단은 **근거로 걸린 표현**을 보고 하는 게 맞다.")
+    L.append("혼자 만들어 파는 사람들의 **최근 일주일** 글 가운데 추렸다.")
+    L.append("순서는 **조건 점수(100) + 반응 점수(25)** 다. 조건에 가까워도 아무도 안 본 글은 뒤로 간다.")
+    L.append("점수는 참고용이고, 판단은 **근거로 걸린 표현**과 **토론 첫머리**를 보고 하는 게 맞다.")
     L.append("")
     L.append(f"- 수집 {len(items)}건 → 중복 제거 후 {len(scored)}건 → {PICK_CUTOFF}점 이상 {cleared}건")
     L.append(f"- 기간: 최근 {window_hours}시간")
@@ -466,10 +489,11 @@ def render(items, notes, today, top_n, window_hours=168):
         mark = "✅" if s["total"] >= PICK_CUTOFF else "—"
         L.append(f"## {mark} {i}. {s['title']}")
         L.append("")
-        bits = [f"**{s['total']}점**", s["source"]]
+        hn = s.get("hn")
+        tr = s.get("traction", 0)
+        bits = [f"**조건 {s['total']} + 반응 {tr} = {s['total'] + tr}점**", s["source"]]
         if s["money_label"]:
             bits.append(f"금액 언급 {s['money_label']}")
-        hn = s.get("hn")
         if hn:
             # 색인 당시 값이 아니라 지금 값. 반응이 있었는지 없었는지가 여기서 갈린다.
             bits.append(f"↑{hn['points']} · 댓글 {hn['n_comments']}")
@@ -510,6 +534,9 @@ def render(items, notes, today, top_n, window_hours=168):
     L.append("---")
     L.append("")
     L.append("`!` 가 붙은 표현은 감점 사유다 (예: `!we raised` → 혼자 운영 조건에서 멀어짐).")
+    L.append("")
+    L.append("**반응 점수**는 HN 의 현재 추천·댓글 수를 0~25 로 환산한 값이다. 조건에만 맞고")
+    L.append("아무도 안 본 글과, 조건은 좀 어긋나도 사람들이 몰린 글을 같이 보려고 넣었다.")
     L.append("")
     L.append("규칙을 고치려면 `tools/idea_digest.py` 의 `CRITERIA` 위쪽 표현 목록만 손대면 된다.")
     return "\n".join(L) + "\n"
