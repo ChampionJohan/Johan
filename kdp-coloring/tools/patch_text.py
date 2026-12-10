@@ -118,7 +118,7 @@ def main(cfg_path):
             hull, rect, _ = per[i]
             if hull[:, 0].max() < 0 or hull[:, 0].min() > W or hull[:, 1].max() < 0 or hull[:, 1].min() > H:
                 continue
-            g = render(g, hull, rect, text, font, o.get("dir", "v"))
+            g = render(g, hull, rect, o.get("text", text), font, o.get("dir", "v"))
         out_frames.append(g)
 
     tmp = os.path.join(base, "_patched_noaudio.mp4")
