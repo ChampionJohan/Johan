@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Canva__generate-image",
+      "mcp__Canva__get-generate-image-job",
+      "mcp__Canva__create-video",
+      "mcp__Canva__get-video-generation-status",
+      "mcp__Canva__get-video-production-guide"
+    ]
+  }
+}
