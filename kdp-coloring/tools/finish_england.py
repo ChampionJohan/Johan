@@ -24,6 +24,7 @@ def main(book="world/england"):
             a = np.array(im); a[(a.max(2).astype(int) - a.min(2)) > 40] = 255; im = Image.fromarray(a)
         im, _ = clean_ghost.clean(im)   # 캐릭터 몸속에 비치는 배경 잔선 제거 (전 장)
         frame(im).save(os.path.join(pages, f"{n:02d}.png"))
+    import england_patches; england_patches.main(book)
     print("done")
 
 
