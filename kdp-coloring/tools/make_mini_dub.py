@@ -27,6 +27,10 @@ for l in LINES:
     d = 0
     for w in l["who"].split("+"):
         v, sp, pitch = PROFILES[w]
+        if l.get("dur"):                                   # 입 움직이는 구간(dur초)에 맞춰 말 속도 조절(음높이 유지)
+            probe = Mix(); probe.a = np.zeros(int(se.SR * 30), np.float32); probe.kokoro = m.kokoro
+            d0 = probe.voice(0, l["text"], voice=v, speed=sp, kid=pitch)
+            sp = sp * min(1.35, max(0.75, d0 / l["dur"]))
         d = max(d, m.voice(t0, l["text"], voice=v, speed=sp, kid=pitch))
     subs.append((t0, t0 + d + 0.3, l["text"]))
     print(f'clip{l["clip"]} {l["t"]:.1f}s {l["who"]}: {d:.2f}s (끝 {l["t"] + d:.1f}s)')
