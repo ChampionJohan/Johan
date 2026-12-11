@@ -1,56 +1,70 @@
 #!/usr/bin/env python3
-"""대화형 미니 에피소드 조립: Canva 클립(c01~c06) + 캐릭터 영어 대사(Kokoro) + 한/영 자막. 합성 음악·효과음 없음.
-사용: python3 -I tools/make_mini_dub.py longform/mini/ep1d [--native 0.0]"""
-import os, subprocess, sys, json
+"""대화형 미니 에피소드 조립: Canva 클립(c01~cNN) + 캐릭터 영어 대사(Kokoro) + 영어 자막 + (선택) 자작 음악.
+Canva 원본 소리는 항상 제거(중국어 등 이상한 음성이 섞임). 사용:
+  python3 -I tools/make_mini_dub.py longform/mini/ep1s [--music music.wav] [--out NAME.mp4]
+폴더에 dialogue.json: [{clip, t, who("A" 또는 "A+B"), text}] 필요."""
+import os, subprocess, sys, json, glob, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import short_engine as se
 from short_engine import Mix, FONT
-from story_engine import PROFILES, TAG
+from story_engine import PROFILES
+
+PROFILES = dict(PROFILES)
+PROFILES.update({"Rocco": ("bm_lewis", 1.08, 1.18), "Bruno": ("am_onyx", 0.95, 0.86)})   # (음색, 속도, 음높이)
 
 folder = sys.argv[1]
-native = float(sys.argv[sys.argv.index("--native") + 1]) if "--native" in sys.argv else 0.0
-LINES = json.load(open(f"{folder}/dialogue.json"))   # [{clip, t, who, text, ko}]
-CLIP = 15.0
-m = Mix(); m.a = np.zeros(int(se.SR * (CLIP * 6 + 2)), np.float32)
+arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+music = arg("--music")
+clips = sorted(glob.glob(f"{folder}/c[0-9][0-9].mp4"))
+NC = len(clips); CLIP = 15.0; TOTAL = NC * CLIP
+LINES = json.load(open(f"{folder}/dialogue.json"))
+m = Mix(); m.a = np.zeros(int(se.SR * (TOTAL + 2)), np.float32)
 subs = []
 for l in LINES:
     t0 = (l["clip"] - 1) * CLIP + l["t"]
-    who = l["who"].split("+")
     d = 0
-    for w in who:
+    for w in l["who"].split("+"):
         v, sp, pitch = PROFILES[w]
         d = max(d, m.voice(t0, l["text"], voice=v, speed=sp, kid=pitch))
-    subs.append((t0, t0 + d + 0.3, l["who"], l["text"], l.get("ko","")))
-    print(f'clip{l["clip"]} {l["t"]:.1f}s {l["who"]}: {d:.2f}s', "  (끝 %.1f)" % (l["t"] + d))
-m.a = m.a[: int(se.SR * CLIP * 6)]
-dub = f"{folder}/dub.wav"; m.save(dub)
-# 자막 PNG
+    subs.append((t0, t0 + d + 0.3, l["text"]))
+    print(f'clip{l["clip"]} {l["t"]:.1f}s {l["who"]}: {d:.2f}s (끝 {l["t"] + d:.1f}s)')
+m.a = m.a[: int(se.SR * TOTAL)]
+voice = m.a.copy()
+peak = float(np.abs(voice).max()) or 1.0
+final = voice / peak * 0.9
+if music:                                                    # 대사 구간에서 음악을 줄이는(더킹) 믹스
+    with wave.open(music) as w:
+        mu = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    mu = np.resize(mu, len(final))
+    env = np.convolve(np.abs(voice / peak), np.ones(int(0.25 * se.SR)) / int(0.25 * se.SR), "same")
+    env = np.minimum(1, env * 6)
+    gain = 0.55 - 0.33 * env                                 # 말할 때 0.22, 평소 0.55
+    final = final + mu * gain
+    final /= max(1.0, float(np.abs(final).max()) / 0.92)
+dub = f"{folder}/dub.wav"
+with wave.open(dub, "wb") as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(se.SR)
+    w.writeframes((final * 32000).astype(np.int16).tobytes())
+# 영어 자막 PNG
 W, H = 1920, 1080
-fe = ImageFont.truetype(FONT, 54); fk = ImageFont.truetype(FONT, 40)
+fe = ImageFont.truetype(FONT, 56)
 ovl = []
-for i, (a, b, who, en, ko) in enumerate(subs):
+for i, (a, b, en) in enumerate(subs):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    tw = d.textlength(en, font=fe); bw = tw + 90   # 영어 자막만
-    x0 = (W - bw) / 2; y0 = H - 180
-    d.rounded_rectangle([x0, y0, x0 + bw, y0 + 110], 40, fill=(255, 255, 255, 225), outline=(30, 40, 90, 255), width=5)
-    d.text((W / 2, y0 + 55), en, font=fe, fill=(30, 40, 90, 255), anchor="mm")
+    bw = d.textlength(en, font=fe) + 90; x0 = (W - bw) / 2; y0 = H - 170
+    d.rounded_rectangle([x0, y0, x0 + bw, y0 + 105], 40, fill=(255, 255, 255, 225), outline=(30, 40, 90, 255), width=5)
+    d.text((W / 2, y0 + 53), en, font=fe, fill=(30, 40, 90, 255), anchor="mm")
     p = f"{folder}/sub{i:02d}.png"; im.save(p); ovl.append((p, a, b))
-inputs = []
-for i in range(1, 7): inputs += ["-i", f"{folder}/c{i:02d}.mp4"]
-inputs += ["-i", dub] + sum([["-i", p] for p, _, _ in ovl], [])
-fc = "".join(f"[{i}:v]scale=1920:1080:flags=lanczos,setsar=1,fps=24[v{i}];" for i in range(6))
-fc += "".join(f"[v{i}]" for i in range(6)) + "concat=n=6:v=1:a=0[vc];"
+inputs = sum([["-i", c] for c in clips], []) + ["-i", dub] + sum([["-i", p] for p, _, _ in ovl], [])
+fc = "".join(f"[{i}:v]scale=1920:1080:flags=lanczos,setsar=1,fps=24[v{i}];" for i in range(NC))
+fc += "".join(f"[v{i}]" for i in range(NC)) + f"concat=n={NC}:v=1:a=0[vc];"
 last = "vc"
 for j, (p, a, b) in enumerate(ovl):
-    fc += f"[{last}][{7 + j}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[o{j}];"; last = f"o{j}"
-if native > 0:
-    fc += "".join(f"[{i}:a]aresample=44100,volume={native}[a{i}];" for i in range(6))
-    fc += "".join(f"[a{i}]" for i in range(6)) + "concat=n=6:v=0:a=1[an];[6:a]aresample=44100[dv];[an][dv]amix=inputs=2:duration=longest:normalize=0[aout]"
-else:
-    fc += "[6:a]aresample=44100[aout]"
-out = f"{folder}/EP1_dialogue{'_ambient' if native > 0 else ''}.mp4"
+    fc += f"[{last}][{NC + 1 + j}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[o{j}];"; last = f"o{j}"
+fc += f"[{NC}:a]aresample=44100[aout]"
+out = f"{folder}/{arg('--out', 'EP_dialogue.mp4')}"
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", fc, "-map", f"[{last}]", "-map", "[aout]",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-shortest", out], check=True)
 print(out)
