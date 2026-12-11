@@ -1,0 +1,22 @@
+[
+{"clip":1,"t":0.3,"who":"Jjinny","text":"I'm so hungry!","ko":"배고파!"},
+{"clip":1,"t":4.0,"who":"Rami","text":"Me too! My tummy is singing!","ko":"나도! 배에서 노래가 나와!"},
+{"clip":1,"t":9.3,"who":"Kapi","text":"We only have five coins.","ko":"우리한테 동전이 다섯 개뿐이야."},
+{"clip":2,"t":0.3,"who":"Jjinny","text":"Pretzel? Is it jelly?","ko":"프레첼? 젤리야?"},
+{"clip":2,"t":4.2,"who":"Rami","text":"It looks like glasses!","ko":"안경처럼 생겼어!"},
+{"clip":2,"t":8.2,"who":"Kapi","text":"It's a German snack!","ko":"독일 과자야!"},
+{"clip":2,"t":12.0,"who":"Jjinny+Rami","text":"Me first!","ko":"내가 먼저!"},
+{"clip":3,"t":0.4,"who":"Jjinny","text":"Mine!","ko":"내 거야!"},
+{"clip":3,"t":1.9,"who":"Rami","text":"No, mine!","ko":"아니, 내 거야!"},
+{"clip":3,"t":9.3,"who":"Jjinny+Rami","text":"Our pretzel!","ko":"우리 프레첼!"},
+{"clip":4,"t":0.4,"who":"Jjinny","text":"It's your fault!","ko":"네 잘못이야!"},
+{"clip":4,"t":2.8,"who":"Rami","text":"No, it's yours!","ko":"아니, 네 잘못이야!"},
+{"clip":4,"t":5.3,"who":"Kapi","text":"Lady Liberty welcomes everyone. France gave her to America.","ko":"자유의 여신상은 모두를 환영해. 프랑스가 미국에 선물했어."},
+{"clip":4,"t":12.0,"who":"Jjinny+Rami","text":"Wow!","ko":"우와!"},
+{"clip":5,"t":1.0,"who":"Jjinny","text":"My legs are too short!","ko":"내 다리는 너무 짧아!"},
+{"clip":5,"t":6.0,"who":"Kapi","text":"One, two, three!","ko":"하나, 둘, 셋!"},
+{"clip":5,"t":11.3,"who":"Jjinny+Rami+Kapi","text":"We got it!","ko":"해냈다!"},
+{"clip":6,"t":0.6,"who":"Jjinny","text":"He's hungry too. Let's share!","ko":"쟤도 배고프대. 나눠 먹자!"},
+{"clip":6,"t":6.0,"who":"Rami","text":"Together is yummier!","ko":"같이 먹으니 더 맛있어!"},
+{"clip":6,"t":11.0,"who":"Kapi","text":"A letter... to Hollywood!","ko":"편지다... 할리우드로!"}
+]
