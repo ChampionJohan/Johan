@@ -22,7 +22,7 @@ for l in LINES:
     for w in who:
         v, sp, pitch = PROFILES[w]
         d = max(d, m.voice(t0, l["text"], voice=v, speed=sp, kid=pitch))
-    subs.append((t0, t0 + d + 0.3, l["who"], l["text"], l["ko"]))
+    subs.append((t0, t0 + d + 0.3, l["who"], l["text"], l.get("ko","")))
     print(f'clip{l["clip"]} {l["t"]:.1f}s {l["who"]}: {d:.2f}s', "  (끝 %.1f)" % (l["t"] + d))
 m.a = m.a[: int(se.SR * CLIP * 6)]
 dub = f"{folder}/dub.wav"; m.save(dub)
@@ -32,11 +32,10 @@ fe = ImageFont.truetype(FONT, 54); fk = ImageFont.truetype(FONT, 40)
 ovl = []
 for i, (a, b, who, en, ko) in enumerate(subs):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    tw = max(d.textlength(en, font=fe), d.textlength(ko, font=fk)); bw = tw + 90
-    x0 = (W - bw) / 2; y0 = H - 205
-    d.rounded_rectangle([x0, y0, x0 + bw, y0 + 150], 40, fill=(255, 255, 255, 225), outline=(30, 40, 90, 255), width=5)
-    d.text((W / 2, y0 + 50), en, font=fe, fill=(30, 40, 90, 255), anchor="mm")
-    d.text((W / 2, y0 + 108), ko, font=fk, fill=(90, 100, 140, 255), anchor="mm")
+    tw = d.textlength(en, font=fe); bw = tw + 90   # 영어 자막만
+    x0 = (W - bw) / 2; y0 = H - 180
+    d.rounded_rectangle([x0, y0, x0 + bw, y0 + 110], 40, fill=(255, 255, 255, 225), outline=(30, 40, 90, 255), width=5)
+    d.text((W / 2, y0 + 55), en, font=fe, fill=(30, 40, 90, 255), anchor="mm")
     p = f"{folder}/sub{i:02d}.png"; im.save(p); ovl.append((p, a, b))
 inputs = []
 for i in range(1, 7): inputs += ["-i", f"{folder}/c{i:02d}.mp4"]
