@@ -87,7 +87,7 @@ soft cheerful palette, white background, sticker style, high detail, no text
 
 - 확정: 카피 여자 버전 `MAHc2SM9oyk`, 김미 v2 `MAHc2ajxhTU`
 - 바나 v3 `MAHc2UFcREk`: 눈사람형 둥근 얼굴·몸, 붉은 기와, 노란 빨대, 꽃고무신. ⚠️ 빙그레 바나나맛우유 용기는 **입체상표로 등록**돼 있으므로 항아리 모양·뚜껑·라벨은 재현하지 않음
-- 찌니 v3 `MAHc2bZY9gI`: 태극무늬 제거, 붉은 몸, 머리 위 **스팀**(불꽃 금지), 신발 왼쪽 빨강·오른쪽 파랑
+- (폐기) 찌니 v3 `MAHc2bZY9gI`: 태극무늬 제거, 붉은 몸 — **최종은 흰 찐빵 몸. longform/mini/CHARACTER_LOCK.md 참조**, 머리 위 **스팀**(불꽃 금지), 신발 왼쪽 빨강·오른쪽 파랑
 - 라미 v3 `MAHc2fhqPUw`(추천) / `MAHc2SOgJD0`: 라면 레게머리, 냄비뚜껑 베레모, 빨간 샌들+흰 양말
 - 패니 v3 `MAHc2X82V7I`: 팬케이크 3단 치어리더, 생크림 머리+딸기, 별 폼폼 (미국편 미식축구 응원과 연결)
 
