@@ -46,7 +46,7 @@ def _headmask(path, box, ymax=None, keep_all=False):
     return im, m
 
 
-def swap_head(pages, n, src_page=7, src_box=(190, 455, 740, 1000), src_ymax=955, tgt_box=(930, 790, 1470, 1170), scale=0.82, keep_x=1365):
+def swap_head(pages, n, src_page=7, src_box=(190, 455, 740, 1000), src_ymax=968, tgt_box=(930, 790, 1470, 1170), scale=0.82, keep_x=1365):
     """코코 머리(모자·얼굴·포니테일) 통째로 정면 버전으로 교체"""
     src, ms = _headmask(os.path.join(pages, f"{src_page:02d}.png"), src_box, src_ymax, keep_all=True)
     tgt, mt = _headmask(os.path.join(pages, f"{n:02d}.png"), tgt_box)
@@ -61,6 +61,18 @@ def swap_head(pages, n, src_page=7, src_box=(190, 455, 740, 1000), src_ymax=955,
     newm = np.zeros(mt.shape, bool); newm[oy:oy + h, ox:ox + w] = sm
     keep = ~newm; keep[:, :keep_x] = False        # 원래 포니테일(오른쪽 꼬리)은 그대로 살림
     t[keep & mt] = old[keep & mt]
+    nm = ndi.binary_dilation(newm, iterations=4)
+    for (x0, y0, x1, y1) in ((935, 930, 1005, 1100), (1230, 1148, 1345, 1173)):   # 옛 머리 흔적 지우기
+        blk = t[y0:y1, x0:x1]; blk[~nm[y0:y1, x0:x1]] = 255
+    dk = t[:, 922:934].mean(axis=(1, 2)) < 90     # 왼쪽 바닥선 위치(행) 찾아 머리 앞까지 이어 그림
+    for y in range(930, 1100):
+        if dk[y] and not dk[y - 1]:
+            for yy in range(y, y + 6):
+                row = t[yy, 934:1030]; row[~nm[yy, 934:1030]] = 0
+    t[1160:1173, 1235:1345] = 255
+    g = t.mean(2); sub = t[880:1120, 900:990]; gs = g[880:1120, 900:990]   # 머리 왼쪽의 옅은 잔선 정리
+    near = ndi.binary_dilation(gs < 110, iterations=4)
+    sub[(gs > 120) & ~near] = 255
     Image.fromarray(t).save(os.path.join(pages, f"{n:02d}.png"))
 
 
