@@ -1,0 +1,23 @@
+# 1편 5분판 진행 상황 (2026-12-11)
+
+영상 파일은 git 제외 → 아래 Canva 영상 ID 로 다시 받을 수 있음(Canva 프로젝트에 저장됨). 로컬: longform/mini/ep1f/ (신규), ep1n/ (구 8클립).
+
+## 신규(ep1f) — 검수 통과
+| 번호 | 내용 | Canva 영상 ID |
+|---|---|---|
+| 1 | 프롤로그: 늙은 동물 탐험가가 별 봉랍 편지를 보냄 | VAHdbUEPeVM |
+| 2 | 카피(브라질 강가) 편지 받음 | VAHdbUfzMpA |
+| 3 | 라미(한국 재래시장 분식점) | VAHdbZbEDU4 |
+| 4 | 찌니(대만 찜기 가게) | VAHdbUlz1yg |
+| 5 | 필레몬(런던 도서관)·타비타(파리 지하 화랑) | VAHdbbvGJXs |
+| 6 | 다섯 친구가 뉴욕 미술관 뒷문에서 만남, 로코가 지켜봄 | VAHdbWny1kM |
+
+## 재사용 후보(ep1n, 구 클립) — 7번 이후에 맞게 수정 필요
+구 클립1(일기 발견, 시험 생성) VAHdbNHVA2E · 구2(별 지도) VAHdbPV6NR8 · 구3(로코·브루노) VAHdbOwILyY · 구4(공룡 추격) VAHdbCUIdwQ · 구5(묶음) VAHdbMGCN10 · 구6(찐빵 나눔) VAHdbLKMuQU · 구7(로코 탈출) VAHdbP66mYs · 구8(낙서·일출) VAHdbOgiaW8
+
+## 남은 일(7~20)
+계획서 EP1_5MIN_PLAN.md 의 승·전·결 표 참고. 수정 요청 3건(Wow 앞당기기, 지도 1개, 로코 입 클로즈업) 반영.
+조립: `python3 -I tools/make_native_ep.py longform/mini/ep1f lines.json --music longform/mini/ep1s/music.wav --out EP1_v4.mp4` (lines.json 에 a,b 구간과 자막 문구; 의성어 자막 기능은 아직 미구현 → 추가 필요).
+
+## 검수 때 반드시 확인
+한 장면에 같은 캐릭터 2명 중복(찌니 중복 사례 있었음), 알파벳 글자·간판 글자, 사람 모습, 얼굴 가려진 늙은 탐험가의 동물다움.
