@@ -31,3 +31,8 @@
 
 - 클립15 VAHdbviw1Rs 통과 (브루노 열쇠 위치)
 - 클립16 VAHdbqbi6WM 통과 (로코 탈출·"Mine now!" 입 움직임 확인; 카피는 묶인 상태로 나옴 — 12번 묶임과 일치)
+- 클립17 VAHdcEoQUQ8 통과 (지붕 추격, 타비타 손전등)
+- 클립18 VAHdcO3UpL0 통과 (지도 1장, 낙서)
+- 클립19 VAHdcPvLHwI 통과 (나침반·필레몬 쪽지)
+- 클립20 VAHdcNVRmS0 통과 (엔딩)
+- 조립 완료: ep1f/EP1_Starlight_v4.mp4 (301.7초, 20클립, 영어 자막 + 5분 배경음악)
