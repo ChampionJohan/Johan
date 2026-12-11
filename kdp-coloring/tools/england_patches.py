@@ -28,10 +28,46 @@ def swap_face(pages, n, seed_t):
     Image.fromarray(t).save(os.path.join(pages, f"{n:02d}.png"))
 
 
+def _headmask(path, box, ymax=None, keep_all=False):
+    im = Image.open(path).convert("RGB"); g = np.array(im.convert("L"))
+    lab, n = ndi.label(g > 140)
+    x0, y0, x1, y1 = box; m = np.zeros(g.shape, bool)
+    for i, sl in enumerate(ndi.find_objects(lab), 1):
+        ys, xs = sl
+        if xs.start >= x0 and xs.stop <= x1 and ys.start >= y0 and ys.stop <= y1:
+            m |= lab == i
+    m = ndi.binary_fill_holes(m)
+    m = ndi.binary_dilation(m, iterations=9)
+    m = ndi.binary_fill_holes(ndi.binary_closing(m, iterations=6))
+    if ymax: m[ymax:] = False
+    lab, n = ndi.label(m)
+    if n > 1 and not keep_all:
+        a = ndi.sum(m, lab, range(1, n + 1)); m = lab == (1 + int(np.argmax(a)))
+    return im, m
+
+
+def swap_head(pages, n, src_page=7, src_box=(190, 455, 740, 1000), src_ymax=955, tgt_box=(930, 790, 1470, 1170), scale=0.82, keep_x=1365):
+    """코코 머리(모자·얼굴·포니테일) 통째로 정면 버전으로 교체"""
+    src, ms = _headmask(os.path.join(pages, f"{src_page:02d}.png"), src_box, src_ymax, keep_all=True)
+    tgt, mt = _headmask(os.path.join(pages, f"{n:02d}.png"), tgt_box)
+    ys, xs = np.where(ms); sb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    ys, xs = np.where(mt); tb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    sc = src.crop(sb); sm = Image.fromarray((ms[sb[1]:sb[3], sb[0]:sb[2]] * 255).astype("uint8"))
+    w, h = int(sc.width * scale), int(sc.height * scale)
+    sc = sc.resize((w, h), Image.LANCZOS); sm = np.array(sm.resize((w, h), Image.LANCZOS)) > 128
+    t = np.array(tgt); old = t.copy(); t[mt] = 255
+    ox = (tb[0] + tb[2]) // 2 - w // 2 - 20; oy = tb[3] - h
+    reg = t[oy:oy + h, ox:ox + w]; reg[sm] = np.array(sc)[sm]
+    newm = np.zeros(mt.shape, bool); newm[oy:oy + h, ox:ox + w] = sm
+    keep = ~newm; keep[:, :keep_x] = False        # 원래 포니테일(오른쪽 꼬리)은 그대로 살림
+    t[keep & mt] = old[keep & mt]
+    Image.fromarray(t).save(os.path.join(pages, f"{n:02d}.png"))
+
+
 def main(book="world/england"):
     pages = os.path.join(book, "pages")
     swap_face(pages, 12, (650, 1130))
-    swap_face(pages, 26, (1000, 1040))
+    swap_head(pages, 26)
     p = os.path.join(pages, "28.png"); im = Image.open(p).convert("RGB"); d = ImageDraw.Draw(im)
     ox = 550
     d.rectangle([ox + 176, 40, ox + 260, 240], fill="white")
@@ -41,9 +77,9 @@ def main(book="world/england"):
     im.save(p)
     p = os.path.join(pages, "35.png"); im = Image.open(p).convert("RGB"); d = ImageDraw.Draw(im)
     ox, oy = 850, 950
-    d.rectangle([ox + 46, oy + 258, ox + 86, oy + 298], fill="white")
-    d.ellipse([ox + 52, oy + 262, ox + 80, oy + 298], fill="black")
-    d.ellipse([ox + 62, oy + 269, ox + 71, oy + 279], fill="white")
+    d.rectangle([ox + 46, oy + 260, ox + 90, oy + 302], fill="white")
+    eye = im.crop((ox + 143, oy + 291, ox + 189, oy + 335))   # 오른쪽 눈을 그대로 복사해 두 눈을 같게
+    im.paste(eye, (ox + 44, oy + 258))
     im.save(p)
 
 
