@@ -1,0 +1,36 @@
+오늘의 투자 공부 | 가짜 ROE 사례
+#ROE점검
+
+ROE = 순이익 ÷ 자본. 같은 ROE라도 만들어진 방식이 다릅니다.
+
+사례 ①: 매출은 늘었는데 순이익은 5년 동안 제자리인 기업의 ROE가 30%를 넘었습니다. 이익이 자본으로 쌓이면 자본이 늘어 ROE는 내려가야 하는데 자본이 오히려 줄었습니다. 번 돈이 대부분 배당으로 나갔기 때문입니다. 질이 좋은 ROE가 아닙니다.
+
+사례 ②: 매출과 순이익이 5년 만에 몇 배로 크게 늘어난 기업도 자본이 함께 늘면서 ROE가 30% 아래로 내려왔습니다. 폭발적으로 성장하는 기업조차 ROE를 유지하기는 어렵습니다.
+
+정리
+• ROE가 높고 순이익이 빠르게 성장하며 자본도 늘고 있는지 함께 보세요.
+• 매출이 늘지 않고 순이익만 늘면 비용 절감일 수 있습니다.
+• 배당이 많으면서 ROE가 높다면 자본 감소 효과입니다.
+• 배당이 많지 않은데 ROE가 높게 유지된다면 진짜 빠르게 성장하는 기업일 가능성이 큽니다.
+
+ROE가 높은 기업은 이미 자리 잡은 대형주보다 중형주에서 더 많이 보입니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Fake ROE Case Studies
+#ROECheck
+
+ROE = net income / equity. The same ROE can be built in different ways.
+
+Case 1: a company whose sales rose but net income was flat for five years still posted ROE above 30%. Retained profit should have grown equity and pushed ROE down, but equity actually shrank because most earnings went out as dividends. That is not a high-quality ROE.
+
+Case 2: a company whose sales and profit grew several-fold in five years saw ROE slip below 30% because equity grew too. Even explosive growers struggle to hold ROE.
+
+Takeaways
+• Look at high ROE, fast profit growth and growing equity together.
+• If profit rises without sales, it may just be cost cutting.
+• High dividends plus high ROE is partly an equity-shrinking effect.
+• High ROE without heavy dividends points to a genuinely fast grower.
+
+High-ROE companies are more common among mid-caps than established large caps.
