@@ -41,3 +41,7 @@
 - 오프닝 1부(다섯 친구 각자 달림) Canva VAHdegQXY2E → ep1v3/open_a.mp4
 - 오프닝 2부(다섯 친구 함께, 별을 향해 달려감) Canva VAHdehAClSU → ep1v3/open_b.mp4
 - 조립: ep1v3/OPENING.mp4 (27.5초 = 1부 15초 + 2부 12.5초, FINAL_opening.mp3 v8 음악)
+
+## 오프닝 v2 (2026-12-12, 새 디자인: 필레몬 빨강 넥타이·허그윙·찌니 중국·필레몬 뉴욕)
+- 1부 VAHde0XUcCc → ep1v3/open_a2.mp4, 2부 VAHdexxawtk → ep1v3/open_b2.mp4, 조립 ep1v3/OPENING_v2.mp4 (27.5초)
+- 주의: 허그윙 날개가 깃털 날개처럼 나옴(날개막 아님); 일부 컷에서 눈 감은 표정.
