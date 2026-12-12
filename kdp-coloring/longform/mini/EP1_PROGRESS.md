@@ -36,3 +36,8 @@
 - 클립19 VAHdcPvLHwI 통과 (나침반·필레몬 쪽지)
 - 클립20 VAHdcNVRmS0 통과 (엔딩)
 - 조립 완료: ep1f/EP1_Starlight_v4.mp4 (301.7초, 20클립, 영어 자막 + 5분 배경음악)
+
+## 오프닝 영상 (2026-12-12, 검수 통과, 사람 없음·캐릭터 중복 없음)
+- 오프닝 1부(다섯 친구 각자 달림) Canva VAHdegQXY2E → ep1v3/open_a.mp4
+- 오프닝 2부(다섯 친구 함께, 별을 향해 달려감) Canva VAHdehAClSU → ep1v3/open_b.mp4
+- 조립: ep1v3/OPENING.mp4 (27.5초 = 1부 15초 + 2부 12.5초, FINAL_opening.mp3 v8 음악)
