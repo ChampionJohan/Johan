@@ -53,3 +53,6 @@
 ## 오프닝 v4 (2026-12-12): 허그윙 지상 이동·라미 베레모만·필레몬 꼬리 없음
 - 2부 VAHdfOjWzzk(open_b4), 허그윙 걷기 VAHdfCxyhUM(hug_walk), 필레몬 꼬리 없음 VAHdfKy49lQ(phil_notail), 라미 국자 VAHde4E0L3c, 카피·찌니 open_a2(VAHde0XUcCc)
 - 조립 ep1v3/OPENING_v4.mp4 (27.5초)
+
+## 오프닝 v5 (2026-12-12): 단체 컷 소품 제거(국자 없음), 뒷모습 구간 제외
+- 2부 VAHdfJ8ZfCA(open_b5, 앞 10초 사용). 조립 ep1v3/OPENING_v5.mp4 (27.5초)
