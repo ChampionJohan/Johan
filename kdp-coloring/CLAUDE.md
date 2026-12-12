@@ -74,3 +74,8 @@
 
 ## 쇼파르 음원 크레딧 (2026-12-12)
 오프닝/엔딩/전체곡의 쇼파르: "4 sjofar tonen.ogg" by Tfursten, CC BY-SA 3.0, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:4_sjofar_tonen.ogg). 영상 설명란/크레딧에 출처 표기 필요 (공공영역 아님).
+
+## 영상 구성 규칙 확정 (2026-12-12, 사용자 지시)
+- 모든 에피소드 영상: [오프닝 음악 `music/theme/FINAL_opening.mp3`(v8, 27.5초) + 친구들이 함께 등장하는 장면] → 에피소드 어드벤처 본편 → [엔딩 음악 `FINAL_ending.mp3`(B, 34초)].
+- 미국편(전체 에피소드를 하나로 묶은 통합 영상): 전체곡 `kapi_adventure_theme_full_v3.mp3`(150.5초)를 사용.
+- 쇼파르/팡파르/외침 마무리는 사용하지 않음 (사용자 불호).
