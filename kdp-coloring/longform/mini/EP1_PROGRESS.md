@@ -49,3 +49,7 @@
 ## 오프닝 v3 (2026-12-12): 허그윙 비막 교정 + 라미 국자
 - 허그윙 컷 VAHdexl9F2s(ep1v3/hug_glide2.mp4, 기준 시안 MAHde8gCpog), 라미 국자 컷 VAHde4E0L3c(rami_ladle.mp4), 2부 VAHdezWWADE(open_b3.mp4), 1부의 카피·찌니·필레몬 컷은 open_a2(VAHde0XUcCc) 재사용.
 - 조립 ep1v3/OPENING_v3.mp4 (27.5초). 남은 점검: 2부에서 라미 머리에 흰 요리사 모자가 얹힌 컷, 허그윙 꼬리가 줄무늬(너구리처럼) 보이는 컷.
+
+## 오프닝 v4 (2026-12-12): 허그윙 지상 이동·라미 베레모만·필레몬 꼬리 없음
+- 2부 VAHdfOjWzzk(open_b4), 허그윙 걷기 VAHdfCxyhUM(hug_walk), 필레몬 꼬리 없음 VAHdfKy49lQ(phil_notail), 라미 국자 VAHde4E0L3c, 카피·찌니 open_a2(VAHde0XUcCc)
+- 조립 ep1v3/OPENING_v4.mp4 (27.5초)
