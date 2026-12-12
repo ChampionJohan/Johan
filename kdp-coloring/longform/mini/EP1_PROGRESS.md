@@ -45,3 +45,7 @@
 ## 오프닝 v2 (2026-12-12, 새 디자인: 필레몬 빨강 넥타이·허그윙·찌니 중국·필레몬 뉴욕)
 - 1부 VAHde0XUcCc → ep1v3/open_a2.mp4, 2부 VAHdexxawtk → ep1v3/open_b2.mp4, 조립 ep1v3/OPENING_v2.mp4 (27.5초)
 - 주의: 허그윙 날개가 깃털 날개처럼 나옴(날개막 아님); 일부 컷에서 눈 감은 표정.
+
+## 오프닝 v3 (2026-12-12): 허그윙 비막 교정 + 라미 국자
+- 허그윙 컷 VAHdexl9F2s(ep1v3/hug_glide2.mp4, 기준 시안 MAHde8gCpog), 라미 국자 컷 VAHde4E0L3c(rami_ladle.mp4), 2부 VAHdezWWADE(open_b3.mp4), 1부의 카피·찌니·필레몬 컷은 open_a2(VAHde0XUcCc) 재사용.
+- 조립 ep1v3/OPENING_v3.mp4 (27.5초). 남은 점검: 2부에서 라미 머리에 흰 요리사 모자가 얹힌 컷, 허그윙 꼬리가 줄무늬(너구리처럼) 보이는 컷.
