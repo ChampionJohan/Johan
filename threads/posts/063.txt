@@ -1,0 +1,32 @@
+오늘의 투자 공부 | PBR이란? 보증금과 권리금
+#PBR
+
+PBR(주가순자산비율) = 시가총액 ÷ 자본총계. 자본총계는 총자산에서 총부채를 뺀 순수한 자산입니다.
+
+가게 인수에 비유하면 쉽습니다. 인수 비용은 두 가지입니다.
+• 보증금: 나갈 때 돌려받는 돈, 실체가 있는 자산입니다.
+• 권리금: 장사가 잘되는 자리에 대한 프리미엄으로 실체가 없는 돈입니다.
+
+기업의 시가총액도 자본(자산)과 프리미엄으로 이루어집니다. PBR이 1배를 넘으면 자본보다 비싸게, 즉 프리미엄을 얹어 사는 것이고, 1배 미만이면 자산보다 싸게 사는 것입니다.
+
+돈을 잘 벌고 미래가 밝은 기업은 프리미엄이 붙는 것이 자연스럽습니다. 하지만 프리미엄이 지나치게 큰 기업은 사업이 망할 때 투자금 대부분을 잃을 수 있습니다. PBR 4배라면 자본은 4분의 1뿐이라 최악의 경우 큰 손실이 날 수 있습니다. 반대로 PBR이 낮으면 청산해도 자산이 일부 남아 안전한 편입니다(단 자산이 실제로 그 가치인지 확인해야 합니다).
+
+2026년 증권사 자료에서 코스피 전체 PBR은 1배 안팎(약 1.1배)입니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | What Is PBR? Deposit vs Key Money
+#PBRratio
+
+PBR (price-to-book ratio) = market cap / shareholders' equity. Equity is total assets minus total liabilities, the net asset value.
+
+Think of buying a shop. The cost has two parts:
+• Deposit: money you get back when you leave, a real asset.
+• Key money (goodwill): a premium for a successful location, with no tangible backing.
+
+A company's market cap is likewise equity plus premium. A PBR above 1 means paying more than book value, a premium; below 1 means buying below asset value.
+
+A profitable, promising company naturally carries a premium. But an excessive premium can mean losing most of your money if the business fails. At PBR 4, equity is only a quarter, so the worst case is a big loss. A low PBR leaves some asset cushion even in liquidation (check that the assets are truly worth their book value).
+
+In 2026 broker data, the KOSPI's overall PBR is around 1x (roughly 1.1x).
