@@ -1,0 +1,24 @@
+오늘의 투자 공부 | 거래량과 매물대로 보는 위험 신호
+#거래량
+
+① 주가는 오르는데 거래량이 줄어듭니다: 참여자 없이 소수가 가격만 올리는 모양으로 주가 조작을 의심합니다. 유통 물량이 적은 종목(예: 우선주)에서 자주 나타납니다. 건강한 패턴은 주가와 거래량이 함께 늘어나는 것입니다.
+
+② 뉴스 없이 거래량이 폭발하고 장대 양봉이 뜹니다: 흥분 상태일 수 있습니다. 광기는 오래가지 못하고, 이후 대량 거래가 실린 장대 음봉이 나오면 한꺼번에 팔고 나간 신호일 수 있습니다. 실적과 뉴스가 뒷받침되는 상승은 이어가도 됩니다.
+
+③ 매물대: 사람들이 많이 산 가격대입니다. 그 가격에 샀다가 물려 있던 사람들은 본전이 되면 팔려고 합니다. 기업 가치와 상관없이 매도가 몰리니 돌파가 어렵습니다. 두터운 매물대를 뚫으면 팔 사람이 줄어 주가가 가벼워지고, 실적 호전·골든크로스·52주 신고가가 겹치면 힘 있게 오르기도 합니다.
+
+차트는 실적과 함께 보세요. 거래량 신호는 참고일 뿐이며 단정할 수 없습니다.
+
+※ 정보 제공 목적이며 투자 권유가 아닙니다.
+
+---
+Daily Investing Study | Risk Signals From Volume and Volume Profile
+#TradingVolume
+
+① Price rises while volume falls: a few participants moving the price with no crowd behind it, a sign to suspect manipulation. It often shows up in thinly traded stocks such as preferred shares. A healthy pattern is price and volume rising together.
+
+② Volume explodes with a long bullish candle and no news: it may be euphoria. Mania rarely lasts, and a long bearish candle on heavy volume afterward can signal a mass exit. Rallies backed by earnings and news can be held.
+
+③ Volume profile: price zones where many shares changed hands. Holders who bought there and were stuck want out at breakeven, so selling piles up regardless of company value, making a breakout hard. Once a thick zone is cleared, sellers thin out and the price gets lighter; with improving earnings, a golden cross and a 52-week high, it can climb strongly.
+
+Read charts together with earnings. Volume signals are references, not certainties.
