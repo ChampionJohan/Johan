@@ -3,16 +3,16 @@ name: kapi-threads-daily
 # kapiadventure(Kapi Adventure) Threads 계정용. threads/post_threads.py 를 그대로 쓰되
 # 글 폴더·진행 상태 파일만 kapi/ 로 바꾸고, 투자 안내 문구는 붙이지 않는다.
 #
-# 지금은 수동 실행(workflow_dispatch)만 켜 두었다. 매일 자동 게시는 아래 schedule 의
-# 주석을 풀어야 시작된다(필리핀 시간 오전 9:07 = UTC 01:07, 미국 동부 전날 저녁 8:07).
+# 매일 필리핀 시간 오전 9:07(UTC 01:07, 미국 동부 전날 저녁 8:07)에 올리고, 늦게 도착할 때를 대비해 30분 간격으로 4번 시도한다.
+# 2026-12-17 Johan님 허락으로 예약 켬.
 # 마지막 게시 후 12시간이 지나지 않았다면 post_threads.py 가 건너뛰어 같은 날 중복 게시되지 않는다.
 # 주의: schedule 트리거는 저장소의 "기본 브랜치"에 이 파일이 있어야 동작한다.
 on:
-  # schedule:
-  #   - cron: "7 1 * * *"
-  #   - cron: "37 1 * * *"
-  #   - cron: "7 2 * * *"
-  #   - cron: "37 2 * * *"
+  schedule:
+    - cron: "7 1 * * *"
+    - cron: "37 1 * * *"
+    - cron: "7 2 * * *"
+    - cron: "37 2 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
