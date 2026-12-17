@@ -1,0 +1,12 @@
+# Kapi Adventure 페이스북 페이지 게시 순서 (한 줄에 글 이름 하나, kapi/posts 의 파일 이름에서 .txt 를 뺀 것)
+001
+000a-promo-usa
+000b-promo-korea
+000c-promo-england
+002
+003
+004
+005
+006
+007
+008

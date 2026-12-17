@@ -1,0 +1,64 @@
+name: kapi-facebook-daily
+
+# Kapi Adventure 페이스북 페이지 자동 게시. kapi/fb_queue.txt 순서대로 하루 하나.
+# 지금은 수동 실행만 켜 두었다. 토큰(KAPI_FB_PAGE_TOKEN)을 등록하고 Johan님이 허락하면 예약을 켠다.
+on:
+  # schedule:
+  #   - cron: "17 1 * * *"
+  #   - cron: "47 1 * * *"
+  #   - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "게시하지 않고 내용만 출력 (처음에는 체크 유지)"
+        type: boolean
+        default: true
+      post:
+        description: "특정 글만 처리 (예: 002). 비우면 대기열의 다음 글"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kapi-facebook-daily
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 대기열 확인
+        run: python3 facebook/post_facebook.py --list
+      - name: 게시
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.KAPI_FB_PAGE_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          POST_NAME: ${{ inputs.post }}
+        run: |
+          if [ -z "$FB_PAGE_TOKEN" ]; then
+            echo "::warning::KAPI_FB_PAGE_TOKEN 시크릿이 아직 없어 건너뜁니다."
+            python3 facebook/post_facebook.py --dry-run
+            exit 0
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 facebook/post_facebook.py --check-token
+            python3 facebook/post_facebook.py --dry-run ${POST_NAME:+--file "$POST_NAME"}
+            exit 0
+          fi
+          python3 facebook/post_facebook.py ${POST_NAME:+--file "$POST_NAME"}
+      - name: 진행 상태(kapi/fb_state.json) 커밋
+        if: always()
+        run: |
+          if git diff --quiet -- kapi/fb_state.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kapi/fb_state.json
+          git commit -m "kapi facebook: 게시 진행 상태 갱신"
+          git push
