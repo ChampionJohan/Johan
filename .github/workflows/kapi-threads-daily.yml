@@ -63,6 +63,10 @@ jobs:
             echo "::warning::KAPI_THREADS_ACCESS_TOKEN 시크릿이 아직 없어 게시를 건너뜁니다."
             exit 0
           fi
+          # 시험 실행일 때 토큰이 있으면 계정 확인만 한다 (게시하지 않음)
+          if [ "$DRY_RUN" = "true" ] && [ -n "$THREADS_ACCESS_TOKEN" ]; then
+            python3 threads/post_threads.py --check-token
+          fi
           args=()
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           if [ -n "$POST_NAME" ]; then args+=(--file "$POST_NAME"); fi
