@@ -1,0 +1,82 @@
+name: kapi-threads-daily
+
+# kapiadventure(Kapi Adventure) Threads 계정용. threads/post_threads.py 를 그대로 쓰되
+# 글 폴더·진행 상태 파일만 kapi/ 로 바꾸고, 투자 안내 문구는 붙이지 않는다.
+#
+# 지금은 수동 실행(workflow_dispatch)만 켜 두었다. 매일 자동 게시는 아래 schedule 의
+# 주석을 풀어야 시작된다(필리핀 시간 오전 9:07 = UTC 01:07, 미국 동부 전날 저녁 8:07).
+# 마지막 게시 후 12시간이 지나지 않았다면 post_threads.py 가 건너뛰어 같은 날 중복 게시되지 않는다.
+# 주의: schedule 트리거는 저장소의 "기본 브랜치"에 이 파일이 있어야 동작한다.
+on:
+  # schedule:
+  #   - cron: "7 1 * * *"
+  #   - cron: "37 1 * * *"
+  #   - cron: "7 2 * * *"
+  #   - cron: "37 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "게시하지 않고 내용만 출력 (처음에는 체크 유지)"
+        type: boolean
+        default: true
+      post:
+        description: "특정 글만 처리 (예: 001). 비우면 대기열의 다음 글"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # kapi/state.json 을 갱신해 커밋하기 위함
+
+concurrency:
+  group: kapi-threads-daily
+  cancel-in-progress: false
+
+env:
+  THREADS_POSTS_DIR: kapi/posts
+  THREADS_STATE_FILE: kapi/state.json
+  THREADS_NO_FOOTER: "true"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 글 점검 (글자 수)
+        run: |
+          python3 threads/post_threads.py --check-all
+          python3 threads/post_threads.py --list
+
+      - name: 게시
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.KAPI_THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.KAPI_THREADS_USER_ID }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          POST_NAME: ${{ inputs.post }}
+        run: |
+          if [ -z "$THREADS_ACCESS_TOKEN" ] && [ "$DRY_RUN" != "true" ]; then
+            echo "::warning::KAPI_THREADS_ACCESS_TOKEN 시크릿이 아직 없어 게시를 건너뜁니다."
+            exit 0
+          fi
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$POST_NAME" ]; then args+=(--file "$POST_NAME"); fi
+          python3 threads/post_threads.py "${args[@]}"
+
+      - name: 진행 상태(kapi/state.json) 커밋
+        if: always()
+        run: |
+          if git diff --quiet -- kapi/state.json; then
+            echo "kapi/state.json 변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kapi/state.json
+          git commit -m "kapi threads: 게시 진행 상태 갱신"
+          git push

@@ -32,8 +32,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-POSTS = HERE / "posts"
-STATE = HERE / "state.json"
+POSTS = Path(os.environ["THREADS_POSTS_DIR"]).resolve() if os.environ.get("THREADS_POSTS_DIR") else HERE / "posts"
+STATE = Path(os.environ["THREADS_STATE_FILE"]).resolve() if os.environ.get("THREADS_STATE_FILE") else HERE / "state.json"
 API = os.environ.get("THREADS_API_BASE", "https://graph.threads.net/v1.0").rstrip("/")
 API_ROOT = API.rsplit("/v", 1)[0] if re.search(r"/v\d+(\.\d+)?$", API) else API  # 토큰 교환/연장은 버전 없는 주소
 
@@ -46,6 +46,7 @@ NUM_RESERVE_WIDE = 8      # 글이 10개 이상일 때 "\n(10/12)" 를 붙일 �
 KST = timezone(timedelta(hours=9))
 FOOTER_KO = "※ 정보 제공 목적이며 투자 권유가 아닙니다."
 FOOTER_EN = "※ Not investment advice."
+NO_FOOTER = os.environ.get("THREADS_NO_FOOTER", "").strip().lower() in ("1", "true", "yes")   # 투자 글이 아닌 계정(예: Kapi)은 안내 문구를 붙이지 않는다
 SECTION_SPLIT = re.compile(r"^[ \t]*---[ \t]*$", re.M)   # 글 파일 안의 "---" 줄 = 글타래를 나누는 경계
 
 
@@ -113,7 +114,7 @@ def section_chunks(text, reserve):
     안내 문구는 구간 끝에 언어에 맞게 자동 부착."""
     limit = HARD_LIMIT - reserve
     text = text.strip()
-    if "※" not in text:
+    if not NO_FOOTER and "※" not in text:
         text += "\n\n" + (FOOTER_KO if re.search(r"[가-힣]", text) else FOOTER_EN)
     if len(text) <= limit:
         return [text]
