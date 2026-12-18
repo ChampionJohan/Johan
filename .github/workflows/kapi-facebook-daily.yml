@@ -1,12 +1,12 @@
 name: kapi-facebook-daily
 
 # Kapi Adventure 페이스북 페이지 자동 게시. kapi/fb_queue.txt 순서대로 하루 하나.
-# 지금은 수동 실행만 켜 두었다. 토큰(KAPI_FB_PAGE_TOKEN)을 등록하고 Johan님이 허락하면 예약을 켠다.
+# 12월 18일 Johan님 허락으로 예약 켬: 필리핀 오전 9:17 (실패 시 9:47, 10:17 재시도, 12시간 간격 유지).
 on:
-  # schedule:
-  #   - cron: "17 1 * * *"
-  #   - cron: "47 1 * * *"
-  #   - cron: "17 2 * * *"
+  schedule:
+    - cron: "17 1 * * *"
+    - cron: "47 1 * * *"
+    - cron: "17 2 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
