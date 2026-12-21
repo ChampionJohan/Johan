@@ -2,6 +2,7 @@
 001
 001a-etsy-book1
 000a-promo-usa
+001c-amazon-book1-fb
 000b-promo-korea
 000c-promo-england
 002
