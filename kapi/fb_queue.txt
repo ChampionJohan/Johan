@@ -5,6 +5,7 @@
 000b-promo-korea
 000c-promo-england
 002
+006a-worldtrip-promo
 003
 004
 005
