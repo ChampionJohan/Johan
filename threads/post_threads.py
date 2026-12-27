@@ -65,9 +65,20 @@ def save_state(state):
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def loop_prefix():
+    # 글 폴더 옆에 loop_prefix.txt 가 있으면(예: kapi/loop_prefix.txt 에 "e"),
+    # 대기열이 비었을 때 그 접두어로 시작하는 글을 처음부터 다시 올린다 (에버그린 반복).
+    f = POSTS.parent / "loop_prefix.txt"
+    return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
 def pending(state):
     last = state.get("last_posted", "")
-    return [p for p in all_posts() if p.stem > last]
+    queue = [p for p in all_posts() if p.stem > last]
+    prefix = loop_prefix()
+    if not queue and prefix:
+        queue = [p for p in all_posts() if p.stem.startswith(prefix)]
+    return queue
 
 
 def find_post(name):

@@ -59,8 +59,20 @@ def queue():
     return names
 
 
+def loop_prefix():
+    # kapi/loop_prefix.txt 에 접두어(예: "e")가 있으면, 대기열이 다 돌았을 때 그 글들을 처음부터 다시 올린다.
+    f = ROOT / "kapi" / "loop_prefix.txt"
+    return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
 def pending(state):
-    return [n for n in queue() if n not in state.get("posted", [])]
+    p = [n for n in queue() if n not in state.get("posted", [])]
+    prefix = loop_prefix()
+    if not p and prefix:
+        # 에버그린 글을 '올린 목록'에서 빼서 다시 돌린다 (state 는 게시할 때 저장된다)
+        state["posted"] = [n for n in state.get("posted", []) if not n.startswith(prefix)]
+        p = [n for n in queue() if n not in state["posted"]]
+    return p
 
 
 def text_of(name):
