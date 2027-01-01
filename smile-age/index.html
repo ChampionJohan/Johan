@@ -62,9 +62,10 @@ input[type=range]{width:100%}
 .lv{position:absolute;left:0;right:0;top:0;padding:8px 10px;text-align:center;background:rgba(232,89,12,.92);color:#fff;font-weight:700;font-size:13px;display:none}
 .count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
 .count.big{font-size:44px}
-.fun{position:absolute;right:4px;top:44px;width:20%;text-align:center;display:none;pointer-events:none;animation:sheepMove 14s ease-in-out infinite}
-@keyframes sheepMove{0%{right:4px;top:44px;opacity:0;transform:scale(.8)}12%{opacity:1}25%{right:72%;top:44px;opacity:0;transform:scale(.7)}37%{opacity:1}50%{right:72%;top:62%;opacity:0;transform:scale(1.2)}62%{opacity:1}75%{right:4px;top:62%;opacity:0;transform:scale(.85)}87%{opacity:1}100%{right:4px;top:44px;opacity:0;transform:scale(.8)}}
-.fun svg{width:48px;height:48px}
+.fun{position:absolute;right:4px;top:44px;width:20%;text-align:center;display:none;pointer-events:none;animation:sheepMove 12s steps(1,end) infinite}
+@keyframes sheepMove{0%,20%{right:4px;top:44px;opacity:1;transform:rotate(-8deg) scale(1)}25%,45%{right:78%;top:44px;opacity:1;transform:rotate(8deg) scale(.85)}50%,70%{right:78%;top:68%;opacity:1;transform:rotate(-10deg) scale(1.1)}75%,95%{right:4px;top:68%;opacity:1;transform:rotate(10deg) scale(.9)}100%{right:4px;top:44px;opacity:1;transform:rotate(-8deg) scale(1)}}
+.fun svg,.fun img{animation:sheepDance .45s ease-in-out infinite alternate}
+@keyframes sheepDance{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-14px) rotate(12deg)}}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
 .fun .em.a1{animation:wob .45s ease-in-out infinite alternate}
@@ -159,10 +160,10 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
   </div>
   <div class="row" style="margin-bottom:8px">
     <button class="btn" id="startBtn" style="flex:2">▶ 시작</button>
-    <button class="btn alt" id="photoBtn" style="flex:1">📸 사진 찍기</button>
+    <button class="btn alt" id="modeCam" style="flex:1;font-size:13px;padding:10px 4px">📷 카메라</button>
   </div>
   <div class="row" style="margin-bottom:8px">
-    <button class="btn alt" id="modeCam">📷 카메라 모드</button>
+    <button class="btn alt" id="photoBtn" style="font-size:20px;padding:18px">📸 사진 찍기</button>
   </div>
   <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
   <div class="msg" id="photoMsg"></div>
@@ -483,7 +484,7 @@ function updateFunny(stage, idx, el) {
   box.className = 'fun' + (stage.type === 'laugh' ? ' big' : '');
   if (key !== funnyKey) {
     funnyKey = key;
-    $('funEm').innerHTML = (function(v){ var base = '<svg width="110" height="110" viewBox="0 0 120 120"><g fill="#fff" stroke="#d8c9b8" stroke-width="2"><circle cx="30" cy="45" r="16"/><circle cx="48" cy="30" r="18"/><circle cx="72" cy="30" r="18"/><circle cx="90" cy="45" r="16"/><circle cx="60" cy="24" r="16"/></g><ellipse cx="22" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(-25 22 62)"/><ellipse cx="98" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(25 98 62)"/><ellipse cx="60" cy="68" rx="34" ry="36" fill="#fff7ea" stroke="#8a6d4a" stroke-width="2.5"/><path d="M38 62 Q46 54 54 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><path d="M66 62 Q74 54 82 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="38" cy="78" rx="8" ry="5" fill="#ffb3c1"/><ellipse cx="82" cy="78" rx="8" ry="5" fill="#ffb3c1"/><path d="M42 82 Q60 100 78 82 Q60 90 42 82" fill="#7a2e2e"/><ellipse cx="56" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/><ellipse cx="64" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/></svg>';
+    $('funEm').innerHTML = (function(v){ var base = '<img src="./img/sheep.webp" style="width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid #fff">';
   if(v%3===1) base=base.replace('M38 62 Q46 54 54 62','M38 60 Q46 68 54 60').replace('M66 62 Q74 54 82 62','M66 60 Q74 68 82 60');
   if(v%3===2) base=base.replace('M42 82 Q60 100 78 82 Q60 90 42 82','M48 84 Q60 96 72 84 Q60 90 48 84');
   return base; })(i);
@@ -518,6 +519,9 @@ function currentTheme() {
 function drawSeasonFx(W, H, t) {
   const th = currentTheme();
   ctx.save();
+  const tint={spring:'rgba(255,182,213,.28)',summer:'rgba(255,212,59,.25)',autumn:'rgba(240,140,0,.30)',winter:'rgba(150,200,255,.32)'}[th];
+  ctx.fillStyle=tint; ctx.fillRect(0,0,W,H);
+  document.body.style.background={spring:'linear-gradient(#ffe3ee,#d3f9d8)',summer:'linear-gradient(#fff3bf,#a5d8ff)',autumn:'linear-gradient(#ffe8cc,#ffd8a8)',winter:'linear-gradient(#e7f5ff,#d0ebff)'}[th];
   if (th === 'summer') {
     ctx.translate(58, 58);
     ctx.fillStyle = 'rgba(255,212,59,.95)'; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.fill();
@@ -996,7 +1000,9 @@ function finish(st, ss) {
 
 
 let voiceAudio=null;
-function playVoice(name){ try{ if(voiceAudio){voiceAudio.pause();} voiceAudio=new Audio('./voice/'+name+'.mp3'); voiceAudio.play().catch(()=>{}); }catch(e){} }
+const voiceCache={};
+['stage1','stage2','stage3','count1','count2','count3','done','kimchi'].forEach(n=>{ voiceCache[n]=new Audio('./voice/'+n+'.mp3'); voiceCache[n].preload='auto'; });
+function playVoice(name){ try{ const a=voiceCache[name]||new Audio('./voice/'+name+'.mp3'); a.pause(); a.currentTime=0; a.play().catch(()=>{}); }catch(e){} }
 function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.05; u.pitch=1.0; u.volume=1;
   const vs=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.startsWith('ko')); if(vs.length) u.voice=vs[0];
   speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);}catch(e){} }
@@ -1017,7 +1023,7 @@ async function sharePhoto(src){
 }
 function renderGallery() {
   const ph = S.photos || [];
-  $('gallery').innerHTML = ph.map((x, i) => '<div class="ph"><img src="' + x.src + '" alt="smile photo"><div class="dt">' + x.date + '</div><button class="x" data-del="' + i + '">✕</button><button data-share="' + i + '" style="position:absolute;left:4px;bottom:24px;background:#e8590c;color:#fff;border:0;border-radius:8px;padding:5px 9px;font-weight:800">📤 공유</button></div>').join('');
+  $('gallery').innerHTML = ph.map((x, i) => '<div class="ph"><img src="' + x.src + '" alt="smile photo"><div class="dt">' + x.date + '</div><button class="x" data-del="' + i + '">✕</button><button data-share="' + i + '" style="position:absolute;left:4px;bottom:24px;background:#e8590c;color:#fff;border:0;border-radius:8px;padding:3px 7px;font-size:12px;font-weight:800">📤 공유</button></div>').join('');
   $('galMsg').textContent = ph.length ? '사진의 📤 공유를 누르면 카카오톡·인스타 등으로 보낼 수 있어요. ✕는 삭제입니다.' : '아직 사진이 없어요. 웃기 탭에서 첫 스마일 사진을 찍어 보세요!';
   document.querySelectorAll('[data-share]').forEach(b => b.onclick = () => sharePhoto(S.photos[Number(b.dataset.share)].src));
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.photos.splice(Number(b.dataset.del), 1); save(S); renderGallery(); });
@@ -1029,6 +1035,9 @@ function addPhoto(canvas, mirror) {
   x.filter = 'brightness(1.12) saturate(1.25) contrast(1.05)';
   x.drawImage(canvas, 0, 0, c.width, c.height);
   x.filter = 'none'; x.setTransform(1,0,0,1,0,0);
+  try { const id=x.getImageData(0,0,c.width,c.height), d=id.data;
+    for(let i=0;i<d.length;i+=4){ for(let j=0;j<3;j++){ d[i+j]=Math.round(d[i+j]/42)*42; } }
+    x.putImageData(id,0,0); } catch(e){}
   const bh = Math.round(c.height * 0.14);
   x.fillStyle = 'rgba(232,89,12,.92)'; x.fillRect(0, c.height - bh, W, bh);
   x.fillStyle = '#fff'; x.textAlign = 'center';
