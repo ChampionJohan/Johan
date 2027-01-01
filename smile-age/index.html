@@ -60,8 +60,8 @@ input[type=range]{width:100%}
 .msg{font-size:13px;color:var(--sub);margin:6px 0}
 .warn{background:#fff0f0;border:1px solid #ffc9c9;color:#a61e1e;border-radius:10px;padding:8px 10px;font-size:13px}
 .lv{position:absolute;left:0;right:0;top:0;padding:8px 10px;text-align:center;background:rgba(232,89,12,.92);color:#fff;font-weight:700;font-size:13px;display:none}
-.count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:56px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
-.count.big{font-size:110px}
+.count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
+.count.big{font-size:44px}
 .fun{position:absolute;right:6px;top:46px;width:46%;text-align:center;display:none;pointer-events:none}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
@@ -114,6 +114,9 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
       <div class="msg">웃어서 쌓는 점수입니다. 건강 측정이 아닙니다.</div>
     </div>
   </div>
+  <button class="btn" id="goSession">😁 웃기 시작</button>
+  <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 웃음통장 카드 공유하기</button>
+  <div class="msg" id="shareMsg"></div>
   <div class="card" id="lvCard">
     <h2>내 레벨</h2>
     <div class="lvrow"><div class="lvic" id="lvIcon">🙂</div><div style="flex:1"><div style="font-weight:800;font-size:17px" id="lvName">Lv 1</div><div class="bar"><i id="lvBar"></i></div><div class="sub" id="lvNext"></div></div></div>
@@ -129,11 +132,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
       <div><b id="bonusPct">+0%</b><span class="sub">연속 보너스</span></div>
     </div>
   </div>
-  <button class="btn" id="goSession">😁 웃기 시작</button>
-  <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 웃음통장 카드 공유하기</button>
-  <div class="msg" id="shareMsg"></div>
   <div class="card"><h2>내 스마일 갤러리</h2><div class="gal" id="gallery"></div><div class="msg" id="galMsg"></div></div>
-  <div class="card"><h2>웃으면 몸에서 일어나는 일</h2><div id="hormoneHome"></div></div>
 </section>
 
 <!-- Session -->
@@ -155,13 +154,15 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <div class="bar"><i id="barMatch"></i></div>
     <div class="row" style="align-items:center"><div>세션 점수 <b id="gScore">0</b> / <span id="gCap">100</span></div><div style="text-align:right" class="sub" id="gLaugh"></div></div>
   </div>
-  <button class="btn" id="startBtn" style="margin-bottom:8px">▶ 시작</button>
+  <div class="row" style="margin-bottom:8px">
+    <button class="btn" id="startBtn" style="flex:2">▶ 시작</button>
+    <button class="btn alt" id="photoBtn" style="flex:1">📸 사진 찍기</button>
+  </div>
   <div class="row" style="margin-bottom:8px">
     <button class="btn alt" id="modeCam">📷 카메라 모드</button>
     <button class="btn alt" id="modeDemo">🎛 데모 모드</button>
   </div>
   <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
-  <button class="btn alt" id="photoBtn" style="margin-bottom:8px">📸 스마일 사진 찍기</button>
   <div class="msg" id="photoMsg"></div>
   <div class="msg" id="modeMsg">모드를 고르고 시작을 누르세요. 카메라 영상은 기기 안에서만 처리됩니다.</div>
   <div class="card" id="demoCtl" style="display:none">
@@ -394,13 +395,13 @@ function refreshHome() {
   $('todayCredit').textContent = d.credits;
   $('capCredit').textContent = CONFIG.dailyCreditCap;
   $('barCredit').style.width = (100 * d.credits / CONFIG.dailyCreditCap) + '%';
-  $('sessCnt').textContent = d.sessions + '/' + CONFIG.dailySessionLimit;
+  $('sessCnt').textContent = d.sessions + '회';
   $('streak').textContent = S.streak + '일';
   $('bonusPct').textContent = '+' + Math.round(bonus * 100) + '%';
   $('shopCredit').textContent = S.totalCredits;
   ['children', 'global', 'seniors'].forEach(k => { $('d-' + k).textContent = S.donated[k] || 0; });
   document.querySelectorAll('[data-d]').forEach(b => { b.disabled = S.totalCredits < Number(b.dataset.n); });
-  $('hormoneHome').innerHTML = hormoneHTML();
+  
 }
 function show(v) {
   document.querySelectorAll('.view').forEach(e => e.classList.remove('on'));
@@ -470,7 +471,7 @@ function updateFunny(stage, idx, el) {
   box.className = 'fun' + (stage.type === 'laugh' ? ' big' : '');
   if (key !== funnyKey) {
     funnyKey = key;
-    $('funEm').textContent = set[i][0];
+    $('funEm').innerHTML = '<svg width="110" height="110" viewBox="0 0 120 120"><g fill="#fff" stroke="#d8c9b8" stroke-width="2"><circle cx="30" cy="45" r="16"/><circle cx="48" cy="30" r="18"/><circle cx="72" cy="30" r="18"/><circle cx="90" cy="45" r="16"/><circle cx="60" cy="24" r="16"/></g><ellipse cx="22" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(-25 22 62)"/><ellipse cx="98" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(25 98 62)"/><ellipse cx="60" cy="68" rx="34" ry="36" fill="#fff7ea" stroke="#8a6d4a" stroke-width="2.5"/><path d="M38 62 Q46 54 54 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><path d="M66 62 Q74 54 82 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="38" cy="78" rx="8" ry="5" fill="#ffb3c1"/><ellipse cx="82" cy="78" rx="8" ry="5" fill="#ffb3c1"/><path d="M42 82 Q60 100 78 82 Q60 90 42 82" fill="#7a2e2e"/><ellipse cx="56" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/><ellipse cx="64" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/></svg>';
     $('funEm').className = 'em a' + (i % 3 + 1);
     $('funCap').textContent = set[i][1];
   }
@@ -829,8 +830,8 @@ function updateGauges(r, st, timeLeft) {
   $('gScore').textContent = Math.floor(st.score);
   $('gTime').textContent = Math.max(0, Math.ceil(timeLeft));
   let t = '<span class="pill">대기 중</span>';
-  if (r.laughActive) t = '<span class="pill l">Big laugh 🤣</span>';
-  else if (r.match >= CONFIG.matchThreshold && r.real) t = '<span class="pill s">Genuine smile ✨</span>';
+  if (r.laughActive) t = '<span class="pill l">큰 웃음 🤣</span>';
+  else if (r.match >= CONFIG.matchThreshold && r.real) t = '<span class="pill s">진짜 웃음 ✨</span>';
   else if (r.match >= CONFIG.matchThreshold) t = '<span class="pill r">Smile 🙂</span>';
   $('gType').innerHTML = t;
   $('gLaugh').textContent = st.laughTime > 0 ? '웃음 연속 ' + st.laughTime.toFixed(1) + '초' : '';
@@ -1013,30 +1014,31 @@ function readCam(now) {
   if (Math.abs(ratio - 0.5) > 0.15) camTurnedOut = true;
 }
 async function enableCam() {
-  $('modeMsg').textContent = '카메라 모드 준비 중...';
+  demoChosen = false;
+  $('modeMsg').textContent = '카메라를 켜는 중입니다. 허용을 눌러 주세요.';
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('이 기기에서는 카메라를 쓸 수 없습니다.');
-    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-    const v = $('video'); v.srcObject = camStream; await v.play();
-    // MediaPipe is served from this app, not a CDN. Three reasons: the app keeps
-    // working with no network once installed, nothing about the user's session
-    // is revealed to a third-party host by the request itself, and the version
-    // can never shift under us. See vendor/mediapipe/VERSION.txt for provenance.
-    const vision = await import('./vendor/mediapipe/vision_bundle.mjs');
-    const fileset = await vision.FilesetResolver.forVisionTasks('./vendor/mediapipe/wasm');
-    landmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
-      baseOptions: { modelAssetPath: './models/face_landmarker.task' },
-      runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true
-    });
-    mode = 'cam'; v.style.display = 'block';
-    $('demoCtl').style.display = 'none';
-    $('modeMsg').textContent = '카메라 모드 준비 완료. 얼굴을 가운데 맞추고 시작을 누르세요. 영상은 기기 안에서만 처리됩니다.';
+    if (!camStream) camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    const v = $('video'); v.srcObject = camStream; v.style.display = 'block'; await v.play();
+    mode = 'cam'; $('demoCtl').style.display = 'none';
+    $('modeMsg').textContent = '카메라가 켜졌습니다. 얼굴 인식 준비 중...';
+    (function preview(){ if (mode === 'cam' && !running) { drawScene(0); requestAnimationFrame(preview); } })();
+    if (!landmarker) {
+      const vision = await import('./vendor/mediapipe/vision_bundle.mjs');
+      const fileset = await vision.FilesetResolver.forVisionTasks('./vendor/mediapipe/wasm');
+      landmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath: './models/face_landmarker.task' },
+        runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true
+      });
+    }
+    $('modeMsg').textContent = '카메라 준비 완료. 얼굴을 가운데 맞추고 시작을 누르세요.';
   } catch (e) {
-    if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-    landmarker = null; setDemo();
-    // Face tracking is bundled with the app, so a failure here is almost always
-    // the camera itself: permission denied, no camera, or an insecure origin.
-    $('modeMsg').innerHTML = '<div class="warn">카메라를 켜지 못해 데모 모드로 바꿨습니다. (' + (e && e.message ? e.message : '카메라 권한이 거부됐습니다') + ')<br>브라우저 주소창 왼쪽 자물쇠에서 카메라를 허용한 뒤 카메라 모드를 다시 눌러 주세요.</div>';
+    if (mode === 'cam' && camStream) {
+      $('modeMsg').innerHTML = '<div class="warn">카메라는 켜졌지만 얼굴 인식 준비에 실패했습니다. (' + (e && e.message ? e.message : '') + ') 카메라 모드를 다시 눌러 주세요.</div>';
+    } else {
+      landmarker = null; setDemo();
+      $('modeMsg').innerHTML = '<div class="warn">카메라를 켜지 못했습니다. (' + (e && e.message ? e.message : '카메라 권한이 거부됐습니다') + ')<br>카메라 허용을 누른 뒤 카메라 모드를 다시 눌러 주세요.</div>';
+    }
   }
 }
 function setDemo() {
