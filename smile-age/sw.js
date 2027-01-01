@@ -8,7 +8,7 @@
 
    Everything here is same-origin; the app makes no third-party requests. */
 
-const SHELL_CACHE = "smilebank-shell-v40";
+const SHELL_CACHE = "smilebank-shell-v41";
 const VISION_CACHE = "smilebank-vision-v1";
 const KEEP = [SHELL_CACHE, VISION_CACHE];
 

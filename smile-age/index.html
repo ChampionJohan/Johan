@@ -122,15 +122,84 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <h2>내 나이</h2>
     <div class="big" id="ageTotal">–</div>
     <div class="sub" id="ageSub"></div>
-    <div class="msg">웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!</div>
+    <div class="msg">웃을 때마다 나의 나이가 줄어 들어요! 90일 챌린지 도전하세요!</div>
   </div>
   <div class="card">
-    <h2>30일 챌린지 · 5년 젊어지기</h2>
+    <h2 id="chalTitle">90일 챌린지 · 30일씩 3시즌</h2>
     <div id="chalToday" style="font-size:20px;font-weight:800">오늘 출첵 ○ ○ ○</div>
     <div class="sub" id="chalSub"></div>
     <div class="bar"><i id="chalBar"></i></div>
     <div id="chalGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px"></div>
     <div class="msg">하루 3회 웃음 출첵 = 0.17세 젊어져요. 30일 × 3회 = 90회, 총 5년 젊어집니다!</div>
+  </div>
+
+  <div class="card" id="v44Card">
+    <h2>🐑 어린양 성장</h2>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div id="lambIcon" style="font-size:64px;line-height:1">🐑</div>
+      <div style="flex:1"><div id="lambName" style="font-weight:800;font-size:17px"></div>
+      <div class="sub" id="lambSub"></div><div class="bar"><i id="lambBar"></i></div></div>
+    </div>
+    <div class="msg" id="seasonInfo"></div>
+    <div class="msg" id="weekInfo"></div>
+    <div class="msg" id="blanketInfo"></div>
+    <button class="btn alt" id="blanketBtn" style="margin-top:6px">🧶 양털 담요로 빠진 날 메우기</button>
+  </div>
+  <div class="card">
+    <h2>🐑🐑 양떼 챌린지</h2>
+    <div class="sub">단톡방에서 같이 해요. 카메라는 늘 한 사람만 비춥니다.</div>
+    <div class="row" style="margin-top:8px;align-items:center">
+      <input id="flockName" type="text" maxlength="30" placeholder="양떼 이름 (예: 우리 가족 양떼)" style="flex:2;padding:12px;font-size:16px;border:1px solid #e5d9c5;border-radius:10px">
+      <button class="btn alt" id="flockSave" style="flex:1">저장</button>
+    </div>
+    <div class="msg" id="flockInfo"></div>
+    <button class="btn alt" id="flockShareBtn">📤 양떼 출석 카드 공유하기</button>
+  </div>
+  <div class="card">
+    <h2>🏅 배지 8종</h2>
+    <div id="badgeGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center"></div>
+    <div class="msg">배지를 누르면 공유 이미지를 만들 수 있어요.</div>
+    <div class="row">
+      <button class="btn alt" id="certBtn">🎓 90일 수료증 (개인)</button>
+      <button class="btn alt" id="certFlockBtn">🎓 수료증 (양떼 단체)</button>
+    </div>
+    <div class="msg" id="certMsg"></div>
+  </div>
+  <div class="card">
+    <h2>💬 기분 · 의견 · 통계</h2>
+    <div class="sub">웃기 전 기분 (1탭)</div>
+    <div class="row" id="moodPre" style="margin:6px 0"></div>
+    <div class="msg" id="moodInfo"></div>
+    <textarea id="feedbackText" rows="3" placeholder="의견을 적어 주세요" style="width:100%;font:inherit;padding:11px;border:1px solid #e5d9c5;border-radius:12px"></textarea>
+    <button class="btn alt" id="feedbackBtn" style="margin-top:6px">📨 의견 보내기 (복사/공유)</button>
+    <label class="sub" style="display:block;margin-top:10px;font-size:14px;color:var(--ink)">
+      <input type="checkbox" id="statsConsent"> 익명 숫자 통계에 동의합니다 (세션 수·점수 같은 숫자만, 영상·사진은 절대 나가지 않아요)
+    </label>
+    <div class="msg" id="statsInfo"></div>
+  </div>
+  <div class="card">
+    <h2>⚙️ 설치 · 알림 · 언어 · 기록</h2>
+    <button class="btn alt" id="installBtn">📲 홈 화면에 설치하기</button>
+    <div class="msg" id="installMsg">아이폰은 공유 버튼 → “홈 화면에 추가”를 눌러 주세요.</div>
+    <div class="sub" style="margin-top:8px">하루 3번 알림 시간</div>
+    <div class="row" style="margin:6px 0">
+      <input type="time" id="noti1" value="09:00" style="flex:1;padding:10px;border:1px solid #e5d9c5;border-radius:10px;font:inherit">
+      <input type="time" id="noti2" value="13:00" style="flex:1;padding:10px;border:1px solid #e5d9c5;border-radius:10px;font:inherit">
+      <input type="time" id="noti3" value="19:00" style="flex:1;padding:10px;border:1px solid #e5d9c5;border-radius:10px;font:inherit">
+    </div>
+    <button class="btn alt" id="notiBtn">🔔 알림 켜기</button>
+    <div class="msg" id="notiMsg"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn alt" id="langKo">한국어</button>
+      <button class="btn alt" id="langEn">English</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn alt" id="exportBtn">⬇️ 진행 기록 내보내기</button>
+      <button class="btn alt" id="importBtn">⬆️ 불러오기</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    <div class="msg" id="dataMsg">진행 기록은 이 기기 안에만 저장됩니다. 내보내기 파일에는 사진이 들어가지 않습니다.</div>
+    <div class="msg">앱 안 양떼(초대 링크·목장 화면·응원)는 베타 1기 뒤에 작은 서버와 함께 열립니다.</div>
   </div>
   <button class="btn" id="goSession">😁 웃기 시작</button>
   <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 나이 카드 공유하기</button>
@@ -190,6 +259,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <section class="view" id="v-result">
   <div class="card" id="resultBox"></div>
   <div class="row"><button class="btn alt" id="toHome">🏠 홈</button><button class="btn" id="again">다시 도전</button></div>
+  <div class="card"><h2>웃은 뒤 기분 (1탭)</h2><div class="row" id="moodPost"></div><div class="msg" id="moodPostInfo"></div></div>
   <div class="card" style="margin-bottom:120px"><h2>오늘의 말씀</h2><div id="hormoneRes"></div></div>
 </section>
 
@@ -207,11 +277,11 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
       &nbsp;&nbsp;· 3단계 박장대소 30초<br>
       4. 입만 웃으면 0점, 눈까지 웃어야 통과!<br>
       5. 하루 3회 출첵 = 0.17세 젊어져요.<br>
-      6. 30일 × 3회 = 90회, 총 5년 젊어집니다.<br>
-      7. 3일 동안 출첵을 안 하면 처음부터 다시 시작합니다.<br>
+      6. 90일은 30일씩 3시즌입니다. 시즌마다 새로운 것이 얹어집니다.<br>
+      7. 빠진 날은 1주에 1개 쌓이는 양털 담요로 메울 수 있습니다. 처음부터 다시 하지 않습니다.<br>
       8. 사진 찍기는 찰칵 소리와 함께 갤러리에 저장돼요. 나중에 갤러리에서 공유하세요.<br><br>
       웃으면 복이 와요! 😄<br><br>
-      · 카메라는 기기 안에서만 처리되고 영상은 전송되지 않습니다.<br>
+      · 카메라와 마이크 소리 크기는 기기 안에서만 처리되고, 영상·사진·소리는 전송·녹음되지 않습니다.<br>
       · 나이 줄어듦은 재미 게임 점수입니다. 실제 나이·건강 측정이 아닙니다.
     </div>
     <button class="btn alt" id="resetBtn" style="margin-top:10px">내 데이터 초기화</button>
@@ -432,7 +502,7 @@ function show(v) {
   if (v === 'home' || v === 'shop') refreshHome();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
-$('chalReset').onclick = () => { if (!confirm('30일 챌린지를 처음부터 다시 시작할까요? 출석 기록이 지워집니다.')) return; S.days = {}; S.challengeStart = today(); S.reducedDays = 0; save(S); refreshHome(); alert('새로 시작합니다! 오늘부터 1일차입니다. 화이팅!'); };
+$('chalReset').onclick = () => { if (!confirm('90일 챌린지를 처음부터 다시 시작할까요? 출석 기록이 지워집니다.')) return; S.days = {}; S.challengeStart = today(); S.reducedDays = 0; save(S); refreshHome(); alert('새로 시작합니다! 오늘부터 1일차입니다. 화이팅!'); };
 $('ageSave').onclick = () => { const a = Number($('ageInput').value); if (!a || a < 5 || a > 120) { $('ageMsg').textContent = '나이를 숫자로 입력해 주세요.'; return; } S.age = a; save(S); $('ageMsg').textContent = '저장됐어요. 이제 웃기 시작을 눌러 보세요!'; ageHTML(); };
 $('goSession').onclick = () => show('session');
 $('toHome').onclick = () => show('home');
@@ -987,7 +1057,7 @@ function finish(st, ss) {
   S.totalScore += sessionScore;
   S.totalCredits += earned;
   const passedCount = ss.results.filter(r => r === true).length;
-  const xpGain = xpForSession(passedCount, ss.outcome === 'done');
+  const xpGain = sessionScore; if (window.__v44Finish) window.__v44Finish(sessionScore, ss);
   const oldLv = levelFor(S.xp || 0).cur;
   S.xp = (S.xp || 0) + xpGain;
   const newLv = levelFor(S.xp).cur;
@@ -1117,7 +1187,7 @@ async function enableCam() {
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('이 기기에서는 카메라를 쓸 수 없습니다.');
     if (!camStream) camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
-    try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const src=ac.createMediaStreamSource(camStream); const an=ac.createAnalyser(); an.fftSize=512; src.connect(an); const buf=new Uint8Array(an.frequencyBinCount); (function loop(){ an.getByteTimeDomainData(buf); let m=0; for(const x of buf) m=Math.max(m,Math.abs(x-128)); const pct=Math.min(100,m/128*300); const bar=$('micBar'); if(bar){bar.style.display='block'; $('micFill').style.width=pct+'%';} requestAnimationFrame(loop); })(); }catch(e){}
+    try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const src=ac.createMediaStreamSource(camStream); const an=ac.createAnalyser(); an.fftSize=512; src.connect(an); const buf=new Uint8Array(an.frequencyBinCount); (function loop(){ an.getByteTimeDomainData(buf); let m=0; for(const x of buf) m=Math.max(m,Math.abs(x-128)); const pct=Math.min(100,m/128*300); const bar=$('micBar'); if(bar){bar.style.display=window.__micAllowed?'block':'none'; $('micFill').style.width=pct+'%'; window.__micPct=pct;} requestAnimationFrame(loop); })(); }catch(e){}
     const v = $('video'); v.srcObject = camStream; v.style.display = 'block'; await v.play();
     mode = 'cam'; $('demoCtl').style.display = 'none';
     $('modeMsg').textContent = '카메라가 켜졌습니다. 얼굴 인식 준비 중...';
@@ -1229,6 +1299,343 @@ $('shareBtn').onclick = async () => {
   a.href = URL.createObjectURL(blob); a.download = 'smile-bank-card.png'; a.click();
   $('shareMsg').textContent = '카드 이미지를 저장했어요. 원하는 곳에 올려 주세요!';
 };
+
+// ================= v44: 90일 3시즌 =================
+const V44_SEASONS = [
+  { name:'시즌 1 · 미소 기초', desc:'통과 기준과 눈 점수가 화면에 보여요.' },
+  { name:'시즌 2 · 양 동작과 소리', desc:'양 동작 4가지(인사·전화·박수·사자 웃음)와 웃음 소리 막대가 열려요.' },
+  { name:'시즌 3 · 양떼와 수료 준비', desc:'양떼 응원 문구와 수료 준비가 얹어져요.' }
+];
+const V44_SHEEP_ACTS = [['👋','인사해요! 따라 웃어요'],['📞','전화 왔어요! 여보세요~'],['👏','박수! 손뼉 치며 웃어요'],['🦁','사자처럼 크게 웃어요!']];
+const V44_GROWTH = [ // [fromLevel, icon, name, scale]
+  [1,'🐑','아기 어린양',0.8],[7,'🐑','웃는 어린양',0.95],[14,'🐑🌸','꽃 어린양',1.05],[22,'🐑💃','춤추는 어린양',1.15],[30,'👑🐑','황금 어린양',1.3]
+];
+function v44() {
+  if (!S.v44) S.v44 = {};
+  const v = S.v44;
+  if (v.lambXp === undefined) v.lambXp = S.totalScore || 0;
+  if (v.blankets === undefined) v.blankets = 0;
+  if (!v.blanketWeeks) v.blanketWeeks = [];
+  if (!v.blanketDays) v.blanketDays = {};
+  if (!v.mood) v.mood = {};
+  if (!v.stats) v.stats = { sessions:0, score:0, laughSec:0 };
+  if (v.flockName === undefined) v.flockName = '';
+  if (v.lang === undefined) v.lang = 'ko';
+  if (!v.notiTimes) v.notiTimes = ['09:00','13:00','19:00'];
+  if (v.notiOn === undefined) v.notiOn = false;
+  if (v.statsConsent === undefined) v.statsConsent = false;
+  return v;
+}
+function v44DayNum() {
+  if (!S.challengeStart) { S.challengeStart = today(); save(S); }
+  return Math.max(1, Math.floor((new Date(today()) - new Date(S.challengeStart)) / 86400000) + 1);
+}
+function v44Season() { const d = Math.min(90, v44DayNum()); return { day:d, rawDay:v44DayNum(), season:Math.floor((d-1)/30)+1, seasonDay:((d-1)%30)+1, week:Math.floor((((d-1)%30))/7)+1 }; }
+function v44Level(xp) { return Math.min(30, Math.floor((xp||0)/100)+1); }
+function v44Growth(lv) { let g = V44_GROWTH[0]; for (const x of V44_GROWTH) if (lv >= x[0]) g = x; return g; }
+function v44Attended(key) { return ((S.days[key] && S.days[key].sessions) || 0) > 0 || !!v44().blanketDays[key]; }
+function v44AttendanceDays() {
+  if (!S.challengeStart) return 0;
+  const start = new Date(S.challengeStart); let n = 0;
+  for (let i=0;i<90;i++){ const dt=new Date(start); dt.setDate(dt.getDate()+i); if (v44Attended(ymd(dt))) n++; }
+  return n;
+}
+function v44WeekKey(d) { const x=new Date(d); const day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); return ymd(x); }
+function v44GrantBlanket() {
+  const v=v44(), wk=v44WeekKey(new Date());
+  if (!v.blanketWeeks.includes(wk)) { v.blanketWeeks.push(wk); v.blankets=Math.min(3,(v.blankets||0)+1); save(S); }
+}
+function v44MissedDays() {
+  if (!S.challengeStart) return [];
+  const out=[], start=new Date(S.challengeStart), t=new Date(today());
+  for (let dt=new Date(start); dt<t; dt.setDate(dt.getDate()+1)) { const k=ymd(dt); if (!v44Attended(k)) out.push(k); }
+  return out;
+}
+// weekly settings: pass threshold rises gently; stage pass seconds by week
+function v44Weekly() {
+  const s=v44Season();
+  const threshold = 65 + (s.season-1)*5 + (s.week-1)*2; // S1 65..73, S2 70..78, S3 75..83
+  return { season:s.season, week:s.week, threshold:Math.min(85,threshold),
+           pass1: 4 + s.week, pass2: 2 + s.week }; // of 15s each
+}
+function v44ApplyWeekly() {
+  const w=v44Weekly();
+  CONFIG.matchThreshold = w.threshold;
+  STAGES[0].pass = w.pass1; STAGES[1].pass = w.pass2;
+  return w;
+}
+// no more 3-day reset: blanket instead
+function checkReset3Days() {
+  v44GrantBlanket();
+  const missed=v44MissedDays(), v=v44();
+  if (missed.length && v.encourageDate !== today()) { v.encourageDate=today(); save(S);
+    setTimeout(()=>alert('다시 오셨네요! 😄 빠진 날 '+missed.length+'일은 양털 담요(🧶 '+v.blankets+'개)로 메울 수 있어요. 처음부터 다시 하지 않습니다.'),300); }
+}
+function ageHTML() {
+  const d=dayRec(), total=totalSessions(), younger=total*5/90, v=v44(), s=v44Season(), w=v44ApplyWeekly();
+  if (S.age) {
+    $('ageTotal').textContent = S.age+'세 → '+Math.max(5,S.age-younger).toFixed(2)+'세';
+    const lv=(d.sessions>=3?'😄 기뻐하는 어린양':d.sessions>=1?'🐑 웃는 어린양':'😢 슬픈 어린양 · 오늘 웃어 주세요');
+    $('ageSub').textContent = lv+' · 웃음으로 '+younger.toFixed(2)+'세 젊어졌어요 · 총 '+total+'회 웃음';
+    $('ageInput').value=S.age;
+  } else { $('ageTotal').textContent='나이를 입력해 주세요'; $('ageSub').textContent='나이만 입력하면 웃을 때마다 나이가 줄어듭니다.'; }
+  const t=Math.min(3,d.sessions);
+  $('chalToday').textContent='오늘 출첵 '+'● '.repeat(t)+'○ '.repeat(3-t)+'('+t+'/3)';
+  $('chalTitle').textContent='90일 챌린지 · '+V44_SEASONS[s.season-1].name;
+  $('chalSub').textContent='챌린지 '+s.day+'일차 / 90일 · 시즌 '+s.season+' '+s.seasonDay+'일차 · 출석 '+v44AttendanceDays()+'일 · 총 '+total+'회';
+  $('chalBar').style.width=Math.min(100,s.day/90*100)+'%';
+  const start=new Date(S.challengeStart); start.setDate(start.getDate()+(s.season-1)*30);
+  $('chalGrid').innerHTML=Array.from({length:30},(_,i)=>{
+    const dt=new Date(start); dt.setDate(dt.getDate()+i); const key=ymd(dt);
+    const n=Math.min(3,(S.days[key]&&S.days[key].sessions)||0);
+    const blanket=!!v.blanketDays[key], isToday=key===today();
+    const bg=blanket?'#e7f5ff':n>=3?'#ffe3c2':isToday?'#fff3e0':'#faf6ee';
+    const bd=isToday?'2px solid #e8590c':'1px solid #eee0cb';
+    const dots=blanket?'🧶':'●'.repeat(n)+'<span style="color:#ddd">●</span>'.repeat(3-n);
+    return '<div style="background:'+bg+';border:'+bd+';border-radius:10px;padding:6px 2px;text-align:center"><div style="font-size:11px;font-weight:800">'+((s.season-1)*30+i+1)+'일</div><div style="font-size:13px;color:#e8590c;letter-spacing:2px">'+dots+'</div></div>';
+  }).join('');
+  // lamb growth / level
+  const lv=v44Level(v.lambXp), g=v44Growth(lv), nextXp=lv>=30?null:lv*100;
+  $('lambIcon').textContent=g[1]; $('lambIcon').style.transform='scale('+g[3]+')';
+  $('lambName').textContent='Lv '+lv+' · '+g[2];
+  $('lambSub').textContent='경험치 '+v.lambXp+' XP'+(nextXp?' · 다음 레벨까지 '+(nextXp-v.lambXp)+' XP':' · 최고 레벨!')+' · 성장 단계는 레벨 1·7·14·22·30에서 바뀌어요';
+  $('lambBar').style.width=(lv>=30?100:((v.lambXp%100)))+'%';
+  $('seasonInfo').textContent=V44_SEASONS[s.season-1].name+' — '+V44_SEASONS[s.season-1].desc;
+  $('weekInfo').textContent='이번 주 설정: 시즌 '+s.season+' · '+s.week+'주차 · 통과 기준 일치도 '+w.threshold+'% · 1단계 '+w.pass1+'초 / 2단계 '+w.pass2+'초 유지'+(s.season===1?' · 눈 점수 표시 중':'');
+  const missed=v44MissedDays();
+  $('blanketInfo').textContent='🧶 양털 담요 '+v.blankets+'개 (1주에 1개, 최대 3개)'+(missed.length?' · 빠진 날 '+missed.length+'일':' · 빠진 날 없음');
+  $('blanketBtn').disabled = !(v.blankets>0 && missed.length);
+  // flock
+  if (document.activeElement!==$('flockName')) $('flockName').value=v.flockName||'';
+  $('flockInfo').textContent=(v.flockName?v.flockName+' · ':'')+'오늘 '+t+'/3 출석 · 챌린지 '+s.day+'일차';
+  v44Badges(); v44MoodUI(); v44StatsUI();
+}
+const V44_BADGES = [
+  ['🌱','첫 웃음',()=>totalSessions()>=1],
+  ['🔥','3일 출석',()=>v44AttendanceDays()>=3],
+  ['📅','7일 출석',()=>v44AttendanceDays()>=7],
+  ['🐑','시즌 1 완주',()=>v44AttendanceDays()>=30],
+  ['👀','눈웃음 고수',()=>(S.totalScore||0)>=1000],
+  ['🤣','박장대소',()=>(v44().stats.laughSec||0)>=300],
+  ['🧶','담요 사용',()=>Object.keys(v44().blanketDays).length>=1],
+  ['🏆','90일 수료',()=>v44AttendanceDays()>=90]
+];
+function v44Badges() {
+  $('badgeGrid').innerHTML=V44_BADGES.map((b,i)=>{
+    const got=b[2]();
+    return '<button data-badge="'+i+'" style="border:1px solid #eee0cb;border-radius:12px;padding:10px 2px;background:'+(got?'#fff3d6':'#faf6ee')+';opacity:'+(got?1:.45)+'"><div style="font-size:30px">'+b[0]+'</div><div style="font-size:12px;font-weight:700">'+b[1]+'</div><div style="font-size:11px;color:#7a6e5a">'+(got?'획득!':'아직')+'</div></button>';
+  }).join('');
+  document.querySelectorAll('[data-badge]').forEach(btn=>btn.onclick=()=>{
+    const b=V44_BADGES[Number(btn.dataset.badge)];
+    v44ShareCanvas(v44CardCanvas(b[0],b[1]+(b[2]()?' 배지 획득!':' 배지 도전 중'),['웃복 90일 챌린지','챌린지 '+v44Season().day+'일차 · 출석 '+v44AttendanceDays()+'일']),'utbok-badge.png');
+  });
+}
+function v44CardCanvas(icon,title,lines) {
+  const c=document.createElement('canvas'); c.width=1080; c.height=1350; const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1350); g.addColorStop(0,'#fff8db'); g.addColorStop(1,'#ffd8a8');
+  x.fillStyle=g; x.fillRect(0,0,1080,1350); x.strokeStyle='#e8590c'; x.lineWidth=14; x.strokeRect(36,36,1008,1278);
+  x.textAlign='center'; x.fillStyle='#2b2418'; x.font='170px sans-serif'; x.fillText(icon,540,300);
+  x.font='bold 76px sans-serif'; x.fillText(title,540,470);
+  x.font='46px sans-serif'; x.fillStyle='#7a6e5a';
+  lines.forEach((l,i)=>x.fillText(l,540,600+i*80));
+  x.font='38px sans-serif'; x.fillText('championjohan.github.io/Johan/smile-age',540,1240);
+  return c;
+}
+async function v44ShareCanvas(c,filename) {
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const file=new File([blob],filename,{type:'image/png'});
+  if (navigator.canShare&&navigator.canShare({files:[file]})) { try{ await navigator.share({files:[file],title:'웃복',text:'웃으면 복이 와요! 😄 https://championjohan.github.io/Johan/smile-age/'}); return; }catch(e){} }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click();
+}
+function shareCard() {
+  const v=v44(), s=v44Season(), d=dayRec(), t=Math.min(3,d.sessions);
+  const lines=[];
+  if (v.flockName) lines.push('🐑🐑 '+v.flockName);
+  lines.push('오늘 '+'●'.repeat(t)+'○'.repeat(3-t)+' '+t+'/3 출석');
+  lines.push('챌린지 '+s.day+'일차 / 90일 · '+V44_SEASONS[s.season-1].name);
+  const younger=totalSessions()*5/90;
+  lines.push(S.age?S.age+'세 → '+Math.max(5,S.age-younger).toFixed(2)+'세':'총 '+totalSessions()+'회 웃음');
+  lines.push('웃을 때마다 나의 나이가 줄어 들어요!');
+  return v44CardCanvas(v44Growth(v44Level(v.lambXp))[1],'웃복',lines);
+}
+// stage help / sheep acts / mic bar by season
+function setStage(i) {
+  const s=STAGES[i]; curStageKey=s.key; const season=v44Season().season, w=v44ApplyWeekly();
+  let help=s.help;
+  if (i===0) help='눈썹과 입 점선을 따라 웃어 보세요. 통과 기준 일치도 '+w.threshold+'%, '+s.seconds+'초 중 '+s.pass+'초 유지!';
+  if (i===1&&season>=2) { const act=V44_SHEEP_ACTS[(v44DayNum()-1)%4]; help='양 동작: '+act[0]+' '+act[1]+' '+s.seconds+'초 중 '+s.pass+'초 유지!'; }
+  if (i===2&&season>=2) help='박장대소! 웃음 소리 막대가 움직여요. 소리 크기는 기기 안에서만 봅니다.';
+  if (season===3) help+=' 🐑🐑 양떼가 응원해요!';
+  $('gStage').textContent='단계 '+(i+1)+'/'+STAGES.length+' · '+s.name;
+  const b=$('lvBox'); b.textContent=help; b.style.display='block';
+  b.style.background=s.type==='laugh'?'rgba(201,42,42,.92)':'rgba(232,89,12,.92)';
+  window.__micAllowed = (i===2&&season>=2);
+  if (!window.__micAllowed) $('micBar').style.display='none';
+  playVoice('stage'+(i+1));
+  const c=$('count'); c.style.display='block'; c.className='count'+(s.type==='laugh'?' big':'');
+}
+function updateGauges(r,st,timeLeft) {
+  $('gMatch').textContent=r.match; $('barMatch').style.width=r.match+'%';
+  $('gScore').textContent=Math.floor(st.score);
+  $('gTime').textContent=Math.max(0,Math.ceil(timeLeft));
+  let t='<span class="pill">대기 중</span>';
+  if (r.laughActive) t='<span class="pill l">큰 웃음 🤣</span>';
+  else if (r.match>=CONFIG.matchThreshold&&r.real) t='<span class="pill s">진짜 웃음 ✨</span>';
+  else if (r.match>=CONFIG.matchThreshold) t='<span class="pill r">Smile 🙂</span>';
+  if (v44Season().season===1) t+=' <span class="pill">눈 점수 '+Math.round(Math.min(100,sig.eye/CONFIG.targetEye*100))+'% · 기준 '+CONFIG.matchThreshold+'%</span>';
+  $('gType').innerHTML=t;
+  $('gLaugh').textContent=st.laughTime>0?'웃음 연속 '+st.laughTime.toFixed(1)+'초':'';
+}
+// finish hook: lamb XP = session score, stats only with consent counted locally
+window.__v44Finish=function(sessionScore,ss){
+  const v=v44(); v.lambXp=(v.lambXp||0)+sessionScore;
+  v.stats.laughSec=(v.stats.laughSec||0)+Math.round(ss.finaleHeld||0);
+  if (v.statsConsent) { v.stats.sessions=(v.stats.sessions||0)+1; v.stats.score=(v.stats.score||0)+sessionScore; }
+  save(S);
+};
+// mood 1-tap
+const V44_MOODS=[['😢','힘들어요'],['😐','그저 그래요'],['😊','좋아요'],['😄','아주 좋아요']];
+function v44MoodButtons(elId,kind){
+  $(elId).innerHTML=V44_MOODS.map((m,i)=>'<button class="btn alt" data-mood-'+kind+'="'+i+'" style="font-size:24px;padding:10px 2px">'+m[0]+'<div style="font-size:11px">'+m[1]+'</div></button>').join('');
+  document.querySelectorAll('[data-mood-'+kind+']').forEach(b=>b.onclick=()=>{
+    const v=v44(); if(!v.mood[today()]) v.mood[today()]={};
+    v.mood[today()][kind]=Number(b.dataset['mood'+kind[0].toUpperCase()+kind.slice(1)]); save(S); v44MoodUI();
+  });
+}
+function v44MoodUI(){
+  const m=v44().mood[today()]||{};
+  const name=i=>i===undefined?'아직':V44_MOODS[i][0]+' '+V44_MOODS[i][1];
+  $('moodInfo').textContent='오늘 웃기 전: '+name(m.pre)+' · 웃은 뒤: '+name(m.post);
+  const pi=$('moodPostInfo'); if(pi) pi.textContent='오늘 웃기 전: '+name(m.pre)+' → 웃은 뒤: '+name(m.post);
+}
+function v44StatsUI(){
+  const v=v44(); $('statsConsent').checked=!!v.statsConsent;
+  $('statsInfo').textContent=v.statsConsent?('동의함 · 이 기기에 숫자만 기록 중: 세션 '+v.stats.sessions+'회, 점수 '+v.stats.score+'점. 서버 전송은 아직 없습니다.'):'동의하지 않으면 통계 숫자를 기록하지 않습니다.';
+}
+// wire up v44 controls
+(function(){
+  v44(); v44GrantBlanket(); v44ApplyWeekly();
+  v44MoodButtons('moodPre','pre'); v44MoodButtons('moodPost','post');
+  $('blanketBtn').onclick=()=>{
+    const v=v44(), missed=v44MissedDays();
+    if(!v.blankets||!missed.length) return;
+    const day=missed[missed.length-1]; // most recent missed day first
+    if(!confirm(day+' 빠진 날을 양털 담요 1개로 메울까요?')) return;
+    v.blankets-=1; v.blanketDays[day]=true; save(S); refreshHome();
+    alert('🧶 '+day+' 출석으로 메웠어요!');
+  };
+  $('flockSave').onclick=()=>{ v44().flockName=$('flockName').value.trim(); save(S); refreshHome(); };
+  $('flockShareBtn').onclick=()=>v44ShareCanvas(shareCard(),'utbok-flock-card.png');
+  const cert=flock=>{
+    const done=v44AttendanceDays()>=90, v=v44();
+    const title=done?'90일 수료증':'90일 도전 중';
+    const lines=[flock?(v.flockName||'우리 양떼'):'개인 수료', '출석 '+v44AttendanceDays()+'일 / 90일 · 총 '+totalSessions()+'회 웃음',
+      'Lv '+v44Level(v.lambXp)+' · '+v44Growth(v44Level(v.lambXp))[2], done?'웃으면 복이 와요! 완주를 축하합니다 🎉':'완주하면 수료증이 완성됩니다'];
+    $('certMsg').textContent=done?'':'아직 90일 출석 전이라 “도전 중” 카드로 만들어요.';
+    v44ShareCanvas(v44CardCanvas(done?'🎓🐑':'🐑',title,lines),flock?'utbok-cert-flock.png':'utbok-cert.png');
+  };
+  $('certBtn').onclick=()=>cert(false); $('certFlockBtn').onclick=()=>cert(true);
+  $('feedbackBtn').onclick=async()=>{
+    const text=$('feedbackText').value.trim(); if(!text){ alert('의견을 적어 주세요.'); return; }
+    if(navigator.share){ try{ await navigator.share({title:'웃복 의견',text}); return; }catch(e){} }
+    try{ await navigator.clipboard.writeText(text); alert('의견을 복사했어요. 원하는 곳에 붙여넣어 보내 주세요.'); }
+    catch(e){ alert('복사에 실패했어요. 글을 길게 눌러 복사해 주세요.'); }
+  };
+  $('statsConsent').onchange=e=>{ v44().statsConsent=e.target.checked; save(S); v44StatsUI(); };
+  // install
+  let installPrompt=null;
+  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installPrompt=e; $('installMsg').textContent='설치 버튼을 누르면 홈 화면에 추가됩니다.'; });
+  $('installBtn').onclick=async()=>{
+    if(installPrompt){ installPrompt.prompt(); const r=await installPrompt.userChoice; $('installMsg').textContent=r.outcome==='accepted'?'설치했어요!':'설치를 취소했어요.'; installPrompt=null; }
+    else $('installMsg').textContent='아이폰: 공유 → “홈 화면에 추가”. 안드로이드: 브라우저 메뉴 → “앱 설치/홈 화면에 추가”.';
+  };
+  // notifications 3/day (while app/SW can run; no push server)
+  const v=v44();
+  ['noti1','noti2','noti3'].forEach((id,i)=>{ $(id).value=v.notiTimes[i]||$(id).value;
+    $(id).onchange=()=>{ v44().notiTimes[i]=$(id).value; save(S); }; });
+  $('notiBtn').onclick=async()=>{
+    if(!('Notification' in window)){ $('notiMsg').textContent='이 기기는 알림을 지원하지 않습니다.'; return; }
+    const perm=await Notification.requestPermission();
+    v44().notiOn=(perm==='granted'); save(S);
+    $('notiMsg').textContent=perm==='granted'?'알림 켰어요: '+v44().notiTimes.join(', ')+' (앱이 열려 있거나 설치된 상태에서 알려요)':'알림이 허용되지 않았습니다.';
+    if(perm==='granted'){ try{ new Notification('웃복 😄',{body:'웃으면 복이 와요! 오늘 출첵 하세요.'}); }catch(e){} }
+  };
+  setInterval(()=>{
+    const vv=v44(); if(!vv.notiOn||!('Notification' in window)||Notification.permission!=='granted') return;
+    const now=new Date(), hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    if(vv.notiTimes.includes(hm)&&vv.lastNoti!==today()+hm&&Math.min(3,dayRec().sessions)<3){
+      vv.lastNoti=today()+hm; save(S);
+      if(navigator.serviceWorker&&navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(r=>r.showNotification('웃복 😄',{body:'오늘 '+Math.min(3,dayRec().sessions)+'/3 출석. 웃으면 복이 와요!'}));
+      else new Notification('웃복 😄',{body:'오늘 웃음 출첵 하세요!'});
+    }
+  },30000);
+  // language ko/en (static UI + nav)
+  const EN={'🏠 홈':'🏠 Home','😁 웃기':'😁 Smile','📋 안내':'📋 Guide','내 나이':'My Age','저장':'Save',
+    '😁 웃기 시작':'😁 Start Smiling','📤 내 나이 카드 공유하기':'📤 Share My Card','🔄 챌린지 처음부터 다시 도전':'🔄 Restart Challenge',
+    '내 스마일 갤러리':'My Smile Gallery','▶ 시작':'▶ Start','📷 카메라':'📷 Camera','📸 사진 찍기':'📸 Take Photo',
+    '🏠 홈 ':'🏠 Home','다시 도전':'Try Again','오늘의 말씀':'Today\'s Verse','웃은 뒤 기분 (1탭)':'Mood After (1 tap)',
+    '🐑 어린양 성장':'🐑 Lamb Growth','🐑🐑 양떼 챌린지':'🐑🐑 Flock Challenge','🏅 배지 8종':'🏅 8 Badges',
+    '💬 기분 · 의견 · 통계':'💬 Mood · Feedback · Stats','⚙️ 설치 · 알림 · 언어 · 기록':'⚙️ Install · Alerts · Language · Data',
+    '🧶 양털 담요로 빠진 날 메우기':'🧶 Use Wool Blanket for a Missed Day','📤 양떼 출석 카드 공유하기':'📤 Share Flock Card',
+    '🎓 90일 수료증 (개인)':'🎓 90-Day Certificate (Personal)','🎓 수료증 (양떼 단체)':'🎓 Certificate (Flock)',
+    '📨 의견 보내기 (복사/공유)':'📨 Send Feedback (Copy/Share)','📲 홈 화면에 설치하기':'📲 Install on Home Screen',
+    '🔔 알림 켜기':'🔔 Turn On Alerts','⬇️ 진행 기록 내보내기':'⬇️ Export Progress','⬆️ 불러오기':'⬆️ Import',
+    '내 데이터 초기화':'Reset My Data','준비':'Ready'};
+  window.__v44SetLang=function(lang){
+    v44().lang=lang; save(S); document.documentElement.lang=lang;
+    document.querySelectorAll('h1,h2,button').forEach(el=>{ if(el.dataset.badge!==undefined||el.hasAttribute('data-mood-pre')||el.hasAttribute('data-mood-post')) return;
+      if(!el.dataset.ko) el.dataset.ko=el.textContent.trim();
+      const ko=el.dataset.ko;
+      if(lang==='en'&&EN[ko]) el.textContent=EN[ko];
+      else if(lang==='ko') el.textContent=ko;
+    });
+  };
+  $('langKo').onclick=()=>window.__v44SetLang('ko');
+  $('langEn').onclick=()=>window.__v44SetLang('en');
+  if(v44().lang==='en') window.__v44SetLang('en');
+  // export / import progress (no photos)
+  $('exportBtn').onclick=()=>{
+    const copy=JSON.parse(JSON.stringify(S)); delete copy.photos;
+    const blob=new Blob([JSON.stringify({app:'utbok',version:44,exportedAt:new Date().toISOString(),state:copy},null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='utbok-progress.json'; a.click();
+    $('dataMsg').textContent='진행 기록을 내보냈어요. 사진은 포함되지 않았습니다.';
+  };
+  $('importBtn').onclick=()=>$('importFile').click();
+  $('importFile').onchange=e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f) return;
+    f.text().then(txt=>{
+      try{
+        const o=JSON.parse(txt), st=o.state||o;
+        if(!st||typeof st!=='object'||typeof st.days!=='object') throw new Error('bad');
+        if(!confirm('불러온 기록으로 바꿀까요? 지금 기록은 덮어씁니다. (사진은 그대로 둡니다)')) return;
+        const photos=S.photos||[]; S=st; S.photos=photos; v44(); save(S); refreshHome();
+        $('dataMsg').textContent='기록을 불러왔어요!';
+      }catch(err){ $('dataMsg').textContent='파일을 읽지 못했습니다. 웃복 내보내기 파일인지 확인해 주세요.'; }
+      e.target.value='';
+    });
+  };
+  $('startBtn').addEventListener('click',()=>v44ApplyWeekly());
+})();
+
+// wrappers: season-2 sheep act caption + result level line
+(function(){
+  const origFunny=updateFunny;
+  updateFunny=function(stage,idx,el){
+    origFunny(stage,idx,el);
+    if(idx===1&&v44Season().season>=2&&stage.funny){
+      const act=V44_SHEEP_ACTS[(v44DayNum()-1)%4];
+      $('funCap').textContent=act[0]+' '+act[1];
+    }
+  };
+  const origFinish=finish;
+  finish=function(st,ss){
+    origFinish(st,ss);
+    const v=v44(), lv=v44Level(v.lambXp);
+    $('resultBox').innerHTML+='<div class="msg">🐑 Lv '+lv+' · '+v44Growth(lv)[2]+' · 경험치 '+v.lambXp+' XP · '+V44_SEASONS[v44Season().season-1].name+'</div>';
+    v44MoodUI();
+  };
+})();
+// ================= /v44 =================
 
 renderThumbs();
 setDemo();
