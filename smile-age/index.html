@@ -133,6 +133,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
   <button class="btn" id="goSession">😁 웃기 시작</button>
   <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 나이 카드 공유하기</button>
   <div class="msg" id="shareMsg"></div>
+  <button class="btn alt" id="chalReset" style="margin-top:8px">🔄 챌린지 처음부터 다시 도전</button>
   <div class="card"><h2>내 스마일 갤러리</h2><div class="gal" id="gallery"></div><div class="msg" id="galMsg"></div></div>
 </section>
 
@@ -205,7 +206,8 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
       4. 입만 웃으면 0점, 눈까지 웃어야 통과!<br>
       5. 하루 3회 출첵 = 0.17세 젊어져요.<br>
       6. 30일 × 3회 = 90회, 총 5년 젊어집니다.<br>
-      7. 사진 찍기는 찰칵 소리와 함께 갤러리에 저장돼요. 나중에 갤러리에서 공유하세요.<br><br>
+      7. 3일 동안 출첵을 안 하면 처음부터 다시 시작합니다.<br>
+      8. 사진 찍기는 찰칵 소리와 함께 갤러리에 저장돼요. 나중에 갤러리에서 공유하세요.<br><br>
       웃으면 복이 와요! 😄<br><br>
       · 카메라는 기기 안에서만 처리되고 영상은 전송되지 않습니다.<br>
       · 나이 줄어듦은 재미 게임 점수입니다. 실제 나이·건강 측정이 아닙니다.
@@ -393,9 +395,18 @@ function levelHTML() {
   $('lvNext').textContent = L.next ? (L.next.xp - xp) + ' XP 남음 → Lv ' + L.next.lv + ' · 해제: ' + L.next.unlock : '최고 레벨 달성! 👑';
   $('lvPerk').textContent = '딸깍 안티에이징 웃음 부스트 +' + Math.round((ageBoost(lv) - 1) * 100) + '% · 재미 팩: 양' + unlockedPacks(lv).map(p => ', ' + p.name).join('') + '. 단계를 통과하면 XP를 얻어요. 많이 할수록 더 많이 열립니다.';
 }
+function checkReset3Days(){
+  const dates = Object.keys(S.days||{}).filter(k => (S.days[k].sessions||0) > 0).sort();
+  if (!dates.length) return;
+  const last = dates[dates.length-1];
+  const gap = Math.floor((new Date(today()) - new Date(last)) / 86400000);
+  if (gap >= 4) { S.days = {}; S.challengeStart = today(); S.reducedDays = 0; save(S);
+    setTimeout(()=>alert('3일 동안 출첵을 안 해서 챌린지가 처음부터 다시 시작됩니다. 화이팅!'), 300); }
+}
 function refreshHome() {
   const d = dayRec();
   $('chipCredit').textContent = '😄 오늘 ' + d.sessions + '회 웃음';
+  checkReset3Days();
   renderGallery();
   ageHTML();
 }
@@ -407,6 +418,7 @@ function show(v) {
   if (v === 'home' || v === 'shop') refreshHome();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
+$('chalReset').onclick = () => { if (!confirm('30일 챌린지를 처음부터 다시 시작할까요? 출석 기록이 지워집니다.')) return; S.days = {}; S.challengeStart = today(); S.reducedDays = 0; save(S); refreshHome(); alert('새로 시작합니다! 오늘부터 1일차입니다. 화이팅!'); };
 $('ageSave').onclick = () => { const a = Number($('ageInput').value); if (!a || a < 5 || a > 120) { $('ageMsg').textContent = '나이를 숫자로 입력해 주세요.'; return; } S.age = a; save(S); $('ageMsg').textContent = '저장됐어요. 이제 웃기 시작을 눌러 보세요!'; ageHTML(); };
 $('goSession').onclick = () => show('session');
 $('toHome').onclick = () => show('home');
@@ -999,7 +1011,19 @@ function addPhoto(canvas, mirror) {
   const W = 720, r = canvas.height / canvas.width, c = document.createElement('canvas');
   c.width = W; c.height = Math.round(W * r);
   const x = c.getContext('2d'); if (mirror) { x.translate(W, 0); x.scale(-1, 1); }
+  x.filter = 'brightness(1.12) saturate(1.25) contrast(1.05)';
   x.drawImage(canvas, 0, 0, c.width, c.height);
+  x.filter = 'none'; x.setTransform(1,0,0,1,0,0);
+  const bh = Math.round(c.height * 0.14);
+  x.fillStyle = 'rgba(232,89,12,.92)'; x.fillRect(0, c.height - bh, W, bh);
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  x.font = 'bold ' + Math.round(bh*0.42) + 'px sans-serif';
+  x.fillText('😄 웃으면 복이 와요!', W/2, c.height - bh*0.55);
+  x.font = Math.round(bh*0.3) + 'px sans-serif';
+  const younger = totalSessions() * 5 / 90;
+  x.fillText(S.age ? ('딸깍 안티에이징 웃음 · ' + S.age + '세 → ' + Math.max(5,S.age-younger).toFixed(2) + '세') : '딸깍 안티에이징 웃음', W/2, c.height - bh*0.18);
+  x.font = Math.round(W*0.11) + 'px sans-serif'; x.textAlign = 'right';
+  x.fillText('🐑', W - 14, Math.round(W*0.13));
   let src = ''; try { src = c.toDataURL('image/jpeg', 0.88); } catch (e) { $('photoMsg').textContent = '사진을 저장하지 못했습니다.'; return; }
   S.photos = (S.photos || []); S.photos.unshift({ src, date: today() }); S.photos = S.photos.slice(0, 6);
   save(S); renderGallery();
