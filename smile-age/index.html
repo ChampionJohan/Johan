@@ -356,7 +356,14 @@ function hormoneHTML() {
       '<div class="hword">' + (h[3] === 'up' ? '올라가요' : '내려가요') + '</div>' +
       '<div class="hsci">' + h[2] + '</div>' +
     '</div>').join('') + '</div>' +
-    '<div class="sub" style="margin-top:8px">재미와 일반 정보로만 보세요.</div>';
+    '<div style="background:#fff;border:1px solid #e9ecef;border-radius:16px;padding:16px;margin-top:12px">' +
+    '<div style="font-size:15px;font-weight:800;margin-bottom:12px">📊 웃음과 스트레스 호르몬(코르티솔)</div>' +
+    [['웃기 전',100,'#adb5bd'],['웃음 후 (메타분석)',68,'#e8590c'],['한 번 세션 후',63,'#f08c00']].map(r=>
+      '<div style="display:flex;align-items:center;gap:8px;margin:8px 0"><div style="width:118px;font-size:13px;font-weight:700">'+r[0]+'</div>' +
+      '<div style="flex:1;background:#f1f3f5;border-radius:8px;height:22px"><div style="width:'+r[1]+'%;background:'+r[2]+';height:22px;border-radius:8px"></div></div>' +
+      '<div style="width:44px;font-size:14px;font-weight:900">'+r[1]+'%</div></div>').join('') +
+    '<div class="sub" style="margin-top:10px">약 32% 감소 · 한 번 세션 약 37% 감소<br>연구 8개·성인 315명 메타분석, PLOS ONE 2023</div></div>' +
+    '<div class="sub" style="margin-top:8px">개인차가 있으며 재미와 일반 정보로만 보세요.</div>';
 }
 function totalSessions(){ return Object.values(S.days||{}).reduce((a,d)=>a+(d.sessions||0),0); }
 function ageHTML() {
@@ -929,7 +936,7 @@ async function startSession() {
     const stg = STAGES[ss.idx];
     const el = (now - stageStart) / 1000;
     const remain = Math.ceil(stg.seconds - el);
-    if (remain <= 3 && remain >= 1 && remain !== lastCount) { lastCount = remain; playVoice('count'+remain); }
+    if (remain <= 3 && remain >= 1 && remain !== lastCount) { lastCount = remain; voiceAudioEl.loop=false; playVoice('count'+remain); }
     if (stg.type === 'match') {
       lastR = calcFrame(sig, dt, st, CONFIG);
       if (lastR.match >= CONFIG.matchThreshold) ss.matched += dt;
@@ -1018,7 +1025,7 @@ let voiceAudio=null;
 const sheepImg=new Image(); sheepImg.src='./img/sheep.webp';
 const seasonImgs={}; ['spring','summer','autumn','winter'].forEach(n=>{ seasonImgs[n]=new Image(); seasonImgs[n].src='./img/'+n+'.webp'; });
 const voiceAudioEl = new Audio();
-function playVoice(name){ try{ voiceAudioEl.pause(); voiceAudioEl.src='./voice/'+name+'.mp3'; voiceAudioEl.currentTime=0; voiceAudioEl.volume=(name==='kimchi'?0.35:1); voiceAudioEl.play().catch(()=>{}); }catch(e){} }
+function playVoice(name){ try{ voiceAudioEl.pause(); voiceAudioEl.src='./voice/'+name+'.mp3'; voiceAudioEl.currentTime=0; voiceAudioEl.loop=(name==='stage3'); voiceAudioEl.volume=1; voiceAudioEl.play().catch(()=>{}); }catch(e){} }
 function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.05; u.pitch=1.0; u.volume=1;
   const vs=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.startsWith('ko')); if(vs.length) u.voice=vs[0];
   speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);}catch(e){} }
