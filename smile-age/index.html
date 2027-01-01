@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>딸깍 안티에이징 웃음</title>
+<title>웃복</title>
 <meta name="description" content="카메라 앞에서 웃으면 시간이 적립되고 크레딧이 됩니다. 얼굴 인식은 기기 안에서만 처리되고 아무것도 업로드되지 않습니다.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-apple-180.png">
@@ -106,7 +106,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 </head>
 <body>
 <div class="app">
-<header><h1>😄 딸깍 안티에이징 웃음</h1><div class="chip" id="chipCredit">0 크레딧</div></header>
+<header><h1>😄 웃복</h1><div class="chip" id="chipCredit">0 크레딧</div></header>
 
 <!-- Home -->
 <section class="view on" id="v-home">
@@ -146,7 +146,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <canvas id="cv" class="mir" width="640" height="480"></canvas>
     <div class="lv" id="lvBox"></div>
     <div class="fun" id="fun2" style="animation-delay:-10s"><div class="em" id="funEm2"></div></div><div class="fun" id="fun"><div class="em" id="funEm"></div><br><div class="cap" id="funCap"></div></div>
-    <div class="count" id="count"></div>
+    <div class="count" id="count"></div><div id="micBar" style="position:absolute;left:12px;right:12px;bottom:12px;height:14px;background:rgba(255,255,255,.6);border-radius:8px;display:none"><div id="micFill" style="height:14px;width:0%;background:#e8590c;border-radius:8px"></div></div>
   </div>
   <div class="card">
     <div id="gStage" style="font-weight:700;margin-bottom:6px">준비</div>
@@ -190,13 +190,13 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <section class="view" id="v-result">
   <div class="card" id="resultBox"></div>
   <div class="row"><button class="btn alt" id="toHome">🏠 홈</button><button class="btn" id="again">다시 도전</button></div>
-  <div class="card" style="margin-bottom:120px"><h2>웃으면 몸에서 일어나는 일</h2><div id="hormoneRes"></div></div>
+  <div class="card" style="margin-bottom:120px"><h2>오늘의 말씀</h2><div id="hormoneRes"></div></div>
 </section>
 
 
 <!-- Policy -->
 <section class="view" id="v-policy">
-  <div class="card"><h2>딸깍 안티에이징 웃음</h2>
+  <div class="card"><h2>웃복</h2>
     <div class="sub" style="font-size:16px;line-height:2">
       <b>웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!</b><br><br>
       1. 홈에서 내 나이를 입력하고 저장하세요.<br>
@@ -348,7 +348,9 @@ const HORMONES = [
   ['🌈', '기쁨·기분', '도파민 · 세로토닌', 'up']
 ];
 function hormoneHTML() {
-  return '<div style="background:linear-gradient(135deg,#fff8e6,#ffeef5);border-radius:16px;padding:18px;text-align:center;margin-bottom:12px"><div style="font-size:19px;font-weight:800;line-height:1.6">항상 기뻐하라 쉬지 말고 기도하라<br>범사에 감사하라</div><div class="sub" style="margin-top:8px">데살로니가전서 5:16-18</div><div style="font-size:17px;font-weight:700;line-height:1.6;margin-top:14px">마음의 즐거움은 얼굴을 빛나게 하여도</div><div class="sub" style="margin-top:6px">잠언 15:13</div></div>' + '<div style="display:none">' + HORMONES.map(h =>
+  const VERSES=[("항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라", "데살로니가전서 5:16-18"), ("마음의 즐거움은 얼굴을 빛나게 하여도", "잠언 15:13"), ("주 안에서 항상 기뻐하라", "빌립보서 4:4"), ("여호와를 기뻐하는 것이 너희의 힘이라", "느헤미야 8:10"), ("즐거운 마음은 양약이라도", "잠언 17:22"), ("내 기쁨이 너희 안에 있어 너희 기쁨을 충만하게 하려 함이라", "요한복음 15:11"), ("너희 근심이 도리어 기쁨이 되리라", "요한복음 16:20"), ("의인은 여호와로 말미암아 기뻐하며", "시편 64:10"), ("여호와께 감사하라 그는 선하시며", "시편 107:1"), ("이 날은 여호와께서 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다", "시편 118:24"), ("여호와 안에서 기뻐하라", "시편 37:4"), ("내 영혼이 여호와를 즐거워함이여", "시편 35:9"), ("기뻐하는 자들과 함께 기뻐하라", "로마서 12:15"), ("소망 중에 즐거워하며 환난 중에 참으며", "로마서 12:12"), ("성령의 열매는 사랑과 희락과 화평이요", "갈라디아서 5:22"), ("너희는 기뻐하며 즐거워할지어다", "마태복음 5:12"), ("하늘에서 너희 상이 큼이라", "마태복음 5:12"), ("주께서 생명의 길을 내게 보이시리니", "시편 16:11"), ("주의 앞에는 충만한 기쁨이 있고", "시편 16:11"), ("여호와는 나의 힘과 나의 방패이시니", "시편 28:7"), ("내 마음이 크게 기뻐하며", "시편 28:7"), ("슬픔이 변하여 춤이 되게 하시며", "시편 30:11"), ("저녁에는 울음이 깃들일지라도 아침에는 기쁨이 오리로다", "시편 30:5"), ("여호와를 의지하는 자는 복이 있도다", "잠언 16:20"), ("마음이 즐거운 자는 항상 잔치하느니라", "잠언 15:15"), ("지혜를 얻는 자는 복이 있나니", "잠언 3:13"), ("여호와를 경외하는 자는 복이 있도다", "시편 128:1"), ("복 있는 사람은 여호와의 율법을 즐거워하여", "시편 1:1-2"), ("너희는 여호와로 인하여 기뻐하고 즐거워할지어다", "시편 32:11"), ("기쁨으로 여호와를 섬기며 노래하면서 그 앞에 나아갈지어다", "시편 100:2")];
+  const v=VERSES[Math.floor(Date.now()/86400000)%VERSES.length];
+  return '<div style="background:linear-gradient(135deg,#fff8e6,#ffeef5);border-radius:16px;padding:18px;text-align:center;margin-bottom:12px"><div style="font-size:19px;font-weight:800;line-height:1.6">'+v[0]+'</div><div class="sub" style="margin-top:8px">'+v[1]+'</div></div>' + '<div style="display:none">' + HORMONES.map(h =>
     '<div class="htile ' + h[3] + '">' +
       '<div class="hic">' + h[0] + '</div>' +
       '<div class="hname">' + h[1] + '</div>' +
@@ -373,7 +375,8 @@ function ageHTML() {
   if (S.age) {
     const young = Math.max(5, S.age - younger);
     $('ageTotal').textContent = S.age + '세 → ' + young.toFixed(2) + '세';
-    $('ageSub').textContent = '웃음으로 ' + younger.toFixed(2) + '세 젊어졌어요 · 총 ' + total + '회 웃음';
+    const lv = (d.sessions>=3?'😄 기뻐하는 어린양':d.sessions>=1?'🐑 웃는 어린양':'😢 슬픈 어린양 · 오늘 웃어 주세요');
+    $('ageSub').textContent = lv + ' · 웃음으로 ' + younger.toFixed(2) + '세 젊어졌어요 · 총 ' + total + '회 웃음';
     $('ageInput').value = S.age;
   } else {
     $('ageTotal').textContent = '나이를 입력해 주세요';
@@ -402,7 +405,7 @@ function levelHTML() {
   $('lvName').textContent = 'Lv ' + lv + ' · ' + L.cur.name + '  (' + xp + ' XP)';
   $('lvBar').style.width = Math.round(L.progress * 100) + '%';
   $('lvNext').textContent = L.next ? (L.next.xp - xp) + ' XP 남음 → Lv ' + L.next.lv + ' · 해제: ' + L.next.unlock : '최고 레벨 달성! 👑';
-  $('lvPerk').textContent = '딸깍 안티에이징 웃음 부스트 +' + Math.round((ageBoost(lv) - 1) * 100) + '% · 재미 팩: 양' + unlockedPacks(lv).map(p => ', ' + p.name).join('') + '. 단계를 통과하면 XP를 얻어요. 많이 할수록 더 많이 열립니다.';
+  $('lvPerk').textContent = '웃복 부스트 +' + Math.round((ageBoost(lv) - 1) * 100) + '% · 재미 팩: 양' + unlockedPacks(lv).map(p => ', ' + p.name).join('') + '. 단계를 통과하면 XP를 얻어요. 많이 할수록 더 많이 열립니다.';
 }
 function checkReset3Days(){
   const dates = Object.keys(S.days||{}).filter(k => (S.days[k].sessions||0) > 0).sort();
@@ -996,10 +999,10 @@ function finish(st, ss) {
   save(S);
   const age = reducedGain;
   const lvUp = newLv.lv > oldLv.lv
-    ? '<div class="levelup">LEVEL UP! 🎉 ' + newLv.icon + ' Lv ' + newLv.lv + ' · ' + newLv.name + '<div class="sub" style="font-weight:600">Unlocked: ' + newLv.unlock + ' · 딸깍 안티에이징 웃음 boost +' + Math.round((ageBoost(newLv.lv) - 1) * 100) + '%</div></div>'
+    ? '<div class="levelup">LEVEL UP! 🎉 ' + newLv.icon + ' Lv ' + newLv.lv + ' · ' + newLv.name + '<div class="sub" style="font-weight:600">Unlocked: ' + newLv.unlock + ' · 웃복 boost +' + Math.round((ageBoost(newLv.lv) - 1) * 100) + '%</div></div>'
     : '';
   const nxt = levelFor(S.xp).next;
-  const xpLine = '<div class="msg">+' + xpGain + ' XP · Lv ' + newLv.lv + ' ' + newLv.name + (nxt ? ' · ' + (nxt.xp - S.xp) + ' XP 남음 → Lv ' + nxt.lv : ' · Max level') + (boost > 1 ? ' · 딸깍 안티에이징 웃음 boost ×' + boost.toFixed(2) : '') + '</div>';
+  const xpLine = '<div class="msg">+' + xpGain + ' XP · Lv ' + newLv.lv + ' ' + newLv.name + (nxt ? ' · ' + (nxt.xp - S.xp) + ' XP 남음 → Lv ' + nxt.lv : ' · Max level') + (boost > 1 ? ' · 웃복 boost ×' + boost.toFixed(2) : '') + '</div>';
   const row = (ok, label, note) => '<div class="srow"><span>' + (ok === null ? '⏭' : ok ? '✅' : '❌') + ' ' + label + '</span><span class="sub">' + note + '</span></div>';
   const stages = STAGES.map((s, i) => {
     const r = ss.results[i];
@@ -1040,7 +1043,7 @@ async function sharePhoto(src){
   try{
     const blob = await (await fetch(src)).blob();
     const file = new File([blob], 'ddalkkak-smile.jpg', {type:'image/jpeg'});
-    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'딸깍 안티에이징 웃음',text:'웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요! https://championjohan.github.io/Johan/smile-age/'}); return; }
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'웃복',text:'웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요! https://championjohan.github.io/Johan/smile-age/'}); return; }
     const a=document.createElement('a'); a.href=src; a.download='ddalkkak-smile.jpg'; a.click();
   }catch(e){}
 }
@@ -1065,7 +1068,7 @@ function addPhoto(canvas, mirror) {
   x.fillText('😄 웃으면 복이 와요!', W/2, c.height - bh*0.55);
   x.font = Math.round(bh*0.3) + 'px sans-serif';
   const younger = totalSessions() * 5 / 90;
-  x.fillText(S.age ? ('딸깍 안티에이징 웃음 · ' + S.age + '세 → ' + Math.max(5,S.age-younger).toFixed(2) + '세') : '딸깍 안티에이징 웃음', W/2, c.height - bh*0.18);
+  x.fillText(S.age ? ('웃복 · ' + S.age + '세 → ' + Math.max(5,S.age-younger).toFixed(2) + '세') : '웃복', W/2, c.height - bh*0.18);
   x.font = Math.round(W*0.11) + 'px sans-serif'; x.textAlign = 'right';
   x.fillText('🐑', W - 14, Math.round(W*0.13));
   let src = ''; try { src = c.toDataURL('image/jpeg', 0.95); } catch (e) { $('photoMsg').textContent = '사진을 저장하지 못했습니다.'; return; }
@@ -1113,7 +1116,8 @@ async function enableCam() {
   $('modeMsg').textContent = '카메라를 켜는 중입니다. 허용을 눌러 주세요.';
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('이 기기에서는 카메라를 쓸 수 없습니다.');
-    if (!camStream) camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    if (!camStream) camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
+    try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const src=ac.createMediaStreamSource(camStream); const an=ac.createAnalyser(); an.fftSize=512; src.connect(an); const buf=new Uint8Array(an.frequencyBinCount); (function loop(){ an.getByteTimeDomainData(buf); let m=0; for(const x of buf) m=Math.max(m,Math.abs(x-128)); const pct=Math.min(100,m/128*300); const bar=$('micBar'); if(bar){bar.style.display='block'; $('micFill').style.width=pct+'%';} requestAnimationFrame(loop); })(); }catch(e){}
     const v = $('video'); v.srcObject = camStream; v.style.display = 'block'; await v.play();
     mode = 'cam'; $('demoCtl').style.display = 'none';
     $('modeMsg').textContent = '카메라가 켜졌습니다. 얼굴 인식 준비 중...';
@@ -1198,7 +1202,7 @@ function shareCard() {
   x.textAlign = 'center'; x.fillStyle = '#2b2418';
   x.font = '150px sans-serif'; x.fillText(done90 ? '🐑🏆' : '😄', 540, 260);
   x.font = 'bold 80px sans-serif';
-  x.fillText(done90 ? '30일 챌린지 완주!' : '딸깍 안티에이징 웃음', 540, 390);
+  x.fillText(done90 ? '30일 챌린지 완주!' : '웃복', 540, 390);
   x.font = '42px sans-serif'; x.fillStyle = '#7a6e5a';
   x.fillText('웃을 때마다 나의 나이가 줄어 들어요!', 540, 470);
   const younger = totalSessions() * 5 / 90;
@@ -1219,7 +1223,7 @@ $('shareBtn').onclick = async () => {
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'smile-bank-card.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: '딸깍 안티에이징 웃음', text: '웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요! 😄 입만 웃으면 0점, 눈까지 웃어야 통과!' }); return; } catch (e) {}
+    try { await navigator.share({ files: [file], title: '웃복', text: '웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요! 😄 입만 웃으면 0점, 눈까지 웃어야 통과!' }); return; } catch (e) {}
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'smile-bank-card.png'; a.click();

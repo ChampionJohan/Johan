@@ -1,6 +1,6 @@
 {
-  "name": "딸깍 안티에이징 웃음",
-  "short_name": "안티에이징 웃음",
+  "name": "웃복",
+  "short_name": "웃복",
   "description": "Smile at the camera, bank the seconds, turn them into credits. Face tracking runs entirely on your device and nothing is uploaded.",
   "start_url": "./index.html",
   "scope": "./",
