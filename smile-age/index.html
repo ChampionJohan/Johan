@@ -35,7 +35,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 nav .in{display:flex;max-width:480px;width:100%}
 nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--sub);font-size:13px}
 nav button.on{color:var(--accent2);font-weight:700}
-.stage{position:relative;background:#1f1a10;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.stage{position:relative;background:#1f1a10;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mir{transform:scaleX(-1)}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eee;color:#555}
@@ -520,7 +520,7 @@ function drawSeasonFx(W, H, t) {
   const th = currentTheme();
   ctx.save();
   const tint={spring:'rgba(255,182,213,.28)',summer:'rgba(255,212,59,.25)',autumn:'rgba(240,140,0,.30)',winter:'rgba(150,200,255,.32)'}[th];
-  ctx.fillStyle=tint; ctx.fillRect(0,0,W,H);
+  ctx.beginPath(); ctx.rect(0,0,W,H); ctx.ellipse(W/2,H/2,W*0.30,H*0.46,0,0,7,true); ctx.fillStyle=tint; ctx.fill('evenodd');
   document.body.style.background={spring:'linear-gradient(#ffe3ee,#d3f9d8)',summer:'linear-gradient(#fff3bf,#a5d8ff)',autumn:'linear-gradient(#ffe8cc,#ffd8a8)',winter:'linear-gradient(#e7f5ff,#d0ebff)'}[th];
   if (th === 'summer') {
     ctx.translate(58, 58);
@@ -831,7 +831,12 @@ function drawMascot(W, H) {
 function drawScene(match) {
   const W = cv.width, H = cv.height;
   ctx.clearRect(0, 0, W, H);
-  if (mode === 'demo') { drawMascot(W, H); }
+  if (mode === 'demo') { const th0=currentTheme(); const simg=seasonImgs[th0];
+      if(simg && simg.complete && simg.naturalWidth) ctx.drawImage(simg,0,0,W,H); else drawMascot(W,H);
+      if(sheepImg.complete && sheepImg.naturalWidth){ ctx.save(); ctx.beginPath(); ctx.ellipse(W/2,H/2,W*0.30,H*0.46,0,0,7); ctx.clip();
+        ctx.drawImage(sheepImg,W*0.14,H*0.02,W*0.72,H*0.96); ctx.restore();
+        ctx.setLineDash([14,10]); ctx.lineWidth=7; ctx.strokeStyle='#ffffff';
+        ctx.beginPath(); ctx.ellipse(W/2,H/2,W*0.30,H*0.46,0,0,7); ctx.stroke(); ctx.setLineDash([]); } }
   else { const v = $('video'); if (v.readyState >= 2 && v.videoWidth) { const sc = Math.max(W / v.videoWidth, H / v.videoHeight); const dw = v.videoWidth * sc, dh = v.videoHeight * sc;
       const th0=currentTheme(); const bg0=ctx.createLinearGradient(0,0,0,H);
       bg0.addColorStop(0,{spring:'#ffd6e8',summer:'#ffe066',autumn:'#ffc078',winter:'#a5d8ff'}[th0]);
@@ -928,7 +933,7 @@ async function startSession() {
     if (stg.type === 'match') {
       lastR = calcFrame(sig, dt, st, CONFIG);
       if (lastR.match >= CONFIG.matchThreshold) ss.matched += dt;
-      if (stg.early && ss.matched >= stg.pass) { ss.results[ss.idx] = true; if (!next(now)) return finish(st, ss); }
+      if (false && stg.early && ss.matched >= stg.pass) { ss.results[ss.idx] = true; if (!next(now)) return finish(st, ss); }
       else if (el >= stg.seconds) {
         if (ss.matched >= stg.pass) { ss.results[ss.idx] = true; if (!next(now)) return finish(st, ss); }
         else { ss.results[ss.idx] = false; ss.outcome = 'fail'; ss.failIdx = ss.idx; return finish(st, ss); }
@@ -1010,6 +1015,7 @@ function finish(st, ss) {
 
 
 let voiceAudio=null;
+const sheepImg=new Image(); sheepImg.src='./img/sheep.webp';
 const seasonImgs={}; ['spring','summer','autumn','winter'].forEach(n=>{ seasonImgs[n]=new Image(); seasonImgs[n].src='./img/'+n+'.webp'; });
 const voiceAudioEl = new Audio();
 function playVoice(name){ try{ voiceAudioEl.pause(); voiceAudioEl.src='./voice/'+name+'.mp3'; voiceAudioEl.currentTime=0; voiceAudioEl.volume=(name==='kimchi'?0.35:1); voiceAudioEl.play().catch(()=>{}); }catch(e){} }
