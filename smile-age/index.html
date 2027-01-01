@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>딸깍 웃음통장</title>
+<title>딸깍 안티에이징 웃음</title>
 <meta name="description" content="카메라 앞에서 웃으면 시간이 적립되고 크레딧이 됩니다. 얼굴 인식은 기기 안에서만 처리되고 아무것도 업로드되지 않습니다.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-apple-180.png">
@@ -103,36 +103,35 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 </head>
 <body>
 <div class="app">
-<header><h1>😄 딸깍 웃음통장</h1><div class="chip" id="chipCredit">0 크레딧</div></header>
+<header><h1>😄 딸깍 안티에이징 웃음</h1><div class="chip" id="chipCredit">0 크레딧</div></header>
 
 <!-- Home -->
 <section class="view on" id="v-home">
   <div class="card">
-    <h2>내 딸깍 웃음통장</h2>
-    <div id="ageShow">
-      <div class="big" id="ageTotal">–</div>
-      <div class="sub" id="ageSub"></div>
-      <div class="msg">웃어서 쌓는 점수입니다. 건강 측정이 아닙니다.</div>
+    <h2>내 나이</h2>
+    <div class="row" style="align-items:center">
+      <input id="ageInput" type="number" inputmode="numeric" min="5" max="120" placeholder="나이 입력 (예: 45)" style="flex:2;padding:12px;font-size:18px;border:1px solid #e5d9c5;border-radius:10px">
+      <button class="btn alt" id="ageSave" style="flex:1">저장</button>
     </div>
-  </div>
-  <button class="btn" id="goSession">😁 웃기 시작</button>
-  <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 웃음통장 카드 공유하기</button>
-  <div class="msg" id="shareMsg"></div>
-  <div class="card" id="lvCard">
-    <h2>내 레벨</h2>
-    <div class="lvrow"><div class="lvic" id="lvIcon">🙂</div><div style="flex:1"><div style="font-weight:800;font-size:17px" id="lvName">Lv 1</div><div class="bar"><i id="lvBar"></i></div><div class="sub" id="lvNext"></div></div></div>
-    <div class="msg" id="lvPerk"></div>
+    <div class="msg" id="ageMsg"></div>
   </div>
   <div class="card">
-    <h2>오늘의 스마일 크레딧</h2>
-    <div><b id="todayCredit">0</b> / <span id="capCredit">10</span> 크레딧</div>
-    <div class="bar"><i id="barCredit"></i></div>
-    <div class="grid3" style="margin-top:10px">
-      <div><b id="sessCnt">0/3</b><span class="sub">오늘 세션</span></div>
-      <div><b id="streak">0 d</b><span class="sub">연속 기록</span></div>
-      <div><b id="bonusPct">+0%</b><span class="sub">연속 보너스</span></div>
-    </div>
+    <h2>웃음 나이</h2>
+    <div class="big" id="ageTotal">–</div>
+    <div class="sub" id="ageSub"></div>
+    <div class="msg">웃을 때마다 웃음 나이가 줄어드는 재미 게임입니다. 실제 나이·건강 측정이 아닙니다.</div>
   </div>
+  <div class="card">
+    <h2>30일 챌린지 · 5년 젊어지기</h2>
+    <div id="chalToday" style="font-size:20px;font-weight:800">오늘 출첵 ○ ○ ○</div>
+    <div class="sub" id="chalSub"></div>
+    <div class="bar"><i id="chalBar"></i></div>
+    <div id="chalGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px"></div>
+    <div class="msg">하루 3회 웃음 출첵 = 0.17세 젊어져요. 30일 × 3회 = 90회, 총 5년 젊어집니다!</div>
+  </div>
+  <button class="btn" id="goSession">😁 웃기 시작</button>
+  <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 웃음 나이 카드 공유하기</button>
+  <div class="msg" id="shareMsg"></div>
   <div class="card"><h2>내 스마일 갤러리</h2><div class="gal" id="gallery"></div><div class="msg" id="galMsg"></div></div>
 </section>
 
@@ -217,7 +216,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
   <div class="card"><h2>현재 설정</h2><table id="cfgTable"></table></div>
   <div class="card"><h2>안내</h2>
     <div class="sub">
-      · 딸깍 웃음통장 일수는 게임 점수입니다. 의학적 측정이 아니며, 웃음이 나이·건강을 바꾼다고 주장하지 않습니다.<br>
+      · 딸깍 안티에이징 웃음 일수는 게임 점수입니다. 의학적 측정이 아니며, 웃음이 나이·건강을 바꾼다고 주장하지 않습니다.<br>
       · 몸의 변화 카드는 웃음에 대한 일반 정보이며 의학적 조언이 아닙니다.<br>
       · 이 프로토타입의 기록은 이 기기 브라우저에만 남고 서버로 전송되지 않습니다.<br>
       · 스마일 크레딧은 현재 현금 가치가 없습니다. 기부와 보상은 후원 예산 안에서만 제공됩니다.
@@ -371,12 +370,36 @@ function hormoneHTML() {
     '</div>').join('') + '</div>' +
     '<div class="sub" style="margin-top:8px">재미와 일반 정보로만 보세요.</div>';
 }
+function totalSessions(){ return Object.values(S.days||{}).reduce((a,d)=>a+(d.sessions||0),0); }
 function ageHTML() {
-  const banked = S.reducedDays || 0;
   const d = dayRec();
-  $('ageTotal').textContent = bankedShort(banked);
-  $('ageSub').textContent = '오늘 ' + (d.reduced || 0).toFixed(2) + '일 적립했어요'
-    + (banked >= 1 ? ' · ' + bankedLong(banked, CONFIG) + ' 적립했어요' : '');
+  const total = totalSessions();
+  const younger = total * 5 / 90;
+  if (S.age) {
+    const young = Math.max(5, S.age - younger);
+    $('ageTotal').textContent = S.age + '세 → ' + young.toFixed(2) + '세';
+    $('ageSub').textContent = '웃음으로 ' + younger.toFixed(2) + '세 젊어졌어요 · 총 ' + total + '회 웃음';
+    $('ageInput').value = S.age;
+  } else {
+    $('ageTotal').textContent = '나이를 입력해 주세요';
+    $('ageSub').textContent = '나이만 입력하면 웃을 때마다 나이가 줄어듭니다.';
+  }
+  const t = Math.min(3, d.sessions);
+  $('chalToday').textContent = '오늘 출첵 ' + '● '.repeat(t) + '○ '.repeat(3-t) + '(' + t + '/3)';
+  if (!S.challengeStart) { S.challengeStart = today(); save(S); }
+  const dayN = Math.min(30, Math.floor((new Date(today()) - new Date(S.challengeStart)) / 86400000) + 1);
+  $('chalSub').textContent = '챌린지 ' + dayN + '일차 / 30일 · ' + total + '회 / 90회 · 목표까지 ' + Math.max(0, 5 - younger).toFixed(2) + '세';
+  $('chalBar').style.width = Math.min(100, total / 90 * 100) + '%';
+  const start = new Date(S.challengeStart);
+  $('chalGrid').innerHTML = Array.from({length:30}, (_,i) => {
+    const dt = new Date(start); dt.setDate(dt.getDate()+i);
+    const key = dt.toISOString().slice(0,10);
+    const n = Math.min(3, (S.days && S.days[key] && S.days[key].sessions) || 0);
+    const isToday = key === today();
+    const bg = n>=3 ? '#ffe3c2' : (isToday ? '#fff3e0' : '#faf6ee');
+    const bd = isToday ? '2px solid #e8590c' : '1px solid #eee0cb';
+    return '<div style="background:'+bg+';border:'+bd+';border-radius:10px;padding:6px 2px;text-align:center"><div style="font-size:11px;font-weight:800">'+(i+1)+'일</div><div style="font-size:13px;color:#e8590c;letter-spacing:2px">'+'●'.repeat(n)+'<span style="color:#ddd">●</span>'.repeat(3-n)+'</div></div>';
+  }).join('');
 }
 function levelHTML() {
   const xp = S.xp || 0, L = levelFor(xp), lv = L.cur.lv;
@@ -384,24 +407,13 @@ function levelHTML() {
   $('lvName').textContent = 'Lv ' + lv + ' · ' + L.cur.name + '  (' + xp + ' XP)';
   $('lvBar').style.width = Math.round(L.progress * 100) + '%';
   $('lvNext').textContent = L.next ? (L.next.xp - xp) + ' XP 남음 → Lv ' + L.next.lv + ' · 해제: ' + L.next.unlock : '최고 레벨 달성! 👑';
-  $('lvPerk').textContent = '딸깍 웃음통장 부스트 +' + Math.round((ageBoost(lv) - 1) * 100) + '% · 재미 팩: 양' + unlockedPacks(lv).map(p => ', ' + p.name).join('') + '. 단계를 통과하면 XP를 얻어요. 많이 할수록 더 많이 열립니다.';
+  $('lvPerk').textContent = '딸깍 안티에이징 웃음 부스트 +' + Math.round((ageBoost(lv) - 1) * 100) + '% · 재미 팩: 양' + unlockedPacks(lv).map(p => ', ' + p.name).join('') + '. 단계를 통과하면 XP를 얻어요. 많이 할수록 더 많이 열립니다.';
 }
 function refreshHome() {
   const d = dayRec();
-  const bonus = streakBonus(S.streak, CONFIG);
-  { const L = levelFor(S.xp || 0).cur; $('chipCredit').textContent = L.icon + ' Lv ' + L.lv + ' · ' + S.totalCredits + ' 크레딧'; }
-  levelHTML(); renderGallery();
+  $('chipCredit').textContent = '😄 오늘 ' + d.sessions + '회 웃음';
+  renderGallery();
   ageHTML();
-  $('todayCredit').textContent = d.credits;
-  $('capCredit').textContent = CONFIG.dailyCreditCap;
-  $('barCredit').style.width = (100 * d.credits / CONFIG.dailyCreditCap) + '%';
-  $('sessCnt').textContent = d.sessions + '회';
-  $('streak').textContent = S.streak + '일';
-  $('bonusPct').textContent = '+' + Math.round(bonus * 100) + '%';
-  $('shopCredit').textContent = S.totalCredits;
-  ['children', 'global', 'seniors'].forEach(k => { $('d-' + k).textContent = S.donated[k] || 0; });
-  document.querySelectorAll('[data-d]').forEach(b => { b.disabled = S.totalCredits < Number(b.dataset.n); });
-  
 }
 function show(v) {
   document.querySelectorAll('.view').forEach(e => e.classList.remove('on'));
@@ -411,6 +423,7 @@ function show(v) {
   if (v === 'home' || v === 'shop') refreshHome();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
+$('ageSave').onclick = () => { const a = Number($('ageInput').value); if (!a || a < 5 || a > 120) { $('ageMsg').textContent = '나이를 숫자로 입력해 주세요.'; return; } S.age = a; save(S); $('ageMsg').textContent = '저장됐어요. 이제 웃기 시작을 눌러 보세요!'; ageHTML(); };
 $('goSession').onclick = () => show('session');
 $('toHome').onclick = () => show('home');
 $('again').onclick = () => show('session');
@@ -948,10 +961,10 @@ function finish(st, ss) {
   save(S);
   const age = reducedGain;
   const lvUp = newLv.lv > oldLv.lv
-    ? '<div class="levelup">LEVEL UP! 🎉 ' + newLv.icon + ' Lv ' + newLv.lv + ' · ' + newLv.name + '<div class="sub" style="font-weight:600">Unlocked: ' + newLv.unlock + ' · 딸깍 웃음통장 boost +' + Math.round((ageBoost(newLv.lv) - 1) * 100) + '%</div></div>'
+    ? '<div class="levelup">LEVEL UP! 🎉 ' + newLv.icon + ' Lv ' + newLv.lv + ' · ' + newLv.name + '<div class="sub" style="font-weight:600">Unlocked: ' + newLv.unlock + ' · 딸깍 안티에이징 웃음 boost +' + Math.round((ageBoost(newLv.lv) - 1) * 100) + '%</div></div>'
     : '';
   const nxt = levelFor(S.xp).next;
-  const xpLine = '<div class="msg">+' + xpGain + ' XP · Lv ' + newLv.lv + ' ' + newLv.name + (nxt ? ' · ' + (nxt.xp - S.xp) + ' XP 남음 → Lv ' + nxt.lv : ' · Max level') + (boost > 1 ? ' · 딸깍 웃음통장 boost ×' + boost.toFixed(2) : '') + '</div>';
+  const xpLine = '<div class="msg">+' + xpGain + ' XP · Lv ' + newLv.lv + ' ' + newLv.name + (nxt ? ' · ' + (nxt.xp - S.xp) + ' XP 남음 → Lv ' + nxt.lv : ' · Max level') + (boost > 1 ? ' · 딸깍 안티에이징 웃음 boost ×' + boost.toFixed(2) : '') + '</div>';
   const row = (ok, label, note) => '<div class="srow"><span>' + (ok === null ? '⏭' : ok ? '✅' : '❌') + ' ' + label + '</span><span class="sub">' + note + '</span></div>';
   const stages = STAGES.map((s, i) => {
     const r = ss.results[i];
@@ -963,14 +976,14 @@ function finish(st, ss) {
     return row(r, '단계 ' + (i + 1) + ' · ' + s.name, note);
   }).join('');
   const head = ss.outcome === 'done' ? 'All 5 stages complete! 🎉' : turnFail ? 'Identity check failed' : 'Session ended at Stage ' + (ss.failIdx + 1);
-  const bankLine = '<div class="msg">딸깍 웃음통장 now: <b>' + bankedShort(S.reducedDays || 0) + '</b></div>';
+  const bankLine = '<div class="msg">딸깍 안티에이징 웃음 now: <b>' + bankedShort(S.reducedDays || 0) + '</b></div>';
   $('resultBox').innerHTML = lvUp + '<h2>' + head + '</h2>' + stages +
     (turnFail ? '<div class="warn" style="margin-top:8px">The head turn was not detected in time, so no points were awarded for this session.</div>' : '') +
     '<div class="grid3" style="margin-top:12px"><div><b>' + sessionScore + '</b><span class="sub">Session score</span></div>' +
     '<div><b>+' + earned + '</b><span class="sub">Smile Credits</span></div>' +
     '<div><b>+' + age.toFixed(2) + ' d</b><span class="sub">Banked</span></div></div>' + bankLine +
     xpLine + '<div class="msg">Today: ' + d.credits + ' / ' + CONFIG.dailyCreditCap + ' credits · 연속 보너스 +' + Math.round(bonus * 100) + '% · ' + S.streak + '-day streak</div>' +
-    '<div class="sub">딸깍 웃음통장 is a game score, not a health measurement.</div>';
+    '<div class="sub">딸깍 안티에이징 웃음 is a game score, not a health measurement.</div>';
   $('hormoneRes').innerHTML = hormoneHTML();
   refreshHome();
   show('result');
@@ -983,7 +996,7 @@ async function sharePhoto(src){
   try{
     const blob=await (await fetch(src)).blob();
     const file=new File([blob],'ddalkkak-smile.jpg',{type:'image/jpeg'});
-    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'딸깍 웃음통장',text:'입만 웃으면 0점, 눈까지 웃어야 적립! https://championjohan.github.io/Johan/smile-age/'}); return; }
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'딸깍 안티에이징 웃음',text:'입만 웃으면 0점, 눈까지 웃어야 적립! https://championjohan.github.io/Johan/smile-age/'}); return; }
     const a=document.createElement('a'); a.href=src; a.download='ddalkkak-smile.jpg'; a.click();
   }catch(e){}
 }
@@ -1128,7 +1141,7 @@ function shareCard() {
   x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
   x.textAlign = 'center'; x.fillStyle = '#2b2418';
   x.font = '120px sans-serif'; x.fillText('😄', 540, 240);
-  x.font = 'bold 84px sans-serif'; x.fillText('딸깍 웃음통장', 540, 360);
+  x.font = 'bold 84px sans-serif'; x.fillText('딸깍 안티에이징 웃음', 540, 360);
   x.font = '44px sans-serif'; x.fillStyle = '#7a6e5a';
   x.fillText('웃으면 적립되는 웃음통장', 540, 430);
   const L = levelFor(S.xp || 0).cur;
@@ -1149,7 +1162,7 @@ $('shareBtn').onclick = async () => {
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'smile-bank-card.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: '딸깍 웃음통장', text: '웃으면 적립되는 웃음통장 😄 입만 웃으면 0점, 눈까지 웃어야 적립!' }); return; } catch (e) {}
+    try { await navigator.share({ files: [file], title: '딸깍 안티에이징 웃음', text: '웃으면 적립되는 웃음통장 😄 입만 웃으면 0점, 눈까지 웃어야 적립!' }); return; } catch (e) {}
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'smile-bank-card.png'; a.click();
