@@ -101,7 +101,7 @@ input[type=range]{width:100%}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;background:#fff3bf;color:#7a5b00}
 table{width:100%;border-collapse:collapse;font-size:13px}
 td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
-.wrap{padding-bottom:110px !important}
+.wrap{padding-bottom:180px !important} nav button,.tab{font-size:19px !important;font-weight:800}
 </style>
 </head>
 <body>
@@ -348,14 +348,14 @@ const HORMONES = [
   ['🌈', '기쁨·기분', '도파민 · 세로토닌', 'up']
 ];
 function hormoneHTML() {
-  return '<div class="hgrid">' + HORMONES.map(h =>
+  return '<div style="background:linear-gradient(135deg,#fff8e6,#ffeef5);border-radius:16px;padding:18px;text-align:center;margin-bottom:12px"><div style="font-size:19px;font-weight:800;line-height:1.6">항상 기뻐하라 쉬지 말고 기도하라<br>범사에 감사하라</div><div class="sub" style="margin-top:8px">데살로니가전서 5:16-18</div><div style="font-size:17px;font-weight:700;line-height:1.6;margin-top:14px">마음의 즐거움은 얼굴을 빛나게 하여도</div><div class="sub" style="margin-top:6px">잠언 15:13</div></div>' + '<div style="display:none">' + HORMONES.map(h =>
     '<div class="htile ' + h[3] + '">' +
       '<div class="hic">' + h[0] + '</div>' +
       '<div class="hname">' + h[1] + '</div>' +
       '<div class="harrow">' + (h[3] === 'up' ? '▲' : '▼') + '</div>' +
       '<div class="hword">' + (h[3] === 'up' ? '올라가요' : '내려가요') + '</div>' +
       '<div class="hsci">' + h[2] + '</div>' +
-    '</div>').join('') + '</div>' +
+    '</div>').join('') + '</div></div>' +
     '<div style="background:#fff;border:1px solid #e9ecef;border-radius:16px;padding:16px;margin-top:12px">' +
     '<div style="font-size:15px;font-weight:800;margin-bottom:12px">📊 웃음과 스트레스 호르몬(코르티솔)</div>' +
     [['웃기 전',100,'#adb5bd'],['웃음 후 (메타분석)',68,'#e8590c'],['한 번 세션 후',63,'#f08c00']].map(r=>
@@ -1078,8 +1078,7 @@ $('photoBtn').onclick = () => {
   const v = $('video');
   let c;
   if (mode === 'cam' && camStream && v.readyState >= 2) {
-    c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
-    const x = c.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(v, 0, 0);
+    drawScene(performance.now()); c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv,0,0);
   } else { drawScene(0); c = cv; }
   addPhoto(c, false);
   $('photoMsg').innerHTML = '<span style="color:#1b6e2b">찰칵! 갤러리에 저장됐어요. 나중에 홈 갤러리에서 📤 공유로 보내세요 😄</span>';
