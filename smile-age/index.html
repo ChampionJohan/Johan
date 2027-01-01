@@ -62,10 +62,10 @@ input[type=range]{width:100%}
 .lv{position:absolute;left:0;right:0;top:0;padding:8px 10px;text-align:center;background:rgba(232,89,12,.92);color:#fff;font-weight:700;font-size:13px;display:none}
 .count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
 .count.big{font-size:44px}
-.fun{position:absolute;right:4px;top:44px;width:20%;text-align:center;display:none;pointer-events:none;animation:sheepMove 12s steps(1,end) infinite}
+.fun{position:absolute;right:4px;top:44px;width:20%;text-align:center;display:none;pointer-events:none;animation:sheepMove 20s steps(1,end) infinite}
 @keyframes sheepMove{0%,20%{right:4px;top:44px;opacity:1;transform:rotate(-8deg) scale(1)}25%,45%{right:78%;top:44px;opacity:1;transform:rotate(8deg) scale(.85)}50%,70%{right:78%;top:68%;opacity:1;transform:rotate(-10deg) scale(1.1)}75%,95%{right:4px;top:68%;opacity:1;transform:rotate(10deg) scale(.9)}100%{right:4px;top:44px;opacity:1;transform:rotate(-8deg) scale(1)}}
-.fun svg,.fun img{animation:sheepDance 1.2s ease-in-out infinite}
-@keyframes sheepDance{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-10px,-16px) rotate(-18deg)}50%{transform:translate(0,-4px) rotate(360deg)}75%{transform:translate(10px,-16px) rotate(18deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.fun svg,.fun img{animation:sheepDance 3s ease-in-out infinite}
+@keyframes sheepDance{0%,100%{transform:scale(.75) rotate(-6deg)}50%{transform:scale(1.15) rotate(6deg)}}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
 .fun .em.a1{animation:wob .45s ease-in-out infinite alternate}
@@ -145,7 +145,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <video id="video" class="mir" playsinline muted style="display:none"></video>
     <canvas id="cv" class="mir" width="640" height="480"></canvas>
     <div class="lv" id="lvBox"></div>
-    <div class="fun" id="fun"><div class="em" id="funEm"></div><br><div class="cap" id="funCap"></div></div>
+    <div class="fun" id="fun2" style="animation-delay:-10s"><div class="em" id="funEm2"></div></div><div class="fun" id="fun"><div class="em" id="funEm"></div><br><div class="cap" id="funCap"></div></div>
     <div class="count" id="count"></div>
   </div>
   <div class="card">
@@ -488,7 +488,7 @@ function updateFunny(stage, idx, el) {
   if(v%3===1) base=base.replace('M38 62 Q46 54 54 62','M38 60 Q46 68 54 60').replace('M66 62 Q74 54 82 62','M66 60 Q74 68 82 60');
   if(v%3===2) base=base.replace('M42 82 Q60 100 78 82 Q60 90 42 82','M48 84 Q60 96 72 84 Q60 90 48 84');
   return base; })(i);
-    $('funEm').className = 'em a' + (i % 3 + 1);
+    $('funEm').className = 'em a' + (i % 3 + 1); $('funEm2').innerHTML=$('funEm').innerHTML; $('fun2').style.display=$('fun').style.display;
     $('funCap').textContent = set[i][1];
   }
 }
@@ -520,7 +520,7 @@ function drawSeasonFx(W, H, t) {
   const th = currentTheme();
   ctx.save();
   const tint={spring:'rgba(255,182,213,.28)',summer:'rgba(255,212,59,.25)',autumn:'rgba(240,140,0,.30)',winter:'rgba(150,200,255,.32)'}[th];
-  ctx.beginPath(); ctx.rect(0,0,W,H); ctx.ellipse(W/2,H/2,W*0.30,H*0.46,0,0,7,true); ctx.fillStyle=tint; ctx.fill('evenodd');
+  
   document.body.style.background={spring:'linear-gradient(#ffe3ee,#d3f9d8)',summer:'linear-gradient(#fff3bf,#a5d8ff)',autumn:'linear-gradient(#ffe8cc,#ffd8a8)',winter:'linear-gradient(#e7f5ff,#d0ebff)'}[th];
   if (th === 'summer') {
     ctx.translate(58, 58);
@@ -1045,15 +1045,12 @@ function renderGallery() {
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.photos.splice(Number(b.dataset.del), 1); save(S); renderGallery(); });
 }
 function addPhoto(canvas, mirror) {
-  const W = 720, r = canvas.height / canvas.width, c = document.createElement('canvas');
+  const W = 1080, r = canvas.height / canvas.width, c = document.createElement('canvas');
   c.width = W; c.height = Math.round(W * r);
   const x = c.getContext('2d'); if (mirror) { x.translate(W, 0); x.scale(-1, 1); }
-  x.filter = 'brightness(1.12) saturate(1.25) contrast(1.05)';
+  x.filter = 'brightness(1.06) saturate(1.12) contrast(1.03)';
   x.drawImage(canvas, 0, 0, c.width, c.height);
   x.filter = 'none'; x.setTransform(1,0,0,1,0,0);
-  try { const id=x.getImageData(0,0,c.width,c.height), d=id.data;
-    for(let i=0;i<d.length;i+=4){ for(let j=0;j<3;j++){ d[i+j]=Math.round(d[i+j]/24)*24; } }
-    x.putImageData(id,0,0); } catch(e){}
   const bh = Math.round(c.height * 0.14);
   x.fillStyle = 'rgba(232,89,12,.92)'; x.fillRect(0, c.height - bh, W, bh);
   x.fillStyle = '#fff'; x.textAlign = 'center';
@@ -1064,7 +1061,7 @@ function addPhoto(canvas, mirror) {
   x.fillText(S.age ? ('딸깍 안티에이징 웃음 · ' + S.age + '세 → ' + Math.max(5,S.age-younger).toFixed(2) + '세') : '딸깍 안티에이징 웃음', W/2, c.height - bh*0.18);
   x.font = Math.round(W*0.11) + 'px sans-serif'; x.textAlign = 'right';
   x.fillText('🐑', W - 14, Math.round(W*0.13));
-  let src = ''; try { src = c.toDataURL('image/jpeg', 0.88); } catch (e) { $('photoMsg').textContent = '사진을 저장하지 못했습니다.'; return; }
+  let src = ''; try { src = c.toDataURL('image/jpeg', 0.95); } catch (e) { $('photoMsg').textContent = '사진을 저장하지 못했습니다.'; return; }
   S.photos = (S.photos || []); S.photos.unshift({ src, date: today() }); S.photos = S.photos.slice(0, 6);
   save(S); renderGallery();
   $('photoMsg').innerHTML = '<span style="color:#1b6e2b">홈 화면 내 스마일 갤러리에 저장됐어요! 😄</span>';
