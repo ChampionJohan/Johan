@@ -62,7 +62,8 @@ input[type=range]{width:100%}
 .lv{position:absolute;left:0;right:0;top:0;padding:8px 10px;text-align:center;background:rgba(232,89,12,.92);color:#fff;font-weight:700;font-size:13px;display:none}
 .count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
 .count.big{font-size:44px}
-.fun{position:absolute;right:6px;top:46px;width:46%;text-align:center;display:none;pointer-events:none}
+.fun{position:absolute;right:4px;top:44px;width:27%;text-align:center;display:none;pointer-events:none}
+.fun svg{width:62px;height:62px}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
 .fun .em.a1{animation:wob .45s ease-in-out infinite alternate}
@@ -160,7 +161,6 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
   </div>
   <div class="row" style="margin-bottom:8px">
     <button class="btn alt" id="modeCam">📷 카메라 모드</button>
-    <button class="btn alt" id="modeDemo">🎛 데모 모드</button>
   </div>
   <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
   <div class="msg" id="photoMsg"></div>
@@ -471,7 +471,10 @@ function updateFunny(stage, idx, el) {
   box.className = 'fun' + (stage.type === 'laugh' ? ' big' : '');
   if (key !== funnyKey) {
     funnyKey = key;
-    $('funEm').innerHTML = '<svg width="110" height="110" viewBox="0 0 120 120"><g fill="#fff" stroke="#d8c9b8" stroke-width="2"><circle cx="30" cy="45" r="16"/><circle cx="48" cy="30" r="18"/><circle cx="72" cy="30" r="18"/><circle cx="90" cy="45" r="16"/><circle cx="60" cy="24" r="16"/></g><ellipse cx="22" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(-25 22 62)"/><ellipse cx="98" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(25 98 62)"/><ellipse cx="60" cy="68" rx="34" ry="36" fill="#fff7ea" stroke="#8a6d4a" stroke-width="2.5"/><path d="M38 62 Q46 54 54 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><path d="M66 62 Q74 54 82 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="38" cy="78" rx="8" ry="5" fill="#ffb3c1"/><ellipse cx="82" cy="78" rx="8" ry="5" fill="#ffb3c1"/><path d="M42 82 Q60 100 78 82 Q60 90 42 82" fill="#7a2e2e"/><ellipse cx="56" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/><ellipse cx="64" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/></svg>';
+    $('funEm').innerHTML = (function(v){ var base = '<svg width="110" height="110" viewBox="0 0 120 120"><g fill="#fff" stroke="#d8c9b8" stroke-width="2"><circle cx="30" cy="45" r="16"/><circle cx="48" cy="30" r="18"/><circle cx="72" cy="30" r="18"/><circle cx="90" cy="45" r="16"/><circle cx="60" cy="24" r="16"/></g><ellipse cx="22" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(-25 22 62)"/><ellipse cx="98" cy="62" rx="12" ry="8" fill="#f3d9c8" transform="rotate(25 98 62)"/><ellipse cx="60" cy="68" rx="34" ry="36" fill="#fff7ea" stroke="#8a6d4a" stroke-width="2.5"/><path d="M38 62 Q46 54 54 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><path d="M66 62 Q74 54 82 62" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="38" cy="78" rx="8" ry="5" fill="#ffb3c1"/><ellipse cx="82" cy="78" rx="8" ry="5" fill="#ffb3c1"/><path d="M42 82 Q60 100 78 82 Q60 90 42 82" fill="#7a2e2e"/><ellipse cx="56" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/><ellipse cx="64" cy="76" rx="2.5" ry="3.5" fill="#8a6d4a"/></svg>';
+  if(v%3===1) base=base.replace('M38 62 Q46 54 54 62','M38 60 Q46 68 54 60').replace('M66 62 Q74 54 82 62','M66 60 Q74 68 82 60');
+  if(v%3===2) base=base.replace('M42 82 Q60 100 78 82 Q60 90 42 82','M48 84 Q60 96 72 84 Q60 90 48 84');
+  return base; })(i);
     $('funEm').className = 'em a' + (i % 3 + 1);
     $('funCap').textContent = set[i][1];
   }
@@ -479,7 +482,7 @@ function updateFunny(stage, idx, el) {
 
 // ---------- Session ----------
 const cv = $('cv'), ctx = cv.getContext('2d');
-let mode = 'demo'; let demoChosen = false;           // 'demo' | 'cam'
+let mode = 'demo'; let demoChosen = false; let lastBrow = null;           // 'demo' | 'cam'
 let landmarker = null, camStream = null;
 let running = false, sig = { smile: 0, eye: 0, jaw: 0 };
 let demoTurned = false, camTurnedOut = false;
@@ -813,11 +816,18 @@ function drawScene(match) {
   const W = cv.width, H = cv.height;
   ctx.clearRect(0, 0, W, H);
   if (mode === 'demo') { drawMascot(W, H); }
-  else { const v = $('video'); if (v.readyState >= 2 && v.videoWidth) { const sc = Math.max(W / v.videoWidth, H / v.videoHeight); const dw = v.videoWidth * sc, dh = v.videoHeight * sc; ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh); } }
+  else { const v = $('video'); if (v.readyState >= 2 && v.videoWidth) { const sc = Math.max(W / v.videoWidth, H / v.videoHeight); const dw = v.videoWidth * sc, dh = v.videoHeight * sc; ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      if (lastBrow) { const ox=(W-dw)/2, oy=(H-dh)/2; ctx.setLineDash([10,8]); ctx.lineCap='round';
+        lastBrow.forEach(g=>{ const pts=g.map(p=>[ox+p.x*dw, oy+p.y*dh-14]);
+          ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=10; ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke();
+          ctx.strokeStyle= match>=CONFIG.matchThreshold ? '#69db7c' : 'rgba(255,255,255,.95)'; ctx.lineWidth=6; ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); });
+        ctx.setLineDash([]); }
+    } }
   drawSeasonFx(W, H, performance.now() / 1000);
   const good = match >= CONFIG.matchThreshold;
   const cx2 = W / 2, cy2 = H / 2 + 10;
   const guide = () => { [-50, 50].forEach(dx => { ctx.beginPath(); ctx.arc(cx2 + dx, cy2 - 30, 20, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }); ctx.beginPath(); ctx.moveTo(cx2 - 70, cy2 + 45); ctx.quadraticCurveTo(cx2, cy2 + 105, cx2 + 70, cy2 + 45); ctx.stroke(); };
+  if (mode !== 'demo') return;
   ctx.setLineDash([12, 10]); ctx.lineCap = 'round';
   ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 9; guide();
   ctx.strokeStyle = good ? '#69db7c' : 'rgba(255,255,255,.9)'; ctx.lineWidth = 5; guide();
@@ -848,6 +858,7 @@ function setStage(i) {
   $('gStage').textContent = '단계 ' + (i + 1) + '/' + STAGES.length + ' · ' + s.name;
   const b = $('lvBox'); b.textContent = s.help; b.style.display = 'block';
   b.style.background = s.type === 'laugh' ? 'rgba(201,42,42,.92)' : 'rgba(232,89,12,.92)';
+  speak((i+1)+'단계, '+s.name+'. '+s.help);
   const c = $('count'); c.style.display = 'block'; c.className = 'count' + (s.type === 'laugh' ? ' big' : '');
 }
 
@@ -965,11 +976,23 @@ function finish(st, ss) {
   show('result');
 }
 
+
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.05; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function shutter(){ try{ const AC=window.AudioContext||window.webkitAudioContext; const ac=shutter.ac||(shutter.ac=new AC()); const o=ac.createOscillator(),g=ac.createGain(); o.type='square'; o.frequency.value=1800; g.gain.setValueAtTime(.25,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.09); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+.1);}catch(e){} }
+async function sharePhoto(src){
+  try{
+    const blob=await (await fetch(src)).blob();
+    const file=new File([blob],'ddalkkak-smile.jpg',{type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'딸깍 웃음통장',text:'입만 웃으면 0점, 눈까지 웃어야 적립! https://championjohan.github.io/Johan/smile-age/'}); return; }
+    const a=document.createElement('a'); a.href=src; a.download='ddalkkak-smile.jpg'; a.click();
+  }catch(e){}
+}
 // ---------- Smile photos ----------
 function renderGallery() {
   const ph = S.photos || [];
   $('gallery').innerHTML = ph.map((x, i) => '<div class="ph"><img src="' + x.src + '" alt="smile photo"><div class="dt">' + x.date + '</div><button class="x" data-del="' + i + '">✕</button></div>').join('');
-  $('galMsg').textContent = ph.length ? '이 기기에만 저장됩니다 (최대 6장). ✕를 누르면 삭제됩니다.' : '아직 사진이 없어요. 웃기 탭에서 첫 스마일 사진을 찍어 보세요!';
+  $('galMsg').textContent = ph.length ? '사진 아래 📤 공유를 누르면 카카오톡·인스타 등으로 보낼 수 있어요. ✕는 삭제입니다.' : '아직 사진이 없어요. 웃기 탭에서 첫 스마일 사진을 찍어 보세요!';
+  document.querySelectorAll('[data-share]').forEach(b => b.onclick = () => sharePhoto(S.photos[Number(b.dataset.share)].src));
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.photos.splice(Number(b.dataset.del), 1); save(S); renderGallery(); });
 }
 function addPhoto(canvas, mirror) {
@@ -983,11 +1006,15 @@ function addPhoto(canvas, mirror) {
   $('photoMsg').innerHTML = '<span style="color:#1b6e2b">홈 화면 내 스마일 갤러리에 저장됐어요! 😄</span>';
 }
 $('photoBtn').onclick = () => {
+  shutter();
   const v = $('video');
+  let c;
   if (mode === 'cam' && camStream && v.readyState >= 2) {
-    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
-    c.getContext('2d').drawImage(v, 0, 0); addPhoto(c, true);
-  } else { drawScene(0); addPhoto(cv, true); }
+    c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+    const x = c.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(v, 0, 0);
+  } else { drawScene(0); c = cv; }
+  addPhoto(c, false);
+  $('photoMsg').innerHTML = '<span style="color:#1b6e2b">찰칵! 갤러리에 저장됐어요. 나중에 홈 갤러리에서 📤 공유로 보내세요 😄</span>';
 };
 $('photoFile').onchange = e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -1010,6 +1037,7 @@ function readCam(now) {
     jaw: m.jawOpen || 0
   };
   const lm = res.faceLandmarks[0];
+  lastBrow = [[70,63,105,66,107],[336,296,334,293,300]].map(g => g.map(i => lm[i]));
   const ratio = (lm[1].x - lm[234].x) / (lm[454].x - lm[234].x);
   if (Math.abs(ratio - 0.5) > 0.15) camTurnedOut = true;
 }
@@ -1046,7 +1074,6 @@ function setDemo() {
   sig = { smile: 0, eye: 0, jaw: 0 }; syncSliders(); drawScene(0);
 }
 $('modeCam').onclick = enableCam;
-$('modeDemo').onclick = () => { demoChosen = true; setDemo(); $('modeMsg').textContent = '데모 모드: 슬라이더나 버튼으로 표정을 흉내 내세요. 실제 얼굴 인식은 쓰지 않습니다.'; };
 $('startBtn').onclick = async () => { if (mode !== 'cam' && !demoChosen) { $('modeMsg').textContent = '카메라를 켜는 중입니다. 허용을 눌러 주세요.'; await enableCam(); } startSession(); };
 
 // ---------- Demo controls ----------
