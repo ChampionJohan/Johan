@@ -62,9 +62,9 @@ input[type=range]{width:100%}
 .lv{position:absolute;left:0;right:0;top:0;padding:8px 10px;text-align:center;background:rgba(232,89,12,.92);color:#fff;font-weight:700;font-size:13px;display:none}
 .count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
 .count.big{font-size:44px}
-.fun{position:absolute;right:4px;top:44px;width:27%;text-align:center;display:none;pointer-events:none;animation:sheepMove 14s ease-in-out infinite}
+.fun{position:absolute;right:4px;top:44px;width:20%;text-align:center;display:none;pointer-events:none;animation:sheepMove 14s ease-in-out infinite}
 @keyframes sheepMove{0%{right:4px;top:44px;opacity:0;transform:scale(.8)}12%{opacity:1}25%{right:72%;top:44px;opacity:0;transform:scale(.7)}37%{opacity:1}50%{right:72%;top:62%;opacity:0;transform:scale(1.2)}62%{opacity:1}75%{right:4px;top:62%;opacity:0;transform:scale(.85)}87%{opacity:1}100%{right:4px;top:44px;opacity:0;transform:scale(.8)}}
-.fun svg{width:62px;height:62px}
+.fun svg{width:48px;height:48px}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
 .fun .em.a1{animation:wob .45s ease-in-out infinite alternate}
@@ -121,7 +121,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <h2>내 나이</h2>
     <div class="big" id="ageTotal">–</div>
     <div class="sub" id="ageSub"></div>
-    <div class="msg">웃을 때마다 내 나이가 줄어드는 재미 게임입니다. 실제 나이·건강 측정이 아닙니다.</div>
+    <div class="msg">웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!</div>
   </div>
   <div class="card">
     <h2>30일 챌린지 · 5년 젊어지기</h2>
@@ -201,8 +201,8 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
       1. 홈에서 내 나이를 입력하고 저장하세요.<br>
       2. 웃기 시작을 누르고 카메라를 허용하세요.<br>
       3. 신나는 음성 안내를 따라 웃으세요.<br>
-      &nbsp;&nbsp;· 1단계 웃음 맞추기 10초<br>
-      &nbsp;&nbsp;· 2단계 양과 함께 웃기<br>
+      &nbsp;&nbsp;· 1단계 웃음 맞추기 15초<br>
+      &nbsp;&nbsp;· 2단계 양과 함께 웃기 15초<br>
       &nbsp;&nbsp;· 3단계 박장대소 30초<br>
       4. 입만 웃으면 0점, 눈까지 웃어야 통과!<br>
       5. 하루 3회 출첵 = 0.17세 젊어져요.<br>
@@ -243,10 +243,10 @@ const CONFIG = {
   daysPerYear: 365.25
 };
 const STAGES = [
-  { key: 'smile', name: '웃음 맞추기', type: 'match', seconds: 10, pass: 5,
-    help: '눈썹과 입 점선을 따라 웃어 보세요. 10초 중 5초 유지하면 통과!' },
-  { key: 'clown', name: '양과 함께 웃기', type: 'match', seconds: 10, pass: 3, funny: 'clown', every: 2,
-    help: '양이 활짝 웃어요! 따라 웃으며 10초 중 3초 유지하세요.' },
+  { key: 'smile', name: '웃음 맞추기', type: 'match', seconds: 15, pass: 5,
+    help: '눈썹과 입 점선을 따라 웃어 보세요. 15초 중 5초 유지하면 통과!' },
+  { key: 'clown', name: '양과 함께 웃기', type: 'match', seconds: 15, pass: 3, funny: 'clown', every: 2,
+    help: '양이 활짝 웃어요! 따라 웃으며 15초 중 3초 유지하세요.' },
   { key: 'laugh', name: '박장대소', type: 'laugh', seconds: 30, funny: 'parade', every: 1.5,
     help: '박장대소! 하하하! 0초가 될 때까지 크게 웃으세요.' }
 ];
@@ -403,6 +403,8 @@ function checkReset3Days(){
   const gap = Math.floor((new Date(today()) - new Date(last)) / 86400000);
   if (gap >= 4) { S.days = {}; S.challengeStart = today(); S.reducedDays = 0; save(S);
     setTimeout(()=>alert('3일 동안 출첵을 안 해서 챌린지가 처음부터 다시 시작됩니다. 화이팅!'), 300); }
+  else if ((gap === 2 || gap === 3) && S.encourageDate !== today()) { S.encourageDate = today(); save(S);
+    setTimeout(()=>alert('다시 오셨네요! 😄 괜찮아요, 오늘부터 다시 웃으면 됩니다. 웃으면 복이 와요! 화이팅!'), 300); }
 }
 function refreshHome() {
   const d = dayRec();
@@ -876,7 +878,7 @@ function setStage(i) {
   $('gStage').textContent = '단계 ' + (i + 1) + '/' + STAGES.length + ' · ' + s.name;
   const b = $('lvBox'); b.textContent = s.help; b.style.display = 'block';
   b.style.background = s.type === 'laugh' ? 'rgba(201,42,42,.92)' : 'rgba(232,89,12,.92)';
-  speak('자, 신나게 가요! '+(i+1)+'단계, '+s.name+'! '+s.help+' 활짝 웃어요!');
+  playVoice('stage'+(i+1));
   const c = $('count'); c.style.display = 'block'; c.className = 'count' + (s.type === 'laugh' ? ' big' : '');
 }
 
@@ -908,7 +910,7 @@ async function startSession() {
     const stg = STAGES[ss.idx];
     const el = (now - stageStart) / 1000;
     const remain = Math.ceil(stg.seconds - el);
-    if (remain <= 3 && remain >= 1 && remain !== lastCount) { lastCount = remain; speak(String(remain)+'!'); }
+    if (remain <= 3 && remain >= 1 && remain !== lastCount) { lastCount = remain; playVoice('count'+remain); }
     if (stg.type === 'match') {
       lastR = calcFrame(sig, dt, st, CONFIG);
       if (lastR.match >= CONFIG.matchThreshold) ss.matched += dt;
@@ -983,7 +985,7 @@ function finish(st, ss) {
     return row(r, '단계 ' + (i + 1) + ' · ' + s.name, note);
   }).join('');
   const head = d.sessions>=3 ? '출첵 완료! 오늘 3차까지 다 했어요 🎉' : Math.min(3,d.sessions) + '차 완료! ' + (Math.min(3,d.sessions)+1) + '차 도전하세요 🎉';
-  speak('출첵 완료! 오늘 '+Math.min(3,d.sessions)+'번째입니다. 웃으면 복이 와요!');
+  playVoice('done');
   $('resultBox').innerHTML = '<h2>' + head + '</h2>' + stages +
     '<div class="big" style="margin-top:12px">' + (S.age ? S.age + '세 → ' + Math.max(5, S.age - totalSessions()*5/90).toFixed(2) + '세' : '웃으면 복이 와요!') + '</div>' +
     '<div class="msg">웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!</div>';
@@ -993,24 +995,30 @@ function finish(st, ss) {
 }
 
 
+let voiceAudio=null;
+function playVoice(name){ try{ if(voiceAudio){voiceAudio.pause();} voiceAudio=new Audio('./voice/'+name+'.mp3'); voiceAudio.play().catch(()=>{}); }catch(e){} }
 function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.05; u.pitch=1.0; u.volume=1;
   const vs=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.startsWith('ko')); if(vs.length) u.voice=vs[0];
   speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);}catch(e){} }
 if (window.speechSynthesis) speechSynthesis.getVoices();
 function shutter(){ try{ const AC=window.AudioContext||window.webkitAudioContext; const ac=shutter.ac||(shutter.ac=new AC()); if(ac.state==='suspended') ac.resume();
-  [0,0.09].forEach(d=>{ const len=ac.sampleRate*0.05, buf=ac.createBuffer(1,len,ac.sampleRate), ch=buf.getChannelData(0);
-    for(let i=0;i<len;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
-    const src=ac.createBufferSource(); src.buffer=buf;
-    const f=ac.createBiquadFilter(); f.type='highpass'; f.frequency.value=1500;
-    const g=ac.createGain(); g.gain.value=.9;
-    src.connect(f).connect(g).connect(ac.destination); src.start(ac.currentTime+d); });
-  if(navigator.vibrate) navigator.vibrate(30);
+  [880,1320].forEach((f,i)=>{ const o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=f;
+  g.gain.setValueAtTime(0,ac.currentTime+i*.12); g.gain.linearRampToValueAtTime(.18,ac.currentTime+i*.12+.03);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);
+  o.connect(g).connect(ac.destination); o.start(ac.currentTime+i*.12); o.stop(ac.currentTime+i*.12+.3); });
 }catch(e){} }
-// ---------- Smile photos ----------
+async function sharePhoto(src){
+  try{
+    const blob = await (await fetch(src)).blob();
+    const file = new File([blob], 'ddalkkak-smile.jpg', {type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'딸깍 안티에이징 웃음',text:'웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요! https://championjohan.github.io/Johan/smile-age/'}); return; }
+    const a=document.createElement('a'); a.href=src; a.download='ddalkkak-smile.jpg'; a.click();
+  }catch(e){}
+}
 function renderGallery() {
   const ph = S.photos || [];
-  $('gallery').innerHTML = ph.map((x, i) => '<div class="ph"><img src="' + x.src + '" alt="smile photo"><div class="dt">' + x.date + '</div><button class="x" data-del="' + i + '">✕</button></div>').join('');
-  $('galMsg').textContent = ph.length ? '사진 아래 📤 공유를 누르면 카카오톡·인스타 등으로 보낼 수 있어요. ✕는 삭제입니다.' : '아직 사진이 없어요. 웃기 탭에서 첫 스마일 사진을 찍어 보세요!';
+  $('gallery').innerHTML = ph.map((x, i) => '<div class="ph"><img src="' + x.src + '" alt="smile photo"><div class="dt">' + x.date + '</div><button class="x" data-del="' + i + '">✕</button><button data-share="' + i + '" style="position:absolute;left:4px;bottom:24px;background:#e8590c;color:#fff;border:0;border-radius:8px;padding:5px 9px;font-weight:800">📤 공유</button></div>').join('');
+  $('galMsg').textContent = ph.length ? '사진의 📤 공유를 누르면 카카오톡·인스타 등으로 보낼 수 있어요. ✕는 삭제입니다.' : '아직 사진이 없어요. 웃기 탭에서 첫 스마일 사진을 찍어 보세요!';
   document.querySelectorAll('[data-share]').forEach(b => b.onclick = () => sharePhoto(S.photos[Number(b.dataset.share)].src));
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.photos.splice(Number(b.dataset.del), 1); save(S); renderGallery(); });
 }
@@ -1037,7 +1045,7 @@ function addPhoto(canvas, mirror) {
   $('photoMsg').innerHTML = '<span style="color:#1b6e2b">홈 화면 내 스마일 갤러리에 저장됐어요! 😄</span>';
 }
 $('photoBtn').onclick = () => {
-  speak('김치!'); shutter();
+  playVoice('kimchi'); shutter();
   const v = $('video');
   let c;
   if (mode === 'cam' && camStream && v.readyState >= 2) {
@@ -1154,25 +1162,28 @@ function renderThumbs() {
 function shareCard() {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
   const x = c.getContext('2d');
+  const done90 = totalSessions() >= 90;
   const g = x.createLinearGradient(0, 0, 0, 1350);
-  g.addColorStop(0, '#fff3d6'); g.addColorStop(1, '#ffd8a8');
+  g.addColorStop(0, done90 ? '#fff8db' : '#fff3d6'); g.addColorStop(1, done90 ? '#ffe066' : '#ffd8a8');
   x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  x.strokeStyle = '#e8590c'; x.lineWidth = 14; x.strokeRect(36, 36, 1008, 1278);
   x.textAlign = 'center'; x.fillStyle = '#2b2418';
-  x.font = '120px sans-serif'; x.fillText('😄', 540, 240);
-  x.font = 'bold 84px sans-serif'; x.fillText('딸깍 안티에이징 웃음', 540, 360);
+  x.font = '150px sans-serif'; x.fillText(done90 ? '🐑🏆' : '😄', 540, 260);
+  x.font = 'bold 80px sans-serif';
+  x.fillText(done90 ? '30일 챌린지 완주!' : '딸깍 안티에이징 웃음', 540, 390);
+  x.font = '42px sans-serif'; x.fillStyle = '#7a6e5a';
+  x.fillText('웃을 때마다 나의 나이가 줄어 들어요!', 540, 470);
+  const younger = totalSessions() * 5 / 90;
+  x.fillStyle = '#e8590c'; x.font = 'bold 130px sans-serif';
+  x.fillText(S.age ? S.age + '세 → ' + Math.max(5, S.age - younger).toFixed(2) + '세' : younger.toFixed(2) + '세 젊어짐', 540, 660);
+  x.font = 'bold 54px sans-serif'; x.fillStyle = '#2b2418';
+  x.fillText('웃음으로 ' + younger.toFixed(2) + '세 젊어졌어요 · 총 ' + totalSessions() + '회', 540, 770);
+  if (done90) { x.font = 'bold 60px sans-serif'; x.fillText('🐑 완주 양 뱃지 획득!', 540, 900); }
   x.font = '44px sans-serif'; x.fillStyle = '#7a6e5a';
-  x.fillText('웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!', 540, 430);
-  const L = levelFor(S.xp || 0).cur;
-  x.fillStyle = '#e8590c'; x.font = 'bold 150px sans-serif';
-  x.fillText((S.reducedDays || 0).toFixed(2) + '일', 540, 640);
-  x.font = '48px sans-serif'; x.fillStyle = '#2b2418';
-  x.fillText('웃음 적립', 540, 720);
-  x.font = 'bold 56px sans-serif';
-  x.fillText(L.icon + ' Lv ' + L.lv + ' · 크레딧 ' + S.totalCredits + '개', 540, 860);
-  x.fillText('연속 ' + S.streak + '일째 웃는 중', 540, 950);
-  x.font = '44px sans-serif'; x.fillStyle = '#7a6e5a';
-  x.fillText('입만 웃으면 0점, 눈까지 웃어야 통과!', 540, 1090);
-  x.fillText('당신도 웃어 보세요 😁', 540, 1170);
+  x.fillText('입만 웃으면 0점, 눈까지 웃어야 통과!', 540, 1040);
+  x.fillText('웃으면 복이 와요! 당신도 도전하세요 😁', 540, 1130);
+  x.font = '38px sans-serif';
+  x.fillText('championjohan.github.io/Johan/smile-age', 540, 1240);
   return c;
 }
 $('shareBtn').onclick = async () => {
