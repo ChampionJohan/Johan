@@ -8,7 +8,7 @@
 
    Everything here is same-origin; the app makes no third-party requests. */
 
-const SHELL_CACHE = "smilebank-shell-v23";
+const SHELL_CACHE = "smilebank-shell-v24";
 const VISION_CACHE = "smilebank-vision-v1";
 const KEEP = [SHELL_CACHE, VISION_CACHE];
 
@@ -63,16 +63,11 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) {
-        event.waitUntil(
-          fetch(event.request)
-            .then((res) => res && res.ok && caches.open(SHELL_CACHE).then((c) => c.put(event.request, res.clone())))
-            .catch(() => {})
-        );
-        return cached;
-      }
-      return fetch(event.request).catch(() => caches.match("./index.html"));
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.ok) { const copy = res.clone(); caches.open(SHELL_CACHE).then((c) => c.put(event.request, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
   );
 });

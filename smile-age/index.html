@@ -1037,7 +1037,7 @@ function addPhoto(canvas, mirror) {
   $('photoMsg').innerHTML = '<span style="color:#1b6e2b">홈 화면 내 스마일 갤러리에 저장됐어요! 😄</span>';
 }
 $('photoBtn').onclick = () => {
-  shutter();
+  speak('김치!'); shutter();
   const v = $('video');
   let c;
   if (mode === 'cam' && camStream && v.readyState >= 2) {
