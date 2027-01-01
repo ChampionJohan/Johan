@@ -62,7 +62,8 @@ input[type=range]{width:100%}
 .lv{position:absolute;left:0;right:0;top:0;padding:8px 10px;text-align:center;background:rgba(232,89,12,.92);color:#fff;font-weight:700;font-size:13px;display:none}
 .count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
 .count.big{font-size:44px}
-.fun{position:absolute;right:4px;top:44px;width:27%;text-align:center;display:none;pointer-events:none}
+.fun{position:absolute;right:4px;top:44px;width:27%;text-align:center;display:none;pointer-events:none;animation:sheepMove 6s ease-in-out infinite}
+@keyframes sheepMove{0%{right:4px;top:44px;transform:scale(1)}25%{right:72%;top:44px;transform:scale(.7)}50%{right:72%;top:62%;transform:scale(1.25)}75%{right:4px;top:62%;transform:scale(.8)}100%{right:4px;top:44px;transform:scale(1)}}
 .fun svg{width:62px;height:62px}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
@@ -116,10 +117,10 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <div class="msg" id="ageMsg"></div>
   </div>
   <div class="card">
-    <h2>웃음 나이</h2>
+    <h2>내 나이</h2>
     <div class="big" id="ageTotal">–</div>
     <div class="sub" id="ageSub"></div>
-    <div class="msg">웃을 때마다 웃음 나이가 줄어드는 재미 게임입니다. 실제 나이·건강 측정이 아닙니다.</div>
+    <div class="msg">웃을 때마다 내 나이가 줄어드는 재미 게임입니다. 실제 나이·건강 측정이 아닙니다.</div>
   </div>
   <div class="card">
     <h2>30일 챌린지 · 5년 젊어지기</h2>
@@ -130,7 +131,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <div class="msg">하루 3회 웃음 출첵 = 0.17세 젊어져요. 30일 × 3회 = 90회, 총 5년 젊어집니다!</div>
   </div>
   <button class="btn" id="goSession">😁 웃기 시작</button>
-  <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 웃음 나이 카드 공유하기</button>
+  <button class="btn alt" id="shareBtn" style="margin-top:8px">📤 내 나이 카드 공유하기</button>
   <div class="msg" id="shareMsg"></div>
   <div class="card"><h2>내 스마일 갤러리</h2><div class="gal" id="gallery"></div><div class="msg" id="galMsg"></div></div>
 </section>
@@ -163,7 +164,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
   </div>
   <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
   <div class="msg" id="photoMsg"></div>
-  <div class="msg" id="modeMsg">모드를 고르고 시작을 누르세요. 카메라 영상은 기기 안에서만 처리됩니다.</div>
+  <div class="msg" id="modeMsg">시작을 누르세요. 카메라 영상은 기기 안에서만 처리됩니다.</div>
   <div class="card" id="demoCtl" style="display:none">
     <h2>데모 조작 (표정 흉내)</h2>
     <div class="sub">양 한 마리가 활짝 웃습니다. 아래 버튼으로 표정을 흉내 내세요.</div>
@@ -178,11 +179,8 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     </div>
     <button class="btn alt" id="turnBtn" style="margin-top:8px">↔ 고개 돌리기 (흉내)</button>
   </div>
-  <div class="card"><h2>🎨 시즌 테마</h2>
-    <div class="sub">알록달록한 배경에 꽃잎·낙엽·눈이 떨어집니다. 데모와 카메라 모드 모두 됩니다.</div>
     <div class="tchips" id="tchips" style="margin-top:8px"></div>
   </div>
-  <div class="card"><h2>5단계</h2><div class="sub" id="stageList"></div></div>
 </section>
 
 <!-- Result -->
@@ -192,34 +190,25 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
   <div class="row"><button class="btn alt" id="toHome">홈</button><button class="btn" id="again">다시 하기</button></div>
 </section>
 
-<!-- Shop -->
-<section class="view" id="v-shop">
-  <div class="card"><h2>기부·보상</h2>
-    <div class="sub">스마일 크레딧을 좋은 일에 기부하세요. 지금은 데모라 실제 기부는 아직 안 됩니다. 후원·재단 파트너와 함께 실제 기부를 시작합니다.</div>
-    <div style="margin-top:8px">내 크레딧: <b id="shopCredit">0</b></div>
-  </div>
-  <h2 style="font-size:15px;margin:14px 2px 0">💝 기부하기</h2>
-  <div class="card don"><div class="top"><div class="ic">🧒</div><div style="flex:1"><b>어린이 재단</b><div class="sub">도움이 필요한 어린이 지원 · 기부: <b id="d-children">0</b></div></div></div>
-    <div class="btns"><button class="btn alt sm" data-d="children" data-n="1">1 기부</button><button class="btn alt sm" data-d="children" data-n="5">5 기부</button><button class="btn alt sm" data-d="children" data-n="10">10 기부</button></div></div>
-  <div class="card don"><div class="top"><div class="ic">🌍</div><div style="flex:1"><b>지구촌 나눔 재단</b><div class="sub">해외 구호와 교육 · 기부: <b id="d-global">0</b></div></div></div>
-    <div class="btns"><button class="btn alt sm" data-d="global" data-n="1">1 기부</button><button class="btn alt sm" data-d="global" data-n="5">5 기부</button><button class="btn alt sm" data-d="global" data-n="10">10 기부</button></div></div>
-  <div class="card don"><div class="top"><div class="ic">👵</div><div style="flex:1"><b>어르신 돌봄 재단</b><div class="sub">어르신 돌봄과 동행 · 기부: <b id="d-seniors">0</b></div></div></div>
-    <div class="btns"><button class="btn alt sm" data-d="seniors" data-n="1">1 기부</button><button class="btn alt sm" data-d="seniors" data-n="5">5 기부</button><button class="btn alt sm" data-d="seniors" data-n="10">10 기부</button></div></div>
-  <div class="msg" id="donMsg">재단 이름은 임시입니다. 파트너 단체는 추후 확정됩니다.</div>
-  <h2 style="font-size:15px;margin:14px 2px 0">🎁 보상 <span class="tag">준비 중</span></h2>
-  <div class="card shop"><div class="ic">☕</div><div style="flex:1"><b>파트너 카페 쿠폰</b><div class="sub">후원 보상 (임시)</div></div><button class="btn alt" style="width:auto" disabled>준비 중</button></div>
-  <div class="card shop"><div class="ic">🍊</div><div style="flex:1"><b>스마일 굿즈·파트너 상품</b><div class="sub">후원 보상 (임시)</div></div><button class="btn alt" style="width:auto" disabled>준비 중</button></div>
-</section>
 
 <!-- Policy -->
 <section class="view" id="v-policy">
-  <div class="card"><h2>현재 설정</h2><table id="cfgTable"></table></div>
-  <div class="card"><h2>안내</h2>
-    <div class="sub">
-      · 딸깍 안티에이징 웃음 일수는 게임 점수입니다. 의학적 측정이 아니며, 웃음이 나이·건강을 바꾼다고 주장하지 않습니다.<br>
-      · 몸의 변화 카드는 웃음에 대한 일반 정보이며 의학적 조언이 아닙니다.<br>
-      · 이 프로토타입의 기록은 이 기기 브라우저에만 남고 서버로 전송되지 않습니다.<br>
-      · 스마일 크레딧은 현재 현금 가치가 없습니다. 기부와 보상은 후원 예산 안에서만 제공됩니다.
+  <div class="card"><h2>딸깍 안티에이징 웃음</h2>
+    <div class="sub" style="font-size:16px;line-height:2">
+      <b>하루 3번 웃으면, 30일에 5년 젊어져요!</b><br><br>
+      1. 홈에서 내 나이를 입력하고 저장하세요.<br>
+      2. 웃기 시작을 누르고 카메라를 허용하세요.<br>
+      3. 신나는 음성 안내를 따라 웃으세요.<br>
+      &nbsp;&nbsp;· 1단계 웃음 맞추기 10초<br>
+      &nbsp;&nbsp;· 2단계 양과 함께 웃기<br>
+      &nbsp;&nbsp;· 3단계 박장대소 30초<br>
+      4. 입만 웃으면 0점, 눈까지 웃어야 통과!<br>
+      5. 하루 3회 출첵 = 0.17세 젊어져요.<br>
+      6. 30일 × 3회 = 90회, 총 5년 젊어집니다.<br>
+      7. 사진 찍기는 찰칵 소리와 함께 갤러리에 저장돼요. 나중에 갤러리에서 공유하세요.<br><br>
+      웃으면 복이 와요! 😄<br><br>
+      · 카메라는 기기 안에서만 처리되고 영상은 전송되지 않습니다.<br>
+      · 나이 줄어듦은 재미 게임 점수입니다. 실제 나이·건강 측정이 아닙니다.
     </div>
     <button class="btn alt" id="resetBtn" style="margin-top:10px">내 데이터 초기화</button>
   </div>
@@ -229,7 +218,6 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <nav><div class="in">
   <button data-v="home" class="on">🏠 홈</button>
   <button data-v="session">😁 웃기</button>
-  <button data-v="shop">🎁 기부</button>
   <button data-v="policy">📋 안내</button>
 </div></nav>
 
@@ -252,16 +240,12 @@ const CONFIG = {
   daysPerYear: 365.25
 };
 const STAGES = [
-  { key: 'smile', name: '웃음 맞추기', type: 'match', seconds: 10, pass: 5, early: true,
-    help: '점선 가이드를 따라 웃어 보세요. 10초 중 5초 유지하면 통과!' },
-  { key: 'live', name: '고개 돌리기', type: 'turn', seconds: 8,
-    help: '고개를 한쪽으로 돌렸다가 다시 정면을 보세요.' },
+  { key: 'smile', name: '웃음 맞추기', type: 'match', seconds: 10, pass: 5,
+    help: '눈썹과 입 점선을 따라 웃어 보세요. 10초 중 5초 유지하면 통과!' },
   { key: 'clown', name: '양과 함께 웃기', type: 'match', seconds: 10, pass: 3, funny: 'clown', every: 2,
     help: '양이 활짝 웃어요! 따라 웃으며 10초 중 3초 유지하세요.' },
-  { key: 'pets', name: '양 따라 웃기', type: 'match', seconds: 10, pass: 3, funny: 'pets', every: 2,
-    help: '웃지 않으려고 해도 웃게 됩니다. 10초 중 3초 유지하세요.' },
-  { key: 'laugh', name: '마지막 큰 웃음', type: 'laugh', seconds: 30, funny: 'parade', every: 1.5,
-    help: '큰 웃음! 0초가 될 때까지 계속 웃으세요.' }
+  { key: 'laugh', name: '박장대소', type: 'laugh', seconds: 30, funny: 'parade', every: 1.5,
+    help: '박장대소! 하하하! 0초가 될 때까지 크게 웃으세요.' }
 ];
 function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 function newSessionState() { return { score: 0, laughTime: 0, grace: 0 }; }
@@ -459,9 +443,9 @@ document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
     ['현금 인출', '제공하지 않음 (추후 검토)']
   ];
   STAGES.forEach((s, i) => rows.push(['단계 ' + (i + 1), s.name + ' · ' + s.seconds + '초']));
-  $('cfgTable').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
+  if ($('cfgTable')) $('cfgTable').innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
   $('gCap').textContent = CONFIG.sessionScoreCap;
-  $('stageList').innerHTML = STAGES.map((s, i) => (i + 1) + '. <b>' + s.name + '</b> (' + s.seconds + ' s)' + (s.type === 'laugh' ? ' · 30, 29, 28 … 세어 갑니다' : '')).join('<br>');
+  if ($('stageList')) $('stageList').innerHTML = STAGES.map((s, i) => (i + 1) + '. <b>' + s.name + '</b> (' + s.seconds + ' s)' + (s.type === 'laugh' ? ' · 30, 29, 28 … 세어 갑니다' : '')).join('<br>');
 })();
 $('resetBtn').onclick = () => { S = fresh(); save(S); refreshHome(); };
 
@@ -831,7 +815,7 @@ function drawScene(match) {
   if (mode === 'demo') { drawMascot(W, H); }
   else { const v = $('video'); if (v.readyState >= 2 && v.videoWidth) { const sc = Math.max(W / v.videoWidth, H / v.videoHeight); const dw = v.videoWidth * sc, dh = v.videoHeight * sc; ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
       if (lastBrow) { const ox=(W-dw)/2, oy=(H-dh)/2; ctx.setLineDash([10,8]); ctx.lineCap='round';
-        lastBrow.forEach(g=>{ const pts=g.map(p=>[ox+p.x*dw, oy+p.y*dh-14]);
+        lastBrow.forEach((g,gi)=>{ const pts=g.map((p,pi)=>[ox+p.x*dw, oy+p.y*dh+(gi===2?(pi===2?18:6):-14)]);
           ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=10; ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke();
           ctx.strokeStyle= match>=CONFIG.matchThreshold ? '#69db7c' : 'rgba(255,255,255,.95)'; ctx.lineWidth=6; ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); });
         ctx.setLineDash([]); }
@@ -871,7 +855,7 @@ function setStage(i) {
   $('gStage').textContent = '단계 ' + (i + 1) + '/' + STAGES.length + ' · ' + s.name;
   const b = $('lvBox'); b.textContent = s.help; b.style.display = 'block';
   b.style.background = s.type === 'laugh' ? 'rgba(201,42,42,.92)' : 'rgba(232,89,12,.92)';
-  speak((i+1)+'단계, '+s.name+'. '+s.help);
+  speak('자, 신나게 가요! '+(i+1)+'단계, '+s.name+'! '+s.help+' 활짝 웃어요!');
   const c = $('count'); c.style.display = 'block'; c.className = 'count' + (s.type === 'laugh' ? ' big' : '');
 }
 
@@ -884,12 +868,12 @@ async function startSession() {
   $('startBtn').disabled = true;
   const st = newSessionState();
   const ss = { startLv, idx: 0, matched: 0, results: STAGES.map(() => null), finaleHeld: 0, finaleBest: 0, outcome: '', failIdx: -1 };
-  let stageStart = performance.now(), last = stageStart;
+  let stageStart = performance.now(), last = stageStart, lastCount = 99;
   let lastR = { match: 0, real: false, laughActive: false };
   setStage(0);
   function next(now) {
     if (ss.idx + 1 >= STAGES.length) { ss.outcome = 'done'; return false; }
-    ss.idx += 1; stageStart = now; ss.matched = 0;
+    ss.idx += 1; stageStart = now; ss.matched = 0; lastCount = 99;
     const t = STAGES[ss.idx].type;
     if (t === 'turn') { camTurnedOut = false; demoTurned = false; }
     st.laughTime = 0; st.grace = 0;
@@ -902,6 +886,8 @@ async function startSession() {
     if (mode === 'cam') readCam(now);
     const stg = STAGES[ss.idx];
     const el = (now - stageStart) / 1000;
+    const remain = Math.ceil(stg.seconds - el);
+    if (remain <= 3 && remain >= 1 && remain !== lastCount) { lastCount = remain; speak(String(remain)+'!'); }
     if (stg.type === 'match') {
       lastR = calcFrame(sig, dt, st, CONFIG);
       if (lastR.match >= CONFIG.matchThreshold) ss.matched += dt;
@@ -975,7 +961,8 @@ function finish(st, ss) {
     else note = s.seconds + '초 중 ' + Math.round(ss.finaleHeld) + '초 웃었어요 · 가장 긴 연속 ' + ss.finaleBest.toFixed(1) + '초';
     return row(r, '단계 ' + (i + 1) + ' · ' + s.name, note);
   }).join('');
-  const head = ss.outcome === 'done' ? 'All 5 stages complete! 🎉' : turnFail ? 'Identity check failed' : 'Session ended at Stage ' + (ss.failIdx + 1);
+  const head = '출첵 완료! 오늘 ' + Math.min(3,d.sessions) + ' / 3 🎉';
+  speak('출첵 완료! 오늘 '+Math.min(3,d.sessions)+'번째입니다. 웃으면 복이 와요!');
   const bankLine = '<div class="msg">딸깍 안티에이징 웃음 now: <b>' + bankedShort(S.reducedDays || 0) + '</b></div>';
   $('resultBox').innerHTML = lvUp + '<h2>' + head + '</h2>' + stages +
     (turnFail ? '<div class="warn" style="margin-top:8px">The head turn was not detected in time, so no points were awarded for this session.</div>' : '') +
@@ -983,23 +970,23 @@ function finish(st, ss) {
     '<div><b>+' + earned + '</b><span class="sub">Smile Credits</span></div>' +
     '<div><b>+' + age.toFixed(2) + ' d</b><span class="sub">Banked</span></div></div>' + bankLine +
     xpLine + '<div class="msg">Today: ' + d.credits + ' / ' + CONFIG.dailyCreditCap + ' credits · 연속 보너스 +' + Math.round(bonus * 100) + '% · ' + S.streak + '-day streak</div>' +
-    '<div class="sub">딸깍 안티에이징 웃음 is a game score, not a health measurement.</div>';
+    '';
   $('hormoneRes').innerHTML = hormoneHTML();
   refreshHome();
   show('result');
 }
 
 
-function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.05; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
-function shutter(){ try{ const AC=window.AudioContext||window.webkitAudioContext; const ac=shutter.ac||(shutter.ac=new AC()); const o=ac.createOscillator(),g=ac.createGain(); o.type='square'; o.frequency.value=1800; g.gain.setValueAtTime(.25,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.09); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+.1);}catch(e){} }
-async function sharePhoto(src){
-  try{
-    const blob=await (await fetch(src)).blob();
-    const file=new File([blob],'ddalkkak-smile.jpg',{type:'image/jpeg'});
-    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'딸깍 안티에이징 웃음',text:'입만 웃으면 0점, 눈까지 웃어야 적립! https://championjohan.github.io/Johan/smile-age/'}); return; }
-    const a=document.createElement('a'); a.href=src; a.download='ddalkkak-smile.jpg'; a.click();
-  }catch(e){}
-}
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.18; u.pitch=1.25; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function shutter(){ try{ const AC=window.AudioContext||window.webkitAudioContext; const ac=shutter.ac||(shutter.ac=new AC()); if(ac.state==='suspended') ac.resume();
+  [0,0.09].forEach(d=>{ const len=ac.sampleRate*0.05, buf=ac.createBuffer(1,len,ac.sampleRate), ch=buf.getChannelData(0);
+    for(let i=0;i<len;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+    const src=ac.createBufferSource(); src.buffer=buf;
+    const f=ac.createBiquadFilter(); f.type='highpass'; f.frequency.value=1500;
+    const g=ac.createGain(); g.gain.value=.9;
+    src.connect(f).connect(g).connect(ac.destination); src.start(ac.currentTime+d); });
+  if(navigator.vibrate) navigator.vibrate(30);
+}catch(e){} }
 // ---------- Smile photos ----------
 function renderGallery() {
   const ph = S.photos || [];
@@ -1009,11 +996,11 @@ function renderGallery() {
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.photos.splice(Number(b.dataset.del), 1); save(S); renderGallery(); });
 }
 function addPhoto(canvas, mirror) {
-  const W = 240, r = canvas.height / canvas.width, c = document.createElement('canvas');
+  const W = 720, r = canvas.height / canvas.width, c = document.createElement('canvas');
   c.width = W; c.height = Math.round(W * r);
   const x = c.getContext('2d'); if (mirror) { x.translate(W, 0); x.scale(-1, 1); }
   x.drawImage(canvas, 0, 0, c.width, c.height);
-  let src = ''; try { src = c.toDataURL('image/jpeg', 0.72); } catch (e) { $('photoMsg').textContent = '사진을 저장하지 못했습니다.'; return; }
+  let src = ''; try { src = c.toDataURL('image/jpeg', 0.88); } catch (e) { $('photoMsg').textContent = '사진을 저장하지 못했습니다.'; return; }
   S.photos = (S.photos || []); S.photos.unshift({ src, date: today() }); S.photos = S.photos.slice(0, 6);
   save(S); renderGallery();
   $('photoMsg').innerHTML = '<span style="color:#1b6e2b">홈 화면 내 스마일 갤러리에 저장됐어요! 😄</span>';
@@ -1050,7 +1037,7 @@ function readCam(now) {
     jaw: m.jawOpen || 0
   };
   const lm = res.faceLandmarks[0];
-  lastBrow = [[70,63,105,66,107],[336,296,334,293,300]].map(g => g.map(i => lm[i]));
+  lastBrow = [[70,63,105,66,107],[336,296,334,293,300],[61,39,0,267,291]].map(g => g.map(i => lm[i]));
   const ratio = (lm[1].x - lm[234].x) / (lm[454].x - lm[234].x);
   if (Math.abs(ratio - 0.5) > 0.15) camTurnedOut = true;
 }
@@ -1063,7 +1050,7 @@ async function enableCam() {
     const v = $('video'); v.srcObject = camStream; v.style.display = 'block'; await v.play();
     mode = 'cam'; $('demoCtl').style.display = 'none';
     $('modeMsg').textContent = '카메라가 켜졌습니다. 얼굴 인식 준비 중...';
-    (function preview(){ if (mode === 'cam' && !running) { drawScene(0); requestAnimationFrame(preview); } })();
+    (function preview(){ if (mode === 'cam' && !running) { try{ readCam(performance.now()); }catch(e){} drawScene(0); requestAnimationFrame(preview); } })();
     if (!landmarker) {
       const vision = await import('./vendor/mediapipe/vision_bundle.mjs');
       const fileset = await vision.FilesetResolver.forVisionTasks('./vendor/mediapipe/wasm');
@@ -1083,7 +1070,7 @@ async function enableCam() {
   }
 }
 function setDemo() {
-  mode = 'demo'; $('video').style.display = 'none'; $('demoCtl').style.display = 'block';
+  mode = 'demo'; $('video').style.display = 'none'; $('demoCtl').style.display = 'none';
   sig = { smile: 0, eye: 0, jaw: 0 }; syncSliders(); drawScene(0);
 }
 $('modeCam').onclick = enableCam;
@@ -1143,7 +1130,7 @@ function shareCard() {
   x.font = '120px sans-serif'; x.fillText('😄', 540, 240);
   x.font = 'bold 84px sans-serif'; x.fillText('딸깍 안티에이징 웃음', 540, 360);
   x.font = '44px sans-serif'; x.fillStyle = '#7a6e5a';
-  x.fillText('웃으면 적립되는 웃음통장', 540, 430);
+  x.fillText('하루 3번 웃으면 30일에 5년 젊어져요', 540, 430);
   const L = levelFor(S.xp || 0).cur;
   x.fillStyle = '#e8590c'; x.font = 'bold 150px sans-serif';
   x.fillText((S.reducedDays || 0).toFixed(2) + '일', 540, 640);
@@ -1153,7 +1140,7 @@ function shareCard() {
   x.fillText(L.icon + ' Lv ' + L.lv + ' · 크레딧 ' + S.totalCredits + '개', 540, 860);
   x.fillText('연속 ' + S.streak + '일째 웃는 중', 540, 950);
   x.font = '44px sans-serif'; x.fillStyle = '#7a6e5a';
-  x.fillText('입만 웃으면 0점, 눈까지 웃어야 적립!', 540, 1090);
+  x.fillText('입만 웃으면 0점, 눈까지 웃어야 통과!', 540, 1090);
   x.fillText('당신도 웃어 보세요 😁', 540, 1170);
   return c;
 }
@@ -1162,7 +1149,7 @@ $('shareBtn').onclick = async () => {
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'smile-bank-card.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: '딸깍 안티에이징 웃음', text: '웃으면 적립되는 웃음통장 😄 입만 웃으면 0점, 눈까지 웃어야 적립!' }); return; } catch (e) {}
+    try { await navigator.share({ files: [file], title: '딸깍 안티에이징 웃음', text: '하루 3번 웃으면 30일에 5년 젊어져요 😄 입만 웃으면 0점, 눈까지 웃어야 통과!' }); return; } catch (e) {}
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'smile-bank-card.png'; a.click();
