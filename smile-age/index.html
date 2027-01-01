@@ -160,6 +160,13 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <button class="btn alt" id="modeCam">📷 카메라 모드</button>
     <button class="btn alt" id="modeDemo">🎛 데모 모드</button>
   </div>
+  <div class="card">
+    <h2>📸 스마일 사진</h2>
+    <div class="sub" id="photoHelp">지금 화면의 웃음을 찍어 저장합니다. 카메라 모드에서는 내 얼굴이, 데모에서는 양이 저장됩니다. 사진은 이 기기에만 저장됩니다.</div>
+    <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
+    <button class="btn alt" id="photoBtn" style="margin-top:8px">📸 스마일 사진 찍기</button>
+    <div class="msg" id="photoMsg"></div>
+  </div>
   <div class="msg" id="modeMsg">모드를 고르고 시작을 누르세요. 카메라 영상은 기기 안에서만 처리됩니다.</div>
   <div class="card" id="demoCtl" style="display:none">
     <h2>데모 조작 (표정 흉내)</h2>
@@ -174,13 +181,6 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
       <button class="btn alt" data-p="laugh">큰 웃음</button>
     </div>
     <button class="btn alt" id="turnBtn" style="margin-top:8px">↔ 고개 돌리기 (흉내)</button>
-  </div>
-  <div class="card">
-    <h2>📸 스마일 사진</h2>
-    <div class="sub" id="photoHelp">지금 화면의 웃음을 찍어 저장합니다. 카메라 모드에서는 내 얼굴이, 데모에서는 양이 저장됩니다. 사진은 이 기기에만 저장됩니다.</div>
-    <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
-    <button class="btn alt" id="photoBtn" style="margin-top:8px">📸 스마일 사진 찍기</button>
-    <div class="msg" id="photoMsg"></div>
   </div>
   <div class="card"><h2>🎨 시즌 테마</h2>
     <div class="sub">알록달록한 배경에 꽃잎·낙엽·눈이 떨어집니다. 데모와 카메라 모드 모두 됩니다.</div>
@@ -243,7 +243,7 @@ const CONFIG = {
   dailyCreditCap: 10,      // max credits per person per day
   scorePerCredit: 30,      // 30 smile points = 1 credit
   sessionScoreCap: 100,
-  dailySessionLimit: 3,
+  dailySessionLimit: 999,
   matchThreshold: 70,      // scoring starts at 70% match
   baseRate: 1,             // points per second
   laughRate: 2,            // points per second during a big laugh
@@ -950,7 +950,7 @@ function finish(st, ss) {
     if (r === null) note = 'Not reached';
     else if (s.type === 'match') note = r ? 'Passed' : 'Needed ' + s.pass + ' s of match';
     else if (s.type === 'turn') note = r ? 'Passed' : 'Head turn not detected';
-    else note = 'Laughed ' + Math.round(ss.finaleHeld) + ' of ' + s.seconds + ' s · best streak ' + ss.finaleBest.toFixed(1) + ' s';
+    else note = s.seconds + '초 중 ' + Math.round(ss.finaleHeld) + '초 웃었어요 · 가장 긴 연속 ' + ss.finaleBest.toFixed(1) + '초';
     return row(r, '단계 ' + (i + 1) + ' · ' + s.name, note);
   }).join('');
   const head = ss.outcome === 'done' ? 'All 5 stages complete! 🎉' : turnFail ? 'Identity check failed' : 'Session ended at Stage ' + (ss.failIdx + 1);
