@@ -35,7 +35,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 nav .in{display:flex;max-width:480px;width:100%}
 nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--sub);font-size:13px}
 nav button.on{color:var(--accent2);font-weight:700}
-.stage{position:relative;background:#1f1a10;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.stage{position:relative;background:#1f1a10;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mir{transform:scaleX(-1)}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eee;color:#555}
@@ -64,8 +64,8 @@ input[type=range]{width:100%}
 .count.big{font-size:44px}
 .fun{position:absolute;right:4px;top:44px;width:20%;text-align:center;display:none;pointer-events:none;animation:sheepMove 12s steps(1,end) infinite}
 @keyframes sheepMove{0%,20%{right:4px;top:44px;opacity:1;transform:rotate(-8deg) scale(1)}25%,45%{right:78%;top:44px;opacity:1;transform:rotate(8deg) scale(.85)}50%,70%{right:78%;top:68%;opacity:1;transform:rotate(-10deg) scale(1.1)}75%,95%{right:4px;top:68%;opacity:1;transform:rotate(10deg) scale(.9)}100%{right:4px;top:44px;opacity:1;transform:rotate(-8deg) scale(1)}}
-.fun svg,.fun img{animation:sheepDance .45s ease-in-out infinite alternate}
-@keyframes sheepDance{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-14px) rotate(12deg)}}
+.fun svg,.fun img{animation:sheepDance 1.2s ease-in-out infinite}
+@keyframes sheepDance{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-10px,-16px) rotate(-18deg)}50%{transform:translate(0,-4px) rotate(360deg)}75%{transform:translate(10px,-16px) rotate(18deg)}100%{transform:translate(0,0) rotate(360deg)}}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
 .fun .em.a1{animation:wob .45s ease-in-out infinite alternate}
@@ -89,7 +89,7 @@ input[type=range]{width:100%}
 .cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
 .ct{border:2px solid transparent;border-radius:10px;padding:2px;background:#2a2316;cursor:pointer;text-align:center;font:inherit;color:#fff}
 .ct.sel{border-color:var(--accent2);background:#4a3414}
-.ct canvas{width:100%;display:block;border-radius:8px}
+.ct canvas{width:100%;height:62vh;object-fit:cover;display:block;border-radius:8px}
 .ct span{font-size:9px;display:block;line-height:1.15;padding:2px 0}
 .ct.auto{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;min-height:60px}
 .btn.sel{background:var(--accent2);color:#fff;border-color:var(--accent2)}
@@ -163,7 +163,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <button class="btn alt" id="modeCam" style="flex:1;font-size:13px;padding:10px 4px">📷 카메라</button>
   </div>
   <div class="row" style="margin-bottom:8px">
-    <button class="btn alt" id="photoBtn" style="font-size:20px;padding:18px">📸 사진 찍기</button>
+    <button class="btn alt" id="photoBtn">📸 사진 찍기</button>
   </div>
   <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
   <div class="msg" id="photoMsg"></div>
@@ -837,7 +837,8 @@ function drawScene(match) {
       bg0.addColorStop(0,{spring:'#ffd6e8',summer:'#ffe066',autumn:'#ffc078',winter:'#a5d8ff'}[th0]);
       bg0.addColorStop(1,{spring:'#b2f2bb',summer:'#74c0fc',autumn:'#e8590c',winter:'#e7f5ff'}[th0]);
       ctx.fillStyle=bg0; ctx.fillRect(0,0,W,H);
-      ctx.save(); ctx.beginPath(); ctx.ellipse(W/2,H/2,W*0.36,H*0.44,0,0,7); ctx.clip();
+      const simg=seasonImgs[th0]; if(simg && simg.complete && simg.naturalWidth) ctx.drawImage(simg,0,0,W,H);
+      ctx.save(); ctx.beginPath(); ctx.ellipse(W/2,H/2,W*0.30,H*0.46,0,0,7); ctx.clip();
       ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
       if (lastBrow) { const ox=(W-dw)/2, oy=(H-dh)/2; ctx.setLineDash([10,8]); ctx.lineCap='round';
         lastBrow.forEach((g,gi)=>{
@@ -854,7 +855,7 @@ function drawScene(match) {
         ctx.setLineDash([]); }
       ctx.restore();
       ctx.setLineDash([14,10]); ctx.lineWidth=7; ctx.strokeStyle=match>=CONFIG.matchThreshold?'#69db7c':'#ffffff';
-      ctx.beginPath(); ctx.ellipse(W/2,H/2,W*0.36,H*0.44,0,0,7); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.ellipse(W/2,H/2,W*0.30,H*0.46,0,0,7); ctx.stroke(); ctx.setLineDash([]);
     } }
   drawSeasonFx(W, H, performance.now() / 1000);
   const good = match >= CONFIG.matchThreshold;
@@ -1009,6 +1010,7 @@ function finish(st, ss) {
 
 
 let voiceAudio=null;
+const seasonImgs={}; ['spring','summer','autumn','winter'].forEach(n=>{ seasonImgs[n]=new Image(); seasonImgs[n].src='./img/'+n+'.webp'; });
 const voiceAudioEl = new Audio();
 function playVoice(name){ try{ voiceAudioEl.pause(); voiceAudioEl.src='./voice/'+name+'.mp3'; voiceAudioEl.currentTime=0; voiceAudioEl.volume=(name==='kimchi'?0.35:1); voiceAudioEl.play().catch(()=>{}); }catch(e){} }
 function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.05; u.pitch=1.0; u.volume=1;
@@ -1062,7 +1064,7 @@ function addPhoto(canvas, mirror) {
   $('photoMsg').innerHTML = '<span style="color:#1b6e2b">홈 화면 내 스마일 갤러리에 저장됐어요! 😄</span>';
 }
 $('photoBtn').onclick = () => {
-  playVoice('kimchi'); shutter();
+  shutter();
   const v = $('video');
   let c;
   if (mode === 'cam' && camStream && v.readyState >= 2) {
