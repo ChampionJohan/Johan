@@ -160,13 +160,9 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
     <button class="btn alt" id="modeCam">📷 카메라 모드</button>
     <button class="btn alt" id="modeDemo">🎛 데모 모드</button>
   </div>
-  <div class="card">
-    <h2>📸 스마일 사진</h2>
-    <div class="sub" id="photoHelp">지금 화면의 웃음을 찍어 저장합니다. 카메라 모드에서는 내 얼굴이, 데모에서는 양이 저장됩니다. 사진은 이 기기에만 저장됩니다.</div>
-    <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
-    <button class="btn alt" id="photoBtn" style="margin-top:8px">📸 스마일 사진 찍기</button>
-    <div class="msg" id="photoMsg"></div>
-  </div>
+  <input type="file" id="photoFile" accept="image/*" capture="user" style="display:none">
+  <button class="btn alt" id="photoBtn" style="margin-bottom:8px">📸 스마일 사진 찍기</button>
+  <div class="msg" id="photoMsg"></div>
   <div class="msg" id="modeMsg">모드를 고르고 시작을 누르세요. 카메라 영상은 기기 안에서만 처리됩니다.</div>
   <div class="card" id="demoCtl" style="display:none">
     <h2>데모 조작 (표정 흉내)</h2>
@@ -482,7 +478,7 @@ function updateFunny(stage, idx, el) {
 
 // ---------- Session ----------
 const cv = $('cv'), ctx = cv.getContext('2d');
-let mode = 'demo';           // 'demo' | 'cam'
+let mode = 'demo'; let demoChosen = false;           // 'demo' | 'cam'
 let landmarker = null, camStream = null;
 let running = false, sig = { smile: 0, eye: 0, jaw: 0 };
 let demoTurned = false, camTurnedOut = false;
@@ -816,6 +812,7 @@ function drawScene(match) {
   const W = cv.width, H = cv.height;
   ctx.clearRect(0, 0, W, H);
   if (mode === 'demo') { drawMascot(W, H); }
+  else { const v = $('video'); if (v.readyState >= 2 && v.videoWidth) { const sc = Math.max(W / v.videoWidth, H / v.videoHeight); const dw = v.videoWidth * sc, dh = v.videoHeight * sc; ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh); } }
   drawSeasonFx(W, H, performance.now() / 1000);
   const good = match >= CONFIG.matchThreshold;
   const cx2 = W / 2, cy2 = H / 2 + 10;
@@ -1047,8 +1044,8 @@ function setDemo() {
   sig = { smile: 0, eye: 0, jaw: 0 }; syncSliders(); drawScene(0);
 }
 $('modeCam').onclick = enableCam;
-$('modeDemo').onclick = () => { setDemo(); $('modeMsg').textContent = '데모 모드: 슬라이더나 버튼으로 표정을 흉내 내세요. 실제 얼굴 인식은 쓰지 않습니다.'; };
-$('startBtn').onclick = startSession;
+$('modeDemo').onclick = () => { demoChosen = true; setDemo(); $('modeMsg').textContent = '데모 모드: 슬라이더나 버튼으로 표정을 흉내 내세요. 실제 얼굴 인식은 쓰지 않습니다.'; };
+$('startBtn').onclick = async () => { if (mode !== 'cam' && !demoChosen) { $('modeMsg').textContent = '카메라를 켜는 중입니다. 허용을 눌러 주세요.'; await enableCam(); } startSession(); };
 
 // ---------- Demo controls ----------
 function syncSliders() {
