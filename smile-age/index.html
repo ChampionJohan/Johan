@@ -62,8 +62,8 @@ input[type=range]{width:100%}
 .lv{position:absolute;left:0;right:0;top:0;padding:8px 10px;text-align:center;background:rgba(232,89,12,.92);color:#fff;font-weight:700;font-size:13px;display:none}
 .count{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:40px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);display:none;pointer-events:none;line-height:1}
 .count.big{font-size:44px}
-.fun{position:absolute;right:4px;top:44px;width:27%;text-align:center;display:none;pointer-events:none;animation:sheepMove 6s ease-in-out infinite}
-@keyframes sheepMove{0%{right:4px;top:44px;transform:scale(1)}25%{right:72%;top:44px;transform:scale(.7)}50%{right:72%;top:62%;transform:scale(1.25)}75%{right:4px;top:62%;transform:scale(.8)}100%{right:4px;top:44px;transform:scale(1)}}
+.fun{position:absolute;right:4px;top:44px;width:27%;text-align:center;display:none;pointer-events:none;animation:sheepMove 14s ease-in-out infinite}
+@keyframes sheepMove{0%{right:4px;top:44px;opacity:0;transform:scale(.8)}12%{opacity:1}25%{right:72%;top:44px;opacity:0;transform:scale(.7)}37%{opacity:1}50%{right:72%;top:62%;opacity:0;transform:scale(1.2)}62%{opacity:1}75%{right:4px;top:62%;opacity:0;transform:scale(.85)}87%{opacity:1}100%{right:4px;top:44px;opacity:0;transform:scale(.8)}}
 .fun svg{width:62px;height:62px}
 .fun .em{font-size:64px;line-height:1.1;display:inline-block}
 .fun.big .em{font-size:84px}
@@ -100,6 +100,7 @@ input[type=range]{width:100%}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;background:#fff3bf;color:#7a5b00}
 table{width:100%;border-collapse:collapse;font-size:13px}
 td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.wrap{padding-bottom:110px !important}
 </style>
 </head>
 <body>
@@ -188,7 +189,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <section class="view" id="v-result">
   <div class="card" id="resultBox"></div>
   <div class="card"><h2>웃으면 몸에서 일어나는 일</h2><div id="hormoneRes"></div></div>
-  <div class="row"><button class="btn alt" id="toHome">홈</button><button class="btn" id="again">다시 하기</button></div>
+  <div class="row" style="margin-bottom:120px"><button class="btn alt" id="toHome">🏠 홈</button><button class="btn" id="again">다시 도전</button></div>
 </section>
 
 
@@ -196,7 +197,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <section class="view" id="v-policy">
   <div class="card"><h2>딸깍 안티에이징 웃음</h2>
     <div class="sub" style="font-size:16px;line-height:2">
-      <b>하루 3번 웃으면, 30일에 5년 젊어져요!</b><br><br>
+      <b>웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!</b><br><br>
       1. 홈에서 내 나이를 입력하고 저장하세요.<br>
       2. 웃기 시작을 누르고 카메라를 허용하세요.<br>
       3. 신나는 음성 안내를 따라 웃으세요.<br>
@@ -827,7 +828,15 @@ function drawScene(match) {
   if (mode === 'demo') { drawMascot(W, H); }
   else { const v = $('video'); if (v.readyState >= 2 && v.videoWidth) { const sc = Math.max(W / v.videoWidth, H / v.videoHeight); const dw = v.videoWidth * sc, dh = v.videoHeight * sc; ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
       if (lastBrow) { const ox=(W-dw)/2, oy=(H-dh)/2; ctx.setLineDash([10,8]); ctx.lineCap='round';
-        lastBrow.forEach((g,gi)=>{ const pts=g.map((p,pi)=>[ox+p.x*dw, oy+p.y*dh+(gi===2?(pi===2?18:6):-14)]);
+        lastBrow.forEach((g,gi)=>{
+          if (gi===2) { const a=[ox+g[0].x*dw, oy+g[0].y*dh], b=[ox+g[4].x*dw, oy+g[4].y*dh];
+            const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, w=Math.abs(b[0]-a[0]);
+            ctx.setLineDash([10,8]); ctx.lineCap='round';
+            [[ 'rgba(0,0,0,.35)',10],[match>=CONFIG.matchThreshold?'#69db7c':'rgba(255,255,255,.95)',6]].forEach(([col,lw])=>{
+              ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath();
+              ctx.moveTo(a[0],a[1]); ctx.quadraticCurveTo(mx,my+w*0.55,b[0],b[1]); ctx.stroke(); });
+            ctx.setLineDash([]); return; }
+          const pts=g.map(p=>[ox+p.x*dw, oy+p.y*dh-14]);
           ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=10; ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke();
           ctx.strokeStyle= match>=CONFIG.matchThreshold ? '#69db7c' : 'rgba(255,255,255,.95)'; ctx.lineWidth=6; ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); });
         ctx.setLineDash([]); }
@@ -973,23 +982,21 @@ function finish(st, ss) {
     else note = s.seconds + '초 중 ' + Math.round(ss.finaleHeld) + '초 웃었어요 · 가장 긴 연속 ' + ss.finaleBest.toFixed(1) + '초';
     return row(r, '단계 ' + (i + 1) + ' · ' + s.name, note);
   }).join('');
-  const head = '출첵 완료! 오늘 ' + Math.min(3,d.sessions) + ' / 3 🎉';
+  const head = d.sessions>=3 ? '출첵 완료! 오늘 3차까지 다 했어요 🎉' : Math.min(3,d.sessions) + '차 완료! ' + (Math.min(3,d.sessions)+1) + '차 도전하세요 🎉';
   speak('출첵 완료! 오늘 '+Math.min(3,d.sessions)+'번째입니다. 웃으면 복이 와요!');
-  const bankLine = '<div class="msg">딸깍 안티에이징 웃음 now: <b>' + bankedShort(S.reducedDays || 0) + '</b></div>';
-  $('resultBox').innerHTML = lvUp + '<h2>' + head + '</h2>' + stages +
-    (turnFail ? '<div class="warn" style="margin-top:8px">The head turn was not detected in time, so no points were awarded for this session.</div>' : '') +
-    '<div class="grid3" style="margin-top:12px"><div><b>' + sessionScore + '</b><span class="sub">Session score</span></div>' +
-    '<div><b>+' + earned + '</b><span class="sub">Smile Credits</span></div>' +
-    '<div><b>+' + age.toFixed(2) + ' d</b><span class="sub">Banked</span></div></div>' + bankLine +
-    xpLine + '<div class="msg">Today: ' + d.credits + ' / ' + CONFIG.dailyCreditCap + ' credits · 연속 보너스 +' + Math.round(bonus * 100) + '% · ' + S.streak + '-day streak</div>' +
-    '';
+  $('resultBox').innerHTML = '<h2>' + head + '</h2>' + stages +
+    '<div class="big" style="margin-top:12px">' + (S.age ? S.age + '세 → ' + Math.max(5, S.age - totalSessions()*5/90).toFixed(2) + '세' : '웃으면 복이 와요!') + '</div>' +
+    '<div class="msg">웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!</div>';
   $('hormoneRes').innerHTML = hormoneHTML();
   refreshHome();
   show('result');
 }
 
 
-function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.18; u.pitch=1.25; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=1.18; u.pitch=1.25; u.volume=1;
+  const vs=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.startsWith('ko')); if(vs.length) u.voice=vs[0];
+  speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(u);}catch(e){} }
+if (window.speechSynthesis) speechSynthesis.getVoices();
 function shutter(){ try{ const AC=window.AudioContext||window.webkitAudioContext; const ac=shutter.ac||(shutter.ac=new AC()); if(ac.state==='suspended') ac.resume();
   [0,0.09].forEach(d=>{ const len=ac.sampleRate*0.05, buf=ac.createBuffer(1,len,ac.sampleRate), ch=buf.getChannelData(0);
     for(let i=0;i<len;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
@@ -1154,7 +1161,7 @@ function shareCard() {
   x.font = '120px sans-serif'; x.fillText('😄', 540, 240);
   x.font = 'bold 84px sans-serif'; x.fillText('딸깍 안티에이징 웃음', 540, 360);
   x.font = '44px sans-serif'; x.fillStyle = '#7a6e5a';
-  x.fillText('하루 3번 웃으면 30일에 5년 젊어져요', 540, 430);
+  x.fillText('웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요!', 540, 430);
   const L = levelFor(S.xp || 0).cur;
   x.fillStyle = '#e8590c'; x.font = 'bold 150px sans-serif';
   x.fillText((S.reducedDays || 0).toFixed(2) + '일', 540, 640);
@@ -1173,7 +1180,7 @@ $('shareBtn').onclick = async () => {
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   const file = new File([blob], 'smile-bank-card.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: '딸깍 안티에이징 웃음', text: '하루 3번 웃으면 30일에 5년 젊어져요 😄 입만 웃으면 0점, 눈까지 웃어야 통과!' }); return; } catch (e) {}
+    try { await navigator.share({ files: [file], title: '딸깍 안티에이징 웃음', text: '웃을 때마다 나의 나이가 줄어 들어요! 30일 챌린지 도전하세요! 😄 입만 웃으면 0점, 눈까지 웃어야 통과!' }); return; } catch (e) {}
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'smile-bank-card.png'; a.click();
