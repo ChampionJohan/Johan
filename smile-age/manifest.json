@@ -1,6 +1,6 @@
 {
-  "name": "웃복",
-  "short_name": "웃복",
+  "name": "스마일 에이지",
+  "short_name": "스마일 에이지",
   "description": "Smile at the camera, bank the seconds, turn them into credits. Face tracking runs entirely on your device and nothing is uploaded.",
   "start_url": "./index.html",
   "scope": "./",
